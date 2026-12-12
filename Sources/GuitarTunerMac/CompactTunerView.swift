@@ -149,11 +149,12 @@ private struct CompactPitchReadout: View {
         }
         VStack(spacing: 4) {
             Text(live ? reading.note?.description() ?? "—" : "—")
-                .font(.system(size: 38, weight: .semibold, design: .monospaced))
-            Text(ToolkitStrings.text(live ? direction : "No signal")).font(.headline)
+                .font(.system(size: 46, weight: .bold, design: .monospaced))
+            Text(ToolkitStrings.text(live ? direction : "No signal"))
+                .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
             // Keep the row even in silence so the menu and the Mini window stay still.
             Text(cents.map { ToolkitStrings.format("%+.1f¢", $0) } ?? "—")
-                .monospacedDigit()
+                .font(.title3.weight(.semibold).monospacedDigit())
                 .opacity(cents == nil ? 0 : 1)
                 .accessibilityHidden(cents == nil)
             GeometryReader { proxy in

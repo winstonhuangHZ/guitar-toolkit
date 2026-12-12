@@ -77,8 +77,8 @@ public struct MetronomeView: View {
             TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || !controller.isMetronomeRunning)) { context in
                 let pulse = reduceMotion ? 0 : beatPulse(at: context.date)
                 Text("\(controller.metronomeTempo.rounded(), specifier: "%.0f") BPM")
-                    .font(.system(size: 40, weight: .semibold, design: .rounded))
-                    .monospacedDigit()
+                    .toolkitDisplay()
+                    .multilineTextAlignment(.center)
                     .scaleEffect(1 + 0.06 * pulse)
                     .foregroundStyle(pulse > 0.4 ? TunerTheme.inTune : Color.primary)
             }

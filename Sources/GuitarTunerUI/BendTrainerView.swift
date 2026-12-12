@@ -86,17 +86,21 @@ struct BendTrainerView: View {
         let title: LocalizedStringKey = trainer.state == .measuring ? "Live bend"
             : trainer.lastResult == nil ? "Bend feedback" : "Last attempt"
         return ToolkitSection(title: title) {
-            HStack {
-                metric("Starting note → target", "\(baseName) → \(targetName)")
-                metric("Target deviation", session.currentCents.map { TunerFormat.cents($0 - session.targetCents) } ?? "—")
+            ToolkitReadoutPair {
+                ToolkitMetric(title: "Starting note → target", value: "\(baseName) → \(targetName)", role: .prominent)
+            } trailing: {
+                ToolkitMetric(title: "Target deviation", value: session.currentCents.map { TunerFormat.cents($0 - session.targetCents) } ?? "—", role: .choice)
             }
             BendPitchChart(points: session.points, targetCents: session.targetCents)
                 .equatable()
                 .frame(height: 220)
-            HStack(alignment: .top) {
-                metric("Target hold", ToolkitStrings.format("%.1f s", session.longestHold))
-                metric("Overshoot", session.peakCents.map { TunerFormat.cents(max(0, $0 - session.targetCents)) } ?? "—")
-                metric("Result", session.phase == .completed ? (session.reachedTarget ? ToolkitStrings.text("Held") : ToolkitStrings.text("Not held")) : "—")
+            ToolkitReadoutPair {
+                ToolkitMetric(title: "Target hold", value: ToolkitStrings.format("%.1f s", session.longestHold))
+            } trailing: {
+                ToolkitMetric(title: "Overshoot", value: session.peakCents.map { TunerFormat.cents(max(0, $0 - session.targetCents)) } ?? "—")
+            }
+            if session.phase == .completed {
+                ToolkitMetric(title: "Result", value: ToolkitStrings.text(session.reachedTarget ? "Held" : "Not held"), role: .choice)
             }
             Text(ToolkitStrings.text("Hold within ±10¢ for 0.5 seconds. Gaps in the chart mark unreliable input."))
                 .font(.caption).foregroundStyle(.secondary)
@@ -129,14 +133,6 @@ struct BendTrainerView: View {
             default: "Starting note locked · bend toward target"
             }
         }
-    }
-    private func metric(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(ToolkitStrings.text(title)).font(.caption).foregroundStyle(.secondary)
-            Text(value).font(.headline.monospacedDigit())
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
     }
 }
 

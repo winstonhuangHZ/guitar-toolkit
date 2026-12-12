@@ -59,10 +59,13 @@ struct GameHubView: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Label(ToolkitStrings.text(activity.rawValue), systemImage: symbol).font(.headline)
-                    Text(ToolkitStrings.text(description)).font(.caption)
+                    Label(ToolkitStrings.text(activity.rawValue), systemImage: symbol)
+                        .font(activity == .quickTimeAttack ? .title2.weight(.semibold) : .headline)
+                    Text(ToolkitStrings.text(description)).font(.subheadline)
+                        .foregroundStyle(activity == .quickTimeAttack ? TunerTheme.onAccent : Color.secondary)
                 }
-                Spacer()
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 6)
                 Image(systemName: "chevron.right")
             }
             .padding(.vertical, 10)

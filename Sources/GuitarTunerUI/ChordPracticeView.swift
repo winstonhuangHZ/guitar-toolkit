@@ -212,22 +212,25 @@ public struct ChordPracticeView: View {
     private func diagramCard(_ voicing: ChordVoicing) -> some View {
         let fingering = ChordVoicingSearch.fingering(for: voicing)
         return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(voicing.name).font(.system(size: 32, weight: .semibold, design: .rounded))
-                Text(voicing.quality.displayName).foregroundStyle(.secondary)
-                Spacer()
-                Text(ToolkitStrings.format("Shape %@ of %@", (selectedIndex + 1).formatted(), voicings.count.formatted())).font(.caption)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(voicing.name).toolkitDisplay().accessibilityAddTraits(.isHeader)
+                Text(voicing.quality.displayName).font(.subheadline).foregroundStyle(.secondary)
             }
-            HStack {
+            ToolkitReadoutPair {
+                Text(ToolkitStrings.format("Shape %@ of %@", (selectedIndex + 1).formatted(), voicings.count.formatted()))
+            } trailing: {
+                Text(voicing.baseFret > 1 ? ToolkitStrings.format("Fret %@", voicing.baseFret.formatted()) : ToolkitStrings.text("Open position"))
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            ChordDiagramView(voicing: voicing, revealsName: false,
+                fingerNumbers: showFingers ? fingering?.fingers : nil, barres: showFingers ? (fingering?.barres ?? []) : [])
+                .frame(maxWidth: .infinity)
+            ToolkitActionRow {
                 Button(ToolkitStrings.text("Previous")) { selectedIndex -= 1 }.disabled(selectedIndex == 0)
                 Button(ToolkitStrings.text("Next")) { selectedIndex += 1 }.disabled(selectedIndex + 1 >= voicings.count)
-                Spacer()
-                Text(voicing.baseFret > 1 ? ToolkitStrings.format("Fret %@", voicing.baseFret.formatted()) : ToolkitStrings.text("Open position"))
-                    .font(.caption).foregroundStyle(.secondary)
             }
-            ChordDiagramView(voicing: voicing, fingerNumbers: showFingers ? fingering?.fingers : nil,
-                barres: showFingers ? (fingering?.barres ?? []) : [])
-                .frame(maxWidth: .infinity)
+            .buttonStyle(ToolkitButtonStyle())
             if fingering != nil {
                 Toggle(ToolkitStrings.text("Show suggested fingers"), isOn: $showFingers)
                     .toggleStyle(ToolkitToggleStyle())

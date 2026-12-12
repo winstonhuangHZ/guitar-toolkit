@@ -144,16 +144,81 @@ public struct ToolkitToggleStyle: ToggleStyle {
     }
 }
 
+/// A consistent role for the one musical target or result that must read from a distance.
+struct ToolkitDisplay: ViewModifier {
+    enum Role {
+        case hero, prominent, choice
+
+        var points: CGFloat {
+            switch self {
+            case .hero: 48
+            case .prominent: 32
+            case .choice: 24
+            }
+        }
+    }
+
+    @ScaledMetric(relativeTo: .title) private var size: CGFloat
+    private let role: Role
+
+    init(role: Role) {
+        self.role = role
+        _size = ScaledMetric(wrappedValue: role.points, relativeTo: .title)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .font(.system(size: size, weight: role == .hero ? .bold : .semibold))
+            .monospacedDigit()
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+extension View {
+    func toolkitDisplay(_ role: ToolkitDisplay.Role = .hero) -> some View {
+        modifier(ToolkitDisplay(role: role))
+    }
+}
+
+/// Two readings share a line when they fit; at large text sizes each gets the full width.
+struct ToolkitReadoutPair<Leading: View, Trailing: View>: View {
+    @ViewBuilder var leading: Leading
+    @ViewBuilder var trailing: Trailing
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 24) {
+                leading.fixedSize(horizontal: true, vertical: false)
+                Spacer(minLength: 0)
+                trailing.fixedSize(horizontal: true, vertical: false)
+            }
+            VStack(alignment: .leading, spacing: 12) {
+                leading
+                trailing
+            }
+        }
+    }
+}
+
 struct ToolkitMetric: View {
     let title: LocalizedStringKey
     let value: String
+    var role: ToolkitDisplay.Role? = nil
+
+    @ViewBuilder
+    private var reading: some View {
+        if let role {
+            Text(value).toolkitDisplay(role)
+        } else {
+            Text(value).font(.headline.monospacedDigit()).fixedSize(horizontal: false, vertical: true)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title, bundle: ToolkitStrings.bundle).tunerSectionTitle()
-            Text(value).font(.title2.weight(.semibold).monospacedDigit())
+            reading
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 }

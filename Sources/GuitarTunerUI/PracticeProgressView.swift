@@ -20,10 +20,13 @@ public struct PracticeProgressView: View {
             VStack(spacing: 16) {
                 header
                 HStack(alignment: .top, spacing: 16) {
-                    progressionCard.frame(maxWidth: .infinity)
+                    ScrollView { progressionCard }
+                        .frame(maxWidth: .infinity)
                     VStack(alignment: .leading, spacing: 12) {
                         ToolkitChoiceGroup(title: "Details", selection: $showsHistory, values: [false, true]) { Text(ToolkitStrings.text($0 ? "Tuning history" : "This run")) }
-                        if showsHistory { ScrollView { historyCard } } else { scoreCard }
+                        ScrollView {
+                            if showsHistory { historyCard } else { scoreCard }
+                        }
                     }.frame(maxWidth: .infinity)
                 }.frame(maxHeight: .infinity, alignment: .top)
             }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -136,6 +139,15 @@ public struct PracticeProgressView: View {
                 Text(error).foregroundStyle(.secondary)
             }
 
+            if controller.isProgressionRunning, let voicing = controller.progressionCurrentVoicing {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(ToolkitStrings.text("Current chord")).tunerSectionTitle()
+                    Text(voicing.name).toolkitDisplay()
+                    Text(voicing.quality.displayName).font(.subheadline).foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
+
             // Chord chips with the result of the last run.
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
@@ -172,22 +184,13 @@ public struct PracticeProgressView: View {
                 Text(finishedSummary)
                     .font(.callout)
                     .foregroundStyle(controller.progressionAccuracy == 1 ? TunerTheme.inTune : Color.primary)
-            } else if controller.isProgressionRunning {
-                Text(nextChordHint)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
+            } else if !controller.isProgressionRunning {
                 Text("Start, and the metronome counts while the tuner scores every chord change.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
         .tunerCard()
-    }
-
-    private var nextChordHint: String {
-        guard let voicing = controller.progressionCurrentVoicing else { return "" }
-        return "Now: \(voicing.name) — \(voicing.quality.displayName)"
     }
 
     /// Key selector: the same roman numerals in any of the twelve keys, major or minor.
@@ -276,30 +279,22 @@ public struct PracticeProgressView: View {
     private var scoreCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(ToolkitStrings.text("This run")).tunerSectionTitle()
-            HStack(spacing: 18) {
-                metric("Accuracy", String(format: "%.0f%%", controller.progressionAccuracy * 100))
-                metric("Chords", "\(controller.progressionScores.filter(\.isCorrect).count)/\(controller.progressionScores.count)")
-                metric("Best streak", "\(controller.progressionBestStreak)")
+            ToolkitReadoutPair {
+                ToolkitMetric(title: "Accuracy", value: controller.progressionAccuracy.formatted(.percent.precision(.fractionLength(0))), role: .prominent)
+            } trailing: {
+                ToolkitMetric(title: "Chords", value: "\(controller.progressionScores.filter(\.isCorrect).count)/\(controller.progressionScores.count)", role: .choice)
             }
-            HStack {
+            ToolkitMetric(title: "Best streak", value: controller.progressionBestStreak.formatted())
+            ToolkitActionRow {
                 Button("Reset run") { controller.resetProgression() }
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
                 Button("Hear it") { controller.playProgressionReference(owner: captureOwner) }
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
-                Spacer()
             }
         }
         .tunerCard()
-    }
-
-    private func metric(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption2).foregroundStyle(.secondary)
-            Text(value).font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var historyCard: some View {

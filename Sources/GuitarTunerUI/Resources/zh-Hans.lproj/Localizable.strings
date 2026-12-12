@@ -565,3 +565,6 @@
 "odd metres come with their usual groupings" = "奇数拍默认按常见方式分组";
 "quarter notes" = "四分音符";
 "stopped" = "已停止";
+"Accuracy" = "正确率";
+"Best streak" = "最长连对";
+"Replays" = "重播次数";

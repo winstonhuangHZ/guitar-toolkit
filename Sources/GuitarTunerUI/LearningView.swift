@@ -69,11 +69,17 @@ struct LearningView: View {
         ToolkitPage(title: modes == LearningMode.games ? "Games" : "Ear Training") {
             ToolkitSection {
                 if let result {
-                    Text(ToolkitStrings.text("Session complete")).font(.system(.title, design: .rounded).weight(.semibold))
-                    Text(ToolkitStrings.format("%@ / %@ correct · %@ skipped", result.correct.formatted(), result.total.formatted(), result.skipped.formatted()))
-                    if result.total > 0 {
-                        Text(Double(result.correct) / Double(result.total), format: .percent.precision(.fractionLength(0)))
+                    Text(ToolkitStrings.text("Session complete")).toolkitPageTitle()
+                    ToolkitReadoutPair {
+                        ToolkitMetric(title: "Correct", value: "\(result.correct.formatted()) / \(result.total.formatted())", role: .hero)
+                    } trailing: {
+                        if result.total > 0 {
+                            ToolkitMetric(title: "Accuracy", value: (Double(result.correct) / Double(result.total))
+                                .formatted(.percent.precision(.fractionLength(0))), role: .prominent)
+                        }
                     }
+                    ToolkitMetric(title: "Skipped", value: result.skipped.formatted())
+                    Divider()
                     let errors = Dictionary(grouping: result.review, by: \.explanation)
                     ForEach(errors.keys.sorted(), id: \.self) { key in
                         Text(ToolkitStrings.format("%@ · %@ to review", ToolkitStrings.text(key), (errors[key]?.count ?? 0).formatted()))
@@ -239,9 +245,8 @@ struct LearningView: View {
 
     private func session(_ item: LearningQuestion) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack {
+            ToolkitActionRow {
                 Text(ToolkitStrings.format("Question %@ of %@", (index + 1).formatted(), questions.count.formatted())).tunerSectionTitle().monospacedDigit()
-                Spacer()
                 if timed, activeSince != nil, feedbackStarted == nil {
                     TimelineView(.periodic(from: .now, by: 1)) { _ in
                         Text(Duration.seconds(elapsed), format: .time(pattern: .minuteSecond))
@@ -265,12 +270,20 @@ struct LearningView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.secondary)
                         Text(item.explanation)
-                            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                            .toolkitDisplay()
                         if controller.capoFret > 0 {
                             Text(ToolkitStrings.format("%@ shape", diagram.name))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(localizedPrompt(item))
+                    .accessibilityAddTraits(.isHeader)
+                } else if selection == .switching {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(item.explanation).toolkitDisplay()
+                        Text(localizedPrompt(item)).font(.callout).foregroundStyle(.secondary)
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(localizedPrompt(item))
@@ -318,6 +331,7 @@ struct LearningView: View {
                 }
                 if let offsets = item.tapOffsets {
                     Text(ToolkitStrings.format("%@ / %@ taps", tapTimes.count.formatted(), offsets.count.formatted()))
+                        .toolkitDisplay(.prominent)
                     Button(ToolkitStrings.text("Tap")) {
                         tapTimes.append(ProcessInfo.processInfo.systemUptime)
                         if tapTimes.count == offsets.count {
@@ -356,6 +370,8 @@ struct LearningView: View {
                             Button { submit(option, for: item) } label: {
                                 HStack {
                                     Text(localizedAnswer(item.choices[option]))
+                                        .font(selection.usesChordInput || selection == .memory ? .title2.weight(.semibold) : .headline)
+                                        .fixedSize(horizontal: false, vertical: true)
                                     Spacer()
                                     if answer != nil && option == item.correct { Image(systemName: "checkmark") }
                                     else if answer == option { Image(systemName: "xmark") }

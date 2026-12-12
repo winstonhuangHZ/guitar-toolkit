@@ -46,8 +46,14 @@ struct PitchChallengeView: View {
         ToolkitPage(title: "Pitch Challenge") {
             if let round {
                 if answered == trialCount {
-                    Text(ToolkitStrings.format("%@ / %@ correct · %@ skipped · %@ replays", correctByOffset.values.reduce(0, +).formatted(), (answered - skipped).formatted(), skipped.formatted(), replayCount.formatted()))
-                        .font(.headline)
+                    ToolkitSection {
+                        ToolkitMetric(title: "Correct", value: "\(correctByOffset.values.reduce(0, +).formatted()) / \((answered - skipped).formatted())", role: .hero)
+                        ToolkitReadoutPair {
+                            ToolkitMetric(title: "Skipped", value: skipped.formatted())
+                        } trailing: {
+                            ToolkitMetric(title: "Replays", value: replayCount.formatted())
+                        }
+                    }
                     ForEach(PitchChallengeRound.offsets, id: \.self) { offset in
                         if let total = totalByOffset[offset] {
                             Text(ToolkitStrings.format("%@¢ · %@ / %@ correct", offset.formatted(), correctByOffset[offset, default: 0].formatted(), total.formatted()))
@@ -61,7 +67,7 @@ struct PitchChallengeView: View {
                     ToolkitSection {
                         HStack(spacing: 14) {
                             Image(systemName: "waveform").accessibilityHidden(true)
-                            Text("A → B").font(.largeTitle.weight(.semibold))
+                            Text("A → B").toolkitDisplay()
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         Text(ToolkitStrings.text("Is B higher or lower?")).font(.headline)
@@ -74,14 +80,17 @@ struct PitchChallengeView: View {
                             .opacity(playback == nil ? 0 : 1)
                             .accessibilityHidden(playback == nil)
                     }
-                    HStack {
+                    ToolkitActionRow {
                         Button { answer(higher: false) } label: {
-                            Label(ToolkitStrings.text("Lower"), systemImage: "arrow.down").frame(maxWidth: .infinity, minHeight: 44)
+                            Label(ToolkitStrings.text("Lower"), systemImage: "arrow.down").toolkitDisplay(.choice)
+                                .frame(maxWidth: .infinity, minHeight: 44)
                         }
                         Button { answer(higher: true) } label: {
-                            Label(ToolkitStrings.text("Higher"), systemImage: "arrow.up").frame(maxWidth: .infinity, minHeight: 44)
+                            Label(ToolkitStrings.text("Higher"), systemImage: "arrow.up").toolkitDisplay(.choice)
+                                .frame(maxWidth: .infinity, minHeight: 44)
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .buttonStyle(ToolkitButtonStyle())
                     .disabled(!listened || playback != nil || feedback != nil)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 54))]) {

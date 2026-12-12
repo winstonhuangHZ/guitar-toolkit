@@ -108,7 +108,8 @@ public enum TunerFormat {
 
 public extension View {
     func toolkitPageTitle() -> some View {
-        font(.title2.weight(.semibold))
+        font(.title.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
     }
 

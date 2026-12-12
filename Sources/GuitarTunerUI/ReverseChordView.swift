@@ -75,12 +75,16 @@ struct ReverseChordView: View {
             } else {
                 Text("Possible chords").tunerSectionTitle()
                 ForEach(matches) { match in
-                    HStack {
-                        Text(match.name).font(.title3.weight(.semibold))
-                        Text(match.quality.displayName).foregroundStyle(.secondary)
-                        Spacer()
-                        if match.bass != match.root { Text("Bass: \(match.bass.sharpName)").font(.caption).foregroundStyle(.secondary) }
+                    ToolkitReadoutPair {
+                        Text(match.name).toolkitDisplay(.prominent)
+                    } trailing: {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(match.quality.displayName).font(.subheadline)
+                            if match.bass != match.root { Text("Bass: \(match.bass.sharpName)").font(.caption) }
+                        }
+                        .foregroundStyle(.secondary)
                     }
+                    .accessibilityElement(children: .combine)
                 }
                 Text("Matches use the complete set of sounding pitch classes; slash names show the lowest note.").font(.caption).foregroundStyle(.secondary)
             }

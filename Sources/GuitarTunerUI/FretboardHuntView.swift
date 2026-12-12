@@ -50,25 +50,37 @@ struct FretboardHuntView: View {
             Text(ToolkitStrings.format("%@ · Capo %@ · Frets %@–%@", controller.preset.name, controller.capoFret.formatted(), lowerFret.formatted(), upperFret.formatted()))
                 .foregroundStyle(.secondary)
             if let round, let target {
-                if let deadline {
-                    TimelineView(.periodic(from: .now, by: 1)) { _ in
-                        Text(ToolkitStrings.format("Seconds left: %@", secondsLeft(until: deadline).formatted()))
-                            .monospacedDigit()
-                    }
-                } else if let frozenSeconds {
-                    Text(ToolkitStrings.format("Seconds left: %@", frozenSeconds.formatted())).monospacedDigit()
-                }
                 let note = Note(midiNumber: 60 + target).name.sharpName
-                switch mode {
-                case .findAll: Text(ToolkitStrings.format("Find every %@", note)).font(.title)
-                case .findOne: Text(ToolkitStrings.format("Find a %@", note)).font(.title)
-                case .namePosition: Text(ToolkitStrings.text("Name the marked position")).font(.title)
-                }
-                if mode != .namePosition {
-                    HStack {
-                        ToolkitMetric(title: "Found", value: "\(round.found.count) / \(mode == .findAll ? round.answers.count : 1)")
-                        ToolkitMetric(title: "Mistakes", value: String(round.mistakes))
-                    }.tunerCard(padding: 12)
+                ToolkitSection {
+                    switch mode {
+                    case .findAll, .findOne:
+                        let prompt = ToolkitStrings.format(mode == .findAll ? "Find every %@" : "Find a %@", note)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(note).toolkitDisplay()
+                            Text(prompt).font(.callout).foregroundStyle(.secondary)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(prompt)
+                        .accessibilityAddTraits(.isHeader)
+                    case .namePosition:
+                        Text(ToolkitStrings.text("Name the marked position")).toolkitPageTitle()
+                    }
+                    ToolkitReadoutPair {
+                        if mode != .namePosition {
+                            ToolkitMetric(title: "Found", value: "\(round.found.count) / \(mode == .findAll ? round.answers.count : 1)", role: .prominent)
+                        }
+                    } trailing: {
+                        if let deadline {
+                            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                                ToolkitMetric(title: "Time left", value: secondsLeft(until: deadline).formatted(), role: .choice)
+                            }
+                        } else if let frozenSeconds {
+                            ToolkitMetric(title: "Time left", value: frozenSeconds.formatted(), role: .choice)
+                        }
+                    }
+                    if mode != .namePosition {
+                        ToolkitMetric(title: "Mistakes", value: round.mistakes.formatted())
+                    }
                 }
                 ScrollView(.horizontal) {
                     Grid(alignment: .leading, horizontalSpacing: 4, verticalSpacing: 4) {
@@ -133,7 +145,7 @@ struct FretboardHuntView: View {
                     }
                     Text(message).font(.headline)
                 }
-                HStack {
+                ToolkitActionRow {
                     if mode != .namePosition {
                         Button(ToolkitStrings.text("Hint")) {
                             guard canAct else { return }

@@ -7,6 +7,7 @@ struct ChordTimeAttackView: View {
     var quickPlay = false
 
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicType
     @AppStorage("timeAttack.pack") private var pack = Pack.open
     @AppStorage("timeAttack.duration") private var duration = 30
     @AppStorage("recordsPracticeJournal") private var recordsPractice = true
@@ -170,20 +171,28 @@ struct ChordTimeAttackView: View {
 
     private func play(_ session: ChordTimeAttack) -> some View {
         VStack(spacing: 16) {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 105), spacing: 12)], spacing: 12) {
-                ToolkitMetric(title: "Score", value: String(session.score))
-                ToolkitMetric(title: "Streak", value: String(session.streak))
-                ToolkitMetric(title: "Question", value: String(session.number))
-                if !session.finished {
-                    ToolkitMetric(title: "Time left", value: Duration.seconds(session.remaining.rounded(.up))
-                        .formatted(.time(pattern: .minuteSecond)))
+            VStack(alignment: .leading, spacing: 10) {
+                ToolkitReadoutPair {
+                    ToolkitMetric(title: "Score", value: session.score.formatted(), role: .hero)
+                } trailing: {
+                    if !session.finished {
+                        ToolkitMetric(title: "Time left", value: Duration.seconds(session.remaining.rounded(.up))
+                            .formatted(.time(pattern: .minuteSecond)), role: .prominent)
+                    }
+                }
+                Divider()
+                ToolkitReadoutPair {
+                    ToolkitMetric(title: "Streak", value: session.streak.formatted())
+                } trailing: {
+                    ToolkitMetric(title: "Question", value: session.number.formatted())
                 }
             }
-            .tunerCard(padding: 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .tunerCard()
             if session.finished {
                 let best = PracticeJournal.shared.games.filter { $0.game == .timeAttack && $0.configuration == bestKey }
                     .compactMap { $0.metrics["score"] }.max() ?? session.score
-                Text(ToolkitStrings.text("Time’s up"))
+                Text(ToolkitStrings.text("Time’s up")).toolkitPageTitle()
                 Text(ToolkitStrings.format("%@ correct of %@ · Longest streak %@", (session.score / 10).formatted(), session.answered.formatted(), session.longestStreak.formatted()))
                 Text(ToolkitStrings.format("Personal best: %@", best.formatted()))
                 Button(ToolkitStrings.text("Play again")) { start() }.buttonStyle(ToolkitButtonStyle(prominent: true))
@@ -196,16 +205,26 @@ struct ChordTimeAttackView: View {
                             .padding(.vertical, 12)
                             .tunerInset()
                     }
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())]) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: dynamicType.isAccessibilitySize ? 1 : 2)) {
                         ForEach(session.choices.indices, id: \.self) { index in
                             answerButton(index, session: session)
                         }
                     }
                     .disabled(!session.running)
-                    Text(localizedFeedback(session.lastFeedback))
-                        .frame(minHeight: 36)
-                        .accessibilityAddTraits(.updatesFrequently)
-                    HStack {
+                    VStack(spacing: 3) {
+                        if session.showingFeedback {
+                            Text(session.target).toolkitDisplay(.prominent)
+                                .accessibilityHidden(true)
+                        }
+                        Text(localizedFeedback(session.lastFeedback))
+                            .font(.callout.weight(.medium))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(minHeight: 60)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityAddTraits(.updatesFrequently)
+                    ToolkitActionRow {
                         Button(ToolkitStrings.text("Pause")) { game?.pause(at: now) }
                         Button(ToolkitStrings.text("Skip")) { submit(nil, for: session.attempt) }
                     }
@@ -265,10 +284,17 @@ struct ChordTimeAttackView: View {
                     .accessibilityHidden(true)
                 #endif
                 Text(answer)
+                    .toolkitDisplay(.choice)
+                    .multilineTextAlignment(.center)
+                if session.showingFeedback, answer == session.target {
+                    Image(systemName: "checkmark").accessibilityHidden(true)
+                }
             }
             .frame(maxWidth: .infinity, minHeight: 48)
+            .padding(.vertical, 4)
         }
-        .buttonStyle(ToolkitButtonStyle())
+        .buttonStyle(ToolkitButtonStyle(prominent: session.showingFeedback && answer == session.target))
+        .accessibilityValue(session.showingFeedback && answer == session.target ? ToolkitStrings.text("Correct!") : "")
     }
 
     private func localizedFeedback(_ feedback: ChordTimeAttack.Feedback?) -> String {

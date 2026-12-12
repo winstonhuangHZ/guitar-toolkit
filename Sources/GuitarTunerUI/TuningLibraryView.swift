@@ -157,7 +157,8 @@ struct TuningLibraryView: View {
     private var libraryTitle: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(ToolkitStrings.text("Tuning Library")).toolkitPageTitle()
-            Text(ToolkitStrings.format("Current · %@", controller.preset.name)).font(.caption).foregroundStyle(.secondary)
+            Text("Current", bundle: ToolkitStrings.bundle).tunerSectionTitle()
+            Text(controller.preset.name).toolkitDisplay(.prominent)
         }
     }
 
