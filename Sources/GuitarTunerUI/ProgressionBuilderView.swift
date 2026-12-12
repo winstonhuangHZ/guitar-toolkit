@@ -44,7 +44,7 @@ struct ProgressionBuilderView: View {
             ToolkitSection {
                 DisclosureGroup("Import, export and share") {
                     TextEditor(text: $transfer).frame(minHeight: 70).accessibilityLabel("Progression JSON")
-                    HStack {
+                    ToolkitActionRow {
                         Button("Show JSON") { export() }
                         Button("Import JSON") { loadImport() }
                         ShareLink(item: textDescription) { Text("Share chord text") }
@@ -53,7 +53,7 @@ struct ProgressionBuilderView: View {
             }
             if let error { Text(error).foregroundStyle(.secondary) }
             ToolkitSection {
-                HStack {
+                ToolkitActionRow {
                     Button("Save") { save() }
                     Button("Use for practice") { apply() }.buttonStyle(ToolkitButtonStyle(prominent: true))
                     Button("Delete saved", role: .destructive) {

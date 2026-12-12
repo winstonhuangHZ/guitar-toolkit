@@ -47,14 +47,7 @@ public struct TunerView: View {
                         .tunerCard()
                     }
                     TunerPrimaryButton(controller: controller, wantsCapture: $wantsCapture, owner: captureOwner)
-                    StringPickerView(
-                        preset: controller.preset,
-                        selection: controller.stringSelection,
-                        referencePitch: controller.referencePitch,
-                        detectedStringID: controller.detectedStringID,
-                        onSelect: { controller.stringSelection = $0 }
-                    )
-                    .tunerCard()
+                    LiveStringPicker(controller: controller)
                     TunerControlsView(controller: controller)
                         .tunerCard()
                     DisclosureGroup(ToolkitStrings.text("Signal details")) {
@@ -380,6 +373,7 @@ private struct LiveStringPicker: View {
     var body: some View {
         StringPickerView(preset: controller.preset, selection: controller.stringSelection,
                          referencePitch: controller.referencePitch,
+                         capoFret: controller.capoFret,
                          detectedStringID: controller.detectedStringID,
                          onSelect: { controller.stringSelection = $0 })
             .tunerCard()

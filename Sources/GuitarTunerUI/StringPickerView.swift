@@ -11,6 +11,7 @@ public struct StringPickerView: View {
     public var preset: TuningPreset
     public var selection: StringSelection
     public var referencePitch: Double
+    public var capoFret: Int
     /// String currently detected by the tuner, highlighted subtly.
     public var detectedStringID: Int?
     public var onSelect: (StringSelection) -> Void
@@ -19,12 +20,14 @@ public struct StringPickerView: View {
         preset: TuningPreset,
         selection: StringSelection,
         referencePitch: Double,
+        capoFret: Int = 0,
         detectedStringID: Int?,
         onSelect: @escaping (StringSelection) -> Void
     ) {
         self.preset = preset
         self.selection = selection
         self.referencePitch = referencePitch
+        self.capoFret = capoFret
         self.detectedStringID = detectedStringID
         self.onSelect = onSelect
     }
@@ -57,8 +60,17 @@ public struct StringPickerView: View {
     @ViewBuilder
     private var chips: some View {
         chip(title: ToolkitStrings.text("Auto"), subtitle: ToolkitStrings.text(preset.isChromatic ? "note" : "any string"), isSelected: selection == .automatic, isDetected: false, action: { onSelect(.automatic) })
-        ForEach(leftHanded ? Array(preset.strings.reversed()) : preset.strings) { string in
-            chip(title: string.noteName, subtitle: string.frequency(referencePitch: referencePitch).formatted(.number.precision(.fractionLength(1))), isSelected: selection == .locked(string.id), isDetected: detectedStringID == string.id, action: { onSelect(.locked(string.id)) })
+        let targets = preset.strings(capoFret: capoFret)
+        ForEach(leftHanded ? Array(targets.reversed()) : targets) { string in
+            let number = (targets.count - string.id).formatted()
+            let repeated = targets.contains { $0.id != string.id && $0.midiNumber == string.midiNumber }
+            let hertz = string.frequency(referencePitch: referencePitch).formatted(.number.precision(.fractionLength(1)))
+            chip(title: repeated ? "\(number) · \(string.noteName)" : string.noteName,
+                 subtitle: hertz,
+                 isSelected: selection == .locked(string.id),
+                 isDetected: detectedStringID == string.id,
+                 spokenLabel: ToolkitStrings.format("String %@ · %@ · %@ Hz", number, string.noteName, hertz),
+                 action: { onSelect(.locked(string.id)) })
         }
     }
 
@@ -67,6 +79,7 @@ public struct StringPickerView: View {
         subtitle: String,
         isSelected: Bool,
         isDetected: Bool,
+        spokenLabel: String? = nil,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
@@ -98,7 +111,8 @@ public struct StringPickerView: View {
             .foregroundStyle(isSelected ? TunerTheme.onAccent : Color.primary)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(title), \(subtitle)")
+        .accessibilityLabel(spokenLabel ?? "\(title), \(subtitle)")
+        .accessibilityValue(isDetected ? ToolkitStrings.text("Detected") : "")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: isSelected)
     }

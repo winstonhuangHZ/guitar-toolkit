@@ -120,7 +120,7 @@ struct ChordTimeAttackView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text(ToolkitStrings.text(option.rawValue)).font(.headline)
+                                Text(ToolkitStrings.text(option == .all ? "Library chords" : option.rawValue)).font(.headline)
                                 Text(names.isEmpty ? ToolkitStrings.text("No playable chords") :
                                      ToolkitStrings.playableChordCount(names.count) + " · " + names.prefix(8).joined(separator: ", "))
                                     .font(.caption)
@@ -153,8 +153,8 @@ struct ChordTimeAttackView: View {
                 Text(ToolkitStrings.text("Positions 1–4")).tag(1)
                 Text(ToolkitStrings.text("Higher positions")).tag(2)
             }
+            let selected = Set(customChords.split(separator: "|").map(String.init))
             ForEach((catalog[.all] ?? [:]).keys.sorted(), id: \.self) { name in
-                let selected = Set(customChords.split(separator: "|").map(String.init))
                 Toggle(name, isOn: Binding(
                     get: { selected.contains(name) },
                     set: { enabled in

@@ -37,7 +37,7 @@ public struct ChordPracticeView: View {
         ZStack {
             TunerTheme.background
             #if os(macOS)
-            macLayout
+            ScrollView { macLayout }
             #else
             ScrollView {
                 VStack(spacing: 16) {
@@ -75,14 +75,15 @@ public struct ChordPracticeView: View {
     private var macLayout: some View {
         VStack(alignment: .leading, spacing: 14) {
             header
+            chordShortcuts
             HStack(spacing: 12) {
-                Picker("Root", selection: $selectedRoot) {
+                Picker(ToolkitStrings.text("Root"), selection: $selectedRoot) {
                     ForEach(NoteName.allCases, id: \.self) { root in
                         Text(root.sharpName).tag(root)
                     }
                 }
                 .frame(maxWidth: 160)
-                Picker("Quality", selection: $selectedQuality) {
+                Picker(ToolkitStrings.text("Quality"), selection: $selectedQuality) {
                     ForEach(ChordQuality.allCases) { quality in
                         Text(quality.displayName).tag(quality)
                     }
@@ -120,17 +121,17 @@ public struct ChordPracticeView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text("Chord practice").toolkitPageTitle()
+                Text(ToolkitStrings.text("Chord Practice")).toolkitPageTitle()
                 Text("\(controller.preset.name) · \(soundingTuning.noteSummary)")
                     .font(.caption).foregroundStyle(.secondary)
                 if controller.capoFret > 0 {
-                    Text("Capo \(controller.capoFret): frets are relative to the capo; chord names are sounding pitches.")
+                    Text(ToolkitStrings.format("Capo %@: frets are relative to the capo; chord names are sounding pitches.", controller.capoFret.formatted()))
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
             Spacer()
             if !controller.isRunning {
-                Button("Listen") { Task { await controller.requestCapture(for: captureOwner, workload: .chord) } }.buttonStyle(ToolkitButtonStyle(prominent: true))
+                Button(ToolkitStrings.text("Listen")) { Task { await controller.requestCapture(for: captureOwner, workload: .chord) } }.buttonStyle(ToolkitButtonStyle(prominent: true))
             }
         }
     }
@@ -145,19 +146,18 @@ public struct ChordPracticeView: View {
         }
     }
 
-    private var chordPicker: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Choose a chord").tunerSectionTitle()
+    private var chordShortcuts: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            #if os(macOS)
             HStack {
-                TextField("Search chord names", text: $chordQuery)
-                Menu("Quick chords") {
-                    Section("Favorites") { chordButtons(quick.favoriteChords) }
-                    Section("Recent") { chordButtons(quick.recentChords) }
-                }
-                Button(quick.favoriteChords.contains(chordChoice) ? "Unfavorite" : "Favorite") {
-                    quick.toggleFavorite(chord: chordChoice)
-                }
+                TextField(ToolkitStrings.text("Search chord names"), text: $chordQuery)
+                quickActions
             }
+            #else
+            TextField(ToolkitStrings.text("Search chord names"), text: $chordQuery)
+                .textFieldStyle(.roundedBorder)
+            ToolkitActionRow { quickActions }
+            #endif
             if !chordQuery.trimmingCharacters(in: .whitespaces).isEmpty {
                 let search = chordQuery.replacingOccurrences(of: "#", with: "♯").replacingOccurrences(of: "b", with: "♭")
                 let matches = NoteName.allCases.flatMap { root in
@@ -166,19 +166,42 @@ public struct ChordPracticeView: View {
                     choice.name.localizedCaseInsensitiveContains(search) ||
                     (choice.root.flatName + choice.quality.symbol).localizedCaseInsensitiveContains(search)
                 }
-                if matches.isEmpty { Text("No matching chords").foregroundStyle(.secondary) }
-                else { Menu("Search results") { chordButtons(Array(matches.prefix(30))) } }
+                if matches.isEmpty { Text(ToolkitStrings.text("No matching chords")).foregroundStyle(.secondary) }
+                else { Menu(ToolkitStrings.text("Search results")) { chordButtons(Array(matches.prefix(30))) } }
             }
+        }
+    }
+
+    @ViewBuilder private var quickActions: some View {
+        Menu(ToolkitStrings.text("Favorites & Recent")) {
+            Section(ToolkitStrings.text("Favorites")) { chordButtons(quick.favoriteChords) }
+            Section(ToolkitStrings.text("Recent")) { chordButtons(quick.recentChords) }
+        }
+        let saved = quick.favoriteChords.contains(chordChoice)
+        Button {
+            quick.toggleFavorite(chord: chordChoice)
+        } label: {
+            Label(ToolkitStrings.text(saved ? "Remove favorite" : "Favorite"),
+                  systemImage: saved ? "star.fill" : "star")
+        }
+        .buttonStyle(ToolkitButtonStyle())
+        .accessibilityValue(chordChoice.name)
+    }
+
+    private var chordPicker: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(ToolkitStrings.text("Choose a chord")).tunerSectionTitle()
+            chordShortcuts
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
                     ForEach(NoteName.allCases, id: \.self) { root in
                         Button(root.sharpName) { selectedRoot = root }
-                            .buttonStyle(ToolkitButtonStyle())
-                            .tint(root == selectedRoot ? TunerTheme.accent : .secondary)
+                            .buttonStyle(ToolkitButtonStyle(prominent: root == selectedRoot))
+                            .accessibilityAddTraits(root == selectedRoot ? .isSelected : [])
                     }
                 }
             }
-            Picker("Quality", selection: $selectedQuality) {
+            Picker(ToolkitStrings.text("Quality"), selection: $selectedQuality) {
                 ForEach(ChordQuality.allCases) { quality in
                     Text(quality.displayName).tag(quality)
                 }
@@ -193,20 +216,21 @@ public struct ChordPracticeView: View {
                 Text(voicing.name).font(.system(size: 32, weight: .semibold, design: .rounded))
                 Text(voicing.quality.displayName).foregroundStyle(.secondary)
                 Spacer()
-                Text("Shape \(selectedIndex + 1) of \(voicings.count)").font(.caption)
+                Text(ToolkitStrings.format("Shape %@ of %@", (selectedIndex + 1).formatted(), voicings.count.formatted())).font(.caption)
             }
             HStack {
-                Button("Previous") { selectedIndex -= 1 }.disabled(selectedIndex == 0)
-                Button("Next") { selectedIndex += 1 }.disabled(selectedIndex + 1 >= voicings.count)
+                Button(ToolkitStrings.text("Previous")) { selectedIndex -= 1 }.disabled(selectedIndex == 0)
+                Button(ToolkitStrings.text("Next")) { selectedIndex += 1 }.disabled(selectedIndex + 1 >= voicings.count)
                 Spacer()
-                Text(voicing.baseFret > 1 ? "Fret \(voicing.baseFret)" : "Open position")
+                Text(voicing.baseFret > 1 ? ToolkitStrings.format("Fret %@", voicing.baseFret.formatted()) : ToolkitStrings.text("Open position"))
                     .font(.caption).foregroundStyle(.secondary)
             }
             ChordDiagramView(voicing: voicing, fingerNumbers: showFingers ? fingering?.fingers : nil,
                 barres: showFingers ? (fingering?.barres ?? []) : [])
                 .frame(maxWidth: .infinity)
             if fingering != nil {
-                Toggle("Show suggested fingers", isOn: $showFingers)
+                Toggle(ToolkitStrings.text("Show suggested fingers"), isOn: $showFingers)
+                    .toggleStyle(ToolkitToggleStyle())
                 if showFingers {
                     Text(fingering?.source == .community
                          ? "Community reference · 1 index, 2 middle, 3 ring, 4 little. Adjust for your hand."
@@ -220,7 +244,7 @@ public struct ChordPracticeView: View {
             Text("Candidate shapes are based on note and fret limits; check that each one is comfortable to play.")
                 .font(.caption).foregroundStyle(.secondary)
             Button { controller.playPracticeChord(capoFret: 0, owner: captureOwner) } label: {
-                Label("Hear this chord", systemImage: "speaker.wave.2.fill")
+                Label(ToolkitStrings.text("Hear this chord"), systemImage: "speaker.wave.2.fill")
             }.buttonStyle(ToolkitButtonStyle(prominent: true))
         }.tunerCard()
     }
@@ -260,7 +284,7 @@ private struct LiveChordCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Notes heard in the chord").tunerSectionTitle()
+                Text(ToolkitStrings.text("Notes heard in the chord")).tunerSectionTitle()
                 Spacer()
                 if controller.chordDetection.evidence == .probable,
                    let best = controller.chordDetection.best {
@@ -276,7 +300,7 @@ private struct LiveChordCard: View {
             if let evaluation = controller.chordEvaluation {
                 Text(evaluation.summary).font(.callout)
             } else {
-                Text("Strum the chord and let it ring.").font(.callout).foregroundStyle(.secondary)
+                Text(ToolkitStrings.text("Strum the chord and let it ring.")).font(.callout).foregroundStyle(.secondary)
             }
             Text("This detects note names across the chord, not which string played them. Harmonics and room noise can affect the result.")
                 .font(.caption).foregroundStyle(.secondary)
@@ -337,6 +361,7 @@ private struct ChordShapeCheckPanel: View {
             Text(ToolkitStrings.text("Check chord shape")).tunerSectionTitle()
             if let shapeStatus {
                 ProgressView(value: Double(shapeStatus.completed), total: Double(max(1, shapeStatus.total)))
+                    .accessibilityLabel(ToolkitStrings.text("Check chord shape"))
                     .accessibilityValue("\(shapeStatus.completed) / \(shapeStatus.total)")
                 if let current = shapeStatus.current {
                     Text(ToolkitStrings.format("Pluck string %@ · %@", current.stringNumber.formatted(),
@@ -418,7 +443,7 @@ private struct ChordShapeCheckPanel: View {
 
     private var manualCheck: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Select a sounding string, mute all strings briefly, then pluck only that string while holding the shape.")
+            Text(ToolkitStrings.text("Select a sounding string, mute all strings briefly, then pluck only that string while holding the shape."))
                 .font(.caption).foregroundStyle(.secondary)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
@@ -431,8 +456,8 @@ private struct ChordShapeCheckPanel: View {
                                 checkReady = false
                                 checkStarted = Date.timeIntervalSinceReferenceDate
                             }
-                            .buttonStyle(ToolkitButtonStyle())
-                            .tint(checkedString == index ? TunerTheme.accent : .secondary)
+                            .buttonStyle(ToolkitButtonStyle(prominent: checkedString == index))
+                            .accessibilityAddTraits(checkedString == index ? .isSelected : [])
                         }
                     }
                 }

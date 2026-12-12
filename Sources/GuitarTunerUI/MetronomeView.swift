@@ -41,7 +41,7 @@ public struct MetronomeView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Metronome")
+                Text(ToolkitStrings.text("Metronome"))
                     .toolkitPageTitle()
                 Text(controller.metronomePattern.displayName)
                     .font(.caption)
@@ -52,7 +52,7 @@ public struct MetronomeView: View {
                 controller.toggleMetronome()
             } label: {
                 Label(
-                    controller.isMetronomeRunning ? "Stop" : "Start",
+                    ToolkitStrings.text(controller.isMetronomeRunning ? "Stop" : "Start"),
                     systemImage: controller.isMetronomeRunning ? "stop.fill" : "play.fill"
                 )
             }
@@ -83,7 +83,7 @@ public struct MetronomeView: View {
                     .foregroundStyle(pulse > 0.4 ? TunerTheme.inTune : Color.primary)
             }
 
-            Text(controller.lastBeat.map { "bar \($0.barNumber) · beat \($0.beatNumber)" } ?? "stopped")
+            Text(controller.lastBeat.map { ToolkitStrings.format("bar %@ · beat %@", $0.barNumber.formatted(), $0.beatNumber.formatted()) } ?? ToolkitStrings.text("stopped"))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
@@ -93,14 +93,14 @@ public struct MetronomeView: View {
     private var patternCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("Time signature").tunerSectionTitle()
+                Text(ToolkitStrings.text("Time signature")).tunerSectionTitle()
                 Spacer()
-                Text("odd metres come with their usual groupings")
+                Text(ToolkitStrings.text("odd metres come with their usual groupings"))
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }
             #if os(macOS)
-            Picker("Time signature", selection: Binding(get: { controller.metronomePattern.id }, set: { id in
+            Picker(ToolkitStrings.text("Time signature"), selection: Binding(get: { controller.metronomePattern.id }, set: { id in
                 if let pattern = MetronomePattern.all.first(where: { $0.id == id }) { controller.setMetronomePattern(pattern) }
             })) {
                 ForEach(MetronomePattern.all) { pattern in
@@ -108,7 +108,7 @@ public struct MetronomeView: View {
                 }
             }
             .pickerStyle(.menu)
-            Text("Grouping: \(controller.metronomePattern.grouping.map(String.init).joined(separator: "+"))")
+            Text(ToolkitStrings.format("Grouping: %@", controller.metronomePattern.grouping.map(String.init).joined(separator: "+")))
                 .font(.caption).foregroundStyle(.secondary)
             #else
             LazyVGrid(
@@ -148,6 +148,7 @@ public struct MetronomeView: View {
                         )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(pattern.id == controller.metronomePattern.id ? .isSelected : [])
                 }
             }
             #endif
@@ -157,19 +158,20 @@ public struct MetronomeView: View {
 
     private var tempoCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Tempo").tunerSectionTitle()
-                Spacer()
-                Button("Tap") { tapped() }
+            Text(ToolkitStrings.text("Tempo")).tunerSectionTitle()
+            ToolkitActionRow {
+                Button(ToolkitStrings.text("Tap")) { tapped() }
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
                 Button("−") { controller.setMetronomeTempo(controller.metronomeTempo - 1) }
+                    .accessibilityLabel(ToolkitStrings.text("Decrease tempo"))
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
                 Button("+") { controller.setMetronomeTempo(controller.metronomeTempo + 1) }
+                    .accessibilityLabel(ToolkitStrings.text("Increase tempo"))
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
-                Button("Common") { controller.setMetronomeTempo(90) }
+                Button("90 BPM") { controller.setMetronomeTempo(90) }
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
             }
@@ -182,6 +184,8 @@ public struct MetronomeView: View {
                 step: 1
             )
             .tint(TunerTheme.accent)
+            .accessibilityLabel(ToolkitStrings.text("Tempo"))
+            .accessibilityValue("\(Int(controller.metronomeTempo.rounded())) BPM")
 
             Text(tempoHint)
                 .font(.caption2)
@@ -191,10 +195,10 @@ public struct MetronomeView: View {
     }
 
     private var optionsCard: some View {
-        DisclosureGroup("Playback options") {
+        DisclosureGroup(ToolkitStrings.text("Playback options")) {
             VStack(alignment: .leading, spacing: 12) {
                 Toggle(
-                    "Accent the downbeat and group starts",
+                    ToolkitStrings.text("Accent the downbeat and group starts"),
                     isOn: Binding(
                         get: { controller.metronomeAccentsEnabled },
                         set: { controller.setMetronomeAccents($0) }
@@ -203,7 +207,7 @@ public struct MetronomeView: View {
                 .toggleStyle(ToolkitToggleStyle())
 
                 HStack {
-                    Text("Volume").tunerSectionTitle()
+                    Text(ToolkitStrings.text("Volume")).tunerSectionTitle()
                     Slider(
                         value: Binding(
                             get: { controller.metronomeVolume },
@@ -212,7 +216,7 @@ public struct MetronomeView: View {
                         in: 0...1
                     )
                     .tint(TunerTheme.inTune)
-                    .accessibilityLabel("Metronome volume")
+                    .accessibilityLabel(ToolkitStrings.text("Metronome volume"))
                 }
             }
             .padding(.top, 12)
@@ -225,12 +229,12 @@ public struct MetronomeView: View {
     private var tempoHint: String {
         let pattern = controller.metronomePattern
         let noteName: String = switch pattern.noteValue {
-        case 4: "quarter notes"
-        case 8: "eighth notes"
-        default: "1/\(pattern.noteValue) notes"
+        case 4: ToolkitStrings.text("quarter notes")
+        case 8: ToolkitStrings.text("eighth notes")
+        default: ToolkitStrings.format("1/%@ notes", pattern.noteValue.formatted())
         }
         let barSeconds = pattern.beatDuration(tempo: controller.metronomeTempo) * Double(pattern.beats)
-        return "Tempo counts \(noteName); one bar takes \(String(format: "%.2f", barSeconds)) s."
+        return ToolkitStrings.format("Tempo counts %@; one bar takes %.2f s.", noteName, barSeconds)
     }
 
     private func isGroupStart(beat index: Int) -> Bool {

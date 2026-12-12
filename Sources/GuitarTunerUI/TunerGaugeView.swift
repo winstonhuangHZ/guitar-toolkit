@@ -114,7 +114,7 @@ public struct TunerGaugeView: View {
                 .monospacedDigit()
                 .contentTransition(.numericText())
 
-            Text(hasSignal ? frequencyLine : ToolkitStrings.text("Play a string"))
+            Text(hasSignal ? frequencyLine : ToolkitStrings.text(isActive ? "Play a string" : "Start tuning"))
                 .font(.system(size: radius * 0.08, weight: .regular, design: .rounded))
                 .foregroundStyle(.tertiary)
                 .monospacedDigit()
@@ -122,17 +122,21 @@ public struct TunerGaugeView: View {
         .frame(width: radius * 1.02)
         .offset(y: radius * 0.06)
         .opacity(reading.isHeld ? 0.72 : 1)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.updatesFrequently)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: reading.isSignalPresent)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: reading.isHeld)
     }
 
     private var targetLabel: String {
+        if !isActive { return ToolkitStrings.text("Paused") }
+        if reading.isHeld { return ToolkitStrings.text("Last reading") }
         if reading.isSignalPresent {
             switch reading.direction {
             case .flat: return ToolkitStrings.text("Tune up")
             case .sharp: return ToolkitStrings.text("Tune down")
             case .inTune: return ToolkitStrings.text("In tune")
-            case .idle: break
+            case .idle: return ToolkitStrings.text("No matching target")
             }
         }
         if let target { return target.detailedLabel }

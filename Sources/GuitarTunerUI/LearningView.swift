@@ -169,7 +169,7 @@ struct LearningView: View {
                         ))
                     }
                 }
-                Text(selectedChords.isEmpty ? "Use suggested shapes" :
+                Text(selectedChords.isEmpty ? ToolkitStrings.text("Use suggested shapes") :
                      ToolkitStrings.format("Selected chords: %@", selectedChords.count.formatted())).foregroundStyle(.secondary)
             }
             if selection == .name { Toggle(ToolkitStrings.text("Mix naming and shape questions"), isOn: $mixedChordQuiz) }
@@ -776,7 +776,10 @@ struct PracticeJournalView: View {
                 Toggle(ToolkitStrings.text("Save completed sessions"), isOn: $recordsPractice)
                 LabeledContent(ToolkitStrings.text("Today"), value: total(since: Calendar.current.startOfDay(for: .now)))
                 LabeledContent(ToolkitStrings.text("This week"), value: total(since: Calendar.current.dateInterval(of: .weekOfYear, for: .now)?.start ?? .now))
-                HStack {
+                if !journal.games.isEmpty {
+                    Text(ToolkitStrings.text("Time totals exclude game rounds.")).font(.caption).foregroundStyle(.secondary)
+                }
+                ToolkitActionRow {
                     Button(ToolkitStrings.text("Export JSON")) { prepare(journal.exportJSON(), as: .json) }
                     Button(ToolkitStrings.text("Export CSV")) { prepare(journal.exportCSV(), as: .commaSeparatedText) }
                     Button(ToolkitStrings.text("Clear"), role: .destructive) { confirmsClear = true }
@@ -790,7 +793,8 @@ struct PracticeJournalView: View {
                 if !entries.isEmpty {
                     ToolkitSection(title: LocalizedStringKey(game.rawValue)) {
                         ForEach(entries) { entry in
-                            LabeledContent(entry.configuration, value: ToolkitStrings.format("%@ / %@ correct · %@ skipped", entry.correct.formatted(), entry.total.formatted(), entry.skipped.formatted()))
+                            let denominator = entry.game == .pitch ? max(0, entry.total - entry.skipped) : entry.total
+                            LabeledContent(gameTitle(entry), value: ToolkitStrings.format("%@ / %@ correct · %@ skipped", entry.correct.formatted(), denominator.formatted(), entry.skipped.formatted()))
                             Text(entry.date, format: .dateTime.month().day().hour().minute()).font(.caption)
                         }
                     }
@@ -831,7 +835,7 @@ struct PracticeJournalView: View {
         }
         .buttonStyle(ToolkitButtonStyle())
         .toggleStyle(ToolkitToggleStyle())
-        .confirmationDialog(ToolkitStrings.text("Clear all saved practice sessions?"), isPresented: $confirmsClear) {
+        .confirmationDialog(ToolkitStrings.text("Clear saved sessions, game rounds and review progress?"), isPresented: $confirmsClear) {
             Button(ToolkitStrings.text("Clear all"), role: .destructive) { journal.clear() }
         }
         .confirmationDialog(ToolkitStrings.text("Reset review progress?"), isPresented: $confirmsResetReview) {
@@ -840,6 +844,26 @@ struct PracticeJournalView: View {
         .fileExporter(isPresented: $exporting, document: export, contentType: type, defaultFilename: "Practice Journal") { result in
             if case .failure(let failure) = result { error = failure.localizedDescription }
         }
+    }
+
+    // The Time Attack comparison key is stored as pack/seconds/capo/open MIDI
+    // numbers. Keep it untouched in storage and show a readable label here.
+    private func gameTitle(_ entry: GameHistoryEntry) -> String {
+        guard entry.game == .timeAttack else { return ToolkitStrings.text(entry.configuration) }
+        let fields = entry.configuration.split(separator: "/", omittingEmptySubsequences: false)
+        guard fields.count > 3, !fields[0].isEmpty,
+              let duration = Int(fields[1]), [30, 60, 120].contains(duration),
+              let capo = Int(fields[2]), (0...TuningPreset.maximumCapoFret).contains(capo)
+        else { return entry.configuration }
+        let notes = fields.dropFirst(3).compactMap { field -> String? in
+            guard let midi = Int(field), (0...127).contains(midi) else { return nil }
+            return Note(midiNumber: midi).description()
+        }
+        guard notes.count == fields.count - 3 else { return entry.configuration }
+        let capoText = capo == 0 ? ToolkitStrings.text("No capo") : ToolkitStrings.format("Capo %@", capo.formatted())
+        let time = Duration.seconds(duration).formatted(.units(allowed: [.seconds], width: .abbreviated))
+        let pack = fields[0] == "All playable chords" ? "Library chords" : String(fields[0])
+        return [ToolkitStrings.text(pack), time, capoText, notes.joined(separator: " ")].joined(separator: " · ")
     }
 
     private func total(since date: Date) -> String {

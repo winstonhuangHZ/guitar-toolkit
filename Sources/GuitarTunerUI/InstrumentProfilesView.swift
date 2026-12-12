@@ -48,7 +48,7 @@ struct InstrumentProfilesView: View {
                 if tuning == nil { Text("The saved tuning was removed. Choose a tuning to continue.") }
             }
             ToolkitSection {
-                HStack {
+                ToolkitActionRow {
                     Button("Save") { save() }.disabled(!isValid)
                     Button("Apply profile") {
                         guard let tuning else { return }

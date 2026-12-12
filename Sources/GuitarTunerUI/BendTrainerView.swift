@@ -131,7 +131,12 @@ struct BendTrainerView: View {
         }
     }
     private func metric(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 5) { Text(ToolkitStrings.text(title)).font(.caption).foregroundStyle(.secondary); Text(value).font(.headline.monospacedDigit()) }.frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 5) {
+            Text(ToolkitStrings.text(title)).font(.caption).foregroundStyle(.secondary)
+            Text(value).font(.headline.monospacedDigit())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -156,7 +161,7 @@ private struct BendPitchChart: View, Equatable {
             let start = end - 6
             for second in 0...3 {
                 let x = left + width * CGFloat(second) / 3
-                context.draw(Text(ToolkitStrings.format("%@ s ago", (6 - second * 2).formatted())).font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x, y: size.height - 7), anchor: .center)
+                context.draw(Text(ToolkitStrings.format("%@ s ago", (6 - second * 2).formatted())).font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x, y: size.height - 7), anchor: second == 3 ? .trailing : .center)
             }
             var path = Path(); var last: Double?
             for point in points[(points.lastIndex { $0.time < start }.map { $0 + 1 } ?? 0)...] {

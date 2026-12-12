@@ -68,14 +68,14 @@ public struct LevelMeterView: View {
             .frame(height: 16)
 
             HStack {
-                Text(ToolkitStrings.format("Gate: %@", TunerFormat.decibels(rms: gate)))
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                Text("−100 dBFS")
                 Spacer()
-                Text("-100 dB")
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(.tertiary)
+                Text(ToolkitStrings.format("Gate: %@", TunerFormat.decibels(rms: gate)))
+                Spacer()
+                Text("−3 dBFS")
             }
+            .font(.caption2.monospacedDigit())
+            .foregroundStyle(.secondary)
         }
     }
 }

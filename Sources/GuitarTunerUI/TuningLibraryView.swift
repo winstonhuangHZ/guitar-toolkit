@@ -181,11 +181,15 @@ struct TuningLibraryView: View {
 
     private var categoryButtons: some View {
         ForEach(categories, id: \.self) { item in
-            Button { category = item } label: {
+            let active = category == item && query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            Button {
+                category = item
+                query = ""
+            } label: {
                 Text(ToolkitStrings.text(item)).frame(maxWidth: .infinity, alignment: .leading)
             }
-            .buttonStyle(ToolkitButtonStyle(prominent: category == item))
-            .accessibilityAddTraits(category == item ? .isSelected : [])
+            .buttonStyle(ToolkitButtonStyle(prominent: active))
+            .accessibilityAddTraits(active ? .isSelected : [])
         }
     }
 
@@ -215,25 +219,23 @@ struct TuningLibraryView: View {
                     .allowsHitTesting(false)
             }
 
-            Text(ToolkitStrings.text(category)).tunerSectionTitle()
-
+            let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            let results = filteredGroups
+            Text(ToolkitStrings.text(searching ? "Search results" : category)).tunerSectionTitle()
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
-                    if filteredGroups.isEmpty {
-                        Text(category == "Favorites" && query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    if results.isEmpty {
+                        Text(category == "Favorites" && !searching
                              ? ToolkitStrings.text("No favorite tunings yet") : ToolkitStrings.text("No tunings found"))
                             .foregroundStyle(.secondary).padding()
                     }
-                    ForEach(filteredGroups) { group in
-                        if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                    ForEach(results) { group in
+                        if !searching &&
                             category != "All" && category != "Favorites" {
                             categoryGroup(group)
                         } else {
                             VStack(alignment: .leading, spacing: 8) {
-                                if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                                    Text(ToolkitStrings.text(group.name)).tunerSectionTitle()
-                                }
                                 ForEach(group.presets) { preset in
                                     row(preset, tag: tag(for: preset, group: group.name))
                                 }
@@ -360,7 +362,7 @@ struct TuningLibraryView: View {
             }
             Text(preset.isChromatic ? ToolkitStrings.text("Tracks the nearest semitone") : preset.strings.map(\.detailedName).joined(separator: "  ·  "))
                 .font(.caption).foregroundStyle(.secondary)
-            HStack {
+            ToolkitActionRow {
                 Button(ToolkitStrings.text("Use tuning")) {
                     controller.preset = preset
                     dismiss()

@@ -51,31 +51,14 @@ struct CompactTunerView: View {
                     }
                 }
             }
-            VStack(spacing: 4) {
-                Text(controller.reading.isHeld ? "—" : controller.reading.note?.description() ?? "—")
-                    .font(.system(size: 38, weight: .semibold, design: .monospaced))
-                Text(ToolkitStrings.text(direction)).font(.headline)
-                if let cents {
-                    Text(ToolkitStrings.format("%+.1f¢", cents)).monospacedDigit()
-                }
-                GeometryReader { proxy in
-                    Capsule().fill(.secondary.opacity(0.25))
-                        .overlay(alignment: .leading) {
-                            Circle()
-                                .fill(TunerTheme.accent)
-                                .frame(width: 8, height: 8)
-                                .offset(x: (proxy.size.width - 8) * (controller.reading.needleCents() + 50) / 100)
-                                .opacity(cents == nil ? 0 : 1)
-                        }
-                }.frame(height: 8).accessibilityHidden(true)
-            }
-            .frame(maxWidth: .infinity)
-            .tunerCard(padding: 12)
+            CompactPitchReadout(controller: controller)
 
             Picker(ToolkitStrings.text("Target"), selection: $controller.stringSelection) {
                 Text(ToolkitStrings.text("Auto")).tag(StringSelection.automatic)
-                ForEach(strings) { string in
-                    Text(string.noteName).tag(StringSelection.locked(string.id))
+                let targets = strings
+                ForEach(targets) { string in
+                    Text(ToolkitStrings.format("String %@ · %@", (targets.count - string.id).formatted(), string.noteName))
+                        .tag(StringSelection.locked(string.id))
                 }
             }
             if let message = controller.status.message, listening {
@@ -147,16 +130,47 @@ struct CompactTunerView: View {
             controller.releaseCapture(for: owner)
         }
     }
+}
 
-    private var cents: Double? {
-        guard controller.isRunning, !controller.reading.isHeld else { return nil }
-        return controller.reading.cents
-    }
+/// Only the readout observes pitch frames. Presets, shortcuts and window controls
+/// do not need to be laid out again when the cents value changes.
+private struct CompactPitchReadout: View {
+    let controller: TunerController
 
-    private var direction: String {
-        guard let cents else { return "No signal" }
-        if controller.reading.isInTune { return "In tune" }
-        return cents < 0 ? "Flat" : "Sharp"
+    var body: some View {
+        let reading = controller.reading
+        let live = controller.isRunning && !reading.isHeld && reading.isSignalPresent
+        let cents = live ? reading.cents : nil
+        let direction: String = switch reading.direction {
+        case .flat: "Flat"
+        case .sharp: "Sharp"
+        case .inTune: "In tune"
+        case .idle: "No matching target"
+        }
+        VStack(spacing: 4) {
+            Text(live ? reading.note?.description() ?? "—" : "—")
+                .font(.system(size: 38, weight: .semibold, design: .monospaced))
+            Text(ToolkitStrings.text(live ? direction : "No signal")).font(.headline)
+            // Keep the row even in silence so the menu and the Mini window stay still.
+            Text(cents.map { ToolkitStrings.format("%+.1f¢", $0) } ?? "—")
+                .monospacedDigit()
+                .opacity(cents == nil ? 0 : 1)
+                .accessibilityHidden(cents == nil)
+            GeometryReader { proxy in
+                Capsule().fill(.secondary.opacity(0.25))
+                    .overlay(alignment: .leading) {
+                        Circle()
+                            .fill(TunerTheme.accent)
+                            .frame(width: 8, height: 8)
+                            .offset(x: (proxy.size.width - 8) * (reading.needleCents() + 50) / 100)
+                            .opacity(cents == nil ? 0 : 1)
+                    }
+            }.frame(height: 8).accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity)
+        .tunerCard(padding: 12)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.updatesFrequently)
     }
 }
 

@@ -52,11 +52,11 @@ public struct ChordDiagramView: View {
         let strings = voicing.frets.enumerated().map { index, fret in
             let position: String
             if let fret {
-                position = fret == 0 ? "open" : "fret \(fret)"
+                position = fret == 0 ? ToolkitStrings.text("Open string") : ToolkitStrings.format("Fret %@", fret.formatted())
             } else {
-                position = "muted"
+                position = ToolkitStrings.text("Muted")
             }
-            return "string \(stringCount - index), \(position)"
+            return ToolkitStrings.format("String %@ · %@", (stringCount - index).formatted(), position)
         }.joined(separator: ", ")
         return revealsName ? "\(voicing.detailedName), \(strings)" : strings
     }

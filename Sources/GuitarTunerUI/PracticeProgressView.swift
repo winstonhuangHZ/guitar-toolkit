@@ -22,7 +22,7 @@ public struct PracticeProgressView: View {
                 HStack(alignment: .top, spacing: 16) {
                     progressionCard.frame(maxWidth: .infinity)
                     VStack(alignment: .leading, spacing: 12) {
-                        ToolkitChoiceGroup(title: "Details", selection: $showsHistory, values: [false, true]) { Text($0 ? "Tuning history" : "This run") }
+                        ToolkitChoiceGroup(title: "Details", selection: $showsHistory, values: [false, true]) { Text(ToolkitStrings.text($0 ? "Tuning history" : "This run")) }
                         if showsHistory { ScrollView { historyCard } } else { scoreCard }
                     }.frame(maxWidth: .infinity)
                 }.frame(maxHeight: .infinity, alignment: .top)
@@ -59,7 +59,7 @@ public struct PracticeProgressView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Practice")
+                Text(ToolkitStrings.text("Progressions"))
                     .toolkitPageTitle()
                 Text("Chord changes with the metronome, plus how your guitar drifts")
                     .font(.caption)
@@ -144,7 +144,17 @@ public struct PracticeProgressView: View {
                         let score = controller.progressionScores.first { $0.id == index }
                         let isCurrent = controller.isProgressionRunning
                             && controller.progressionUpdate?.stepIndex == index
-                        Text(name)
+                        let state = marker(for: score, isCurrent: isCurrent)
+                        HStack(spacing: 4) {
+                            Image(systemName: state?.icon ?? "play.fill")
+                                .font(.caption)
+                                .frame(width: 14)
+                                .opacity(state == nil ? 0 : 1)
+                                .accessibilityHidden(true)
+                            Text(name)
+                        }
+                            .accessibilityElement(children: .combine)
+                            .accessibilityValue(state?.label ?? "")
                             .font(.system(.headline, design: .rounded))
                             .padding(.vertical, 7)
                             .padding(.horizontal, 11)
@@ -208,11 +218,24 @@ public struct PracticeProgressView: View {
                                 .foregroundStyle(key == controller.progressionKey ? TunerTheme.onAccent : Color.primary)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityAddTraits(key == controller.progressionKey ? .isSelected : [])
                     }
                 }
                 .padding(.vertical, 2)
             }
         }
+    }
+
+    private func marker(for score: ProgressionTrainer.StepScore?, isCurrent: Bool) -> (icon: String, label: String)? {
+        if let score {
+            switch score.outcome {
+            case .correct: return ("checkmark", ToolkitStrings.text("Correct"))
+            case .wrongChord: return ("xmark", ToolkitStrings.text("Different chord"))
+            case .uncertain: return ("questionmark", ToolkitStrings.text("Uncertain"))
+            case .noSignal: return ("mic.slash", ToolkitStrings.text("No signal"))
+            }
+        }
+        return isCurrent ? ("play.fill", ToolkitStrings.text("Current chord")) : nil
     }
 
     private func background(for score: ProgressionTrainer.StepScore?, isCurrent: Bool) -> Color {
@@ -252,7 +275,7 @@ public struct PracticeProgressView: View {
 
     private var scoreCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("This run").tunerSectionTitle()
+            Text(ToolkitStrings.text("This run")).tunerSectionTitle()
             HStack(spacing: 18) {
                 metric("Accuracy", String(format: "%.0f%%", controller.progressionAccuracy * 100))
                 metric("Chords", "\(controller.progressionScores.filter(\.isCorrect).count)/\(controller.progressionScores.count)")
@@ -282,7 +305,7 @@ public struct PracticeProgressView: View {
     private var historyCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Tuning history").tunerSectionTitle()
+                Text(ToolkitStrings.text("Tuning history")).tunerSectionTitle()
                 Spacer()
                 Text(summaryCaption)
                     .font(.caption2)

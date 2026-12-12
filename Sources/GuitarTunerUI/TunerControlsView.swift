@@ -61,7 +61,7 @@ public struct TunerControlsView: View {
     private var presetDetail: String {
         let preset = controller.preset
         if preset.isChromatic { return ToolkitStrings.text("Tracks the nearest semitone") }
-        let names = preset.strings.map(\.noteName).joined(separator: " · ")
+        let names = preset.strings(capoFret: controller.capoFret).map(\.noteName).joined(separator: " · ")
         return "\(ToolkitStrings.text(preset.instrument)) — \(names)"
     }
 
@@ -84,6 +84,8 @@ public struct TunerControlsView: View {
             }
             Slider(value: $controller.referencePitch, in: 415...466, step: 1)
                 .tint(TunerTheme.accent)
+                .accessibilityLabel(ToolkitStrings.text("Reference pitch"))
+                .accessibilityValue(TunerFormat.referencePitch(controller.referencePitch))
         }
     }
 
@@ -100,6 +102,8 @@ public struct TunerControlsView: View {
             }
             Slider(value: $controller.inTuneToleranceCents, in: 1...15, step: 1)
                 .tint(TunerTheme.inTune)
+                .accessibilityLabel(ToolkitStrings.text("In-tune window"))
+                .accessibilityValue(ToolkitStrings.format("±%.0f ¢", controller.inTuneToleranceCents))
         }
     }
 

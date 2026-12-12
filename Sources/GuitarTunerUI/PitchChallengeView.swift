@@ -70,7 +70,9 @@ struct PitchChallengeView: View {
                         }
                         .buttonStyle(ToolkitButtonStyle(prominent: true))
                         .disabled(playback != nil || feedback != nil)
-                        if playback != nil { Text(ToolkitStrings.text("Listening…")) }
+                        Text(ToolkitStrings.text("Listening…"))
+                            .opacity(playback == nil ? 0 : 1)
+                            .accessibilityHidden(playback == nil)
                     }
                     HStack {
                         Button { answer(higher: false) } label: {
@@ -87,6 +89,7 @@ struct PitchChallengeView: View {
                             Text(round.cents == offset ? "✓ \(offset)¢" : "\(offset)¢")
                                 .padding(5)
                                 .background(round.cents == offset ? TunerTheme.track : .clear)
+                                .accessibilityAddTraits(round.cents == offset ? .isSelected : [])
                         }
                     }
                     Text(ToolkitStrings.format("Question %@ of %@", (answered + 1).formatted(), trialCount.formatted()))

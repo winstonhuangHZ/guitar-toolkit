@@ -67,13 +67,25 @@ private struct ToolkitButtonSurface<Content: View>: View {
             .font(.callout.weight(.medium))
             .foregroundStyle(prominent ? TunerTheme.onAccent : Color.primary)
             .padding(.horizontal, 12)
-            .frame(minHeight: TunerTheme.controlHeight)
+            .frame(minWidth: TunerTheme.controlHeight, minHeight: TunerTheme.controlHeight)
             .background(prominent ? TunerTheme.accent : hovering && enabled ? TunerTheme.track : TunerTheme.subtleFill, in: shape)
             .overlay(shape.strokeBorder(TunerTheme.hairline))
             .contentShape(shape)
             .opacity(pressed ? 0.74 : 1)
             .onHover { hovering = $0 }
             .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: hovering)
+    }
+}
+
+/// Keep actions in reading order and stack them instead of clipping their labels.
+struct ToolkitActionRow<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { content }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 8) { content }
+        }
     }
 }
 

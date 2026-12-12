@@ -7,6 +7,7 @@ public struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var settingsSection = 0
     @State private var showsProfiles = false
+    @State private var confirmsClearHistory = false
     @AppStorage("toolkitTunerHaptics") private var haptics = true
     @AppStorage("toolkitTunerSounds") private var sounds = false
     @AppStorage("toolkitKeepScreenAwake") private var keepsScreenAwake = false
@@ -79,7 +80,7 @@ public struct SettingsView: View {
                     .foregroundStyle(.secondary)
             } else {
                 Picker(
-                    "Input device",
+                    ToolkitStrings.text("Input device"),
                     selection: Binding(
                         get: { controller.selectedInputDeviceID ?? "" },
                         set: { controller.selectInputDevice(id: $0.isEmpty ? nil : $0) }
@@ -202,7 +203,7 @@ public struct SettingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(ToolkitStrings.text("Tuning history")).tunerSectionTitle()
             Toggle(
-                "Remember how each string drifts",
+                ToolkitStrings.text("Remember how each string drifts"),
                 isOn: Binding(
                     get: { controller.isRecordingHistory },
                     set: { controller.setHistoryRecording($0) }
@@ -214,9 +215,13 @@ public struct SettingsView: View {
                 .foregroundStyle(.secondary)
 
             HStack {
-                Button(ToolkitStrings.text("Clear history")) { controller.clearTuningHistory() }
+                Button(ToolkitStrings.text("Clear history"), role: .destructive) { confirmsClearHistory = true }
                     .buttonStyle(ToolkitButtonStyle())
                     .controlSize(.small)
+                    .confirmationDialog(ToolkitStrings.text("Clear tuning history?"), isPresented: $confirmsClearHistory, titleVisibility: .visible) {
+                        Button(ToolkitStrings.text("Clear history"), role: .destructive) { controller.clearTuningHistory() }
+                        Button(ToolkitStrings.text("Cancel"), role: .cancel) {}
+                    }
                 Spacer()
             }
         }

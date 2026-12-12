@@ -7,7 +7,7 @@ struct ChordToolsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ToolkitChoiceGroup(title: "Chord tool", selection: $reverse, values: [false, true]) { Text($0 ? "Find chord" : "Practice") }
+            ToolkitChoiceGroup(title: "Chord tool", selection: $reverse, values: [false, true]) { Text(ToolkitStrings.text($0 ? "Find chord" : "Practice")) }
             .frame(maxWidth: 360)
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
