@@ -288,7 +288,73 @@ public struct PitchDetector: Sendable {
                 }
             }
         }
-        return first
+        return rankSubperiods(of: first, minLag: minLag, maxLag: maxLag)
+    }
+
+    /// When an unrelated low string rings, the strongest NSDF peak can be a
+    /// common repeat of both notes. Retain measured candidates for the first
+    /// few divisors of that peak. Do not invent lags or interfere with a
+    /// near-perfect repeat or the separate sustained odd-partial check.
+    private func rankSubperiods(
+        of primary: (index: Int, value: Float), minLag: Int, maxLag: Int
+    ) -> (index: Int, value: Float) {
+        let floor = Float(max(configuration.minimumClarity, 0.5))
+        guard primary.value >= floor, primary.value < 0.995,
+              primary.index >= 2 * minLag, peaks.count > 1 else { return primary }
+
+        let period = parabolicLag(around: primary.index, minLag: minLag, maxLag: maxLag)
+        var best = primary
+        var bestScore: Double?
+        for peak in peaks {
+            if peak.index >= primary.index { break }
+            guard peak.index > minLag, peak.value >= floor else { continue }
+            let lag = parabolicLag(around: peak.index, minLag: minLag, maxLag: maxLag)
+            let ratio = period / lag
+            let cycles = ratio.rounded()
+            guard cycles >= 2, cycles <= 6, abs(ratio - cycles) <= 0.02 * cycles else { continue }
+
+            let support = edgePeriodicity(lag: lag, maxLag: maxLag)
+            guard support.total >= 0.7, support.weakerHalf >= 0.5 else { continue }
+            // On close ties prefer the shorter repeat, but cap this advantage
+            // so a very high partial cannot outweigh poor waveform agreement.
+            let score = support.total + min(0.03, 0.02 * log2(cycles))
+            let current = bestScore ?? edgePeriodicity(lag: period, maxLag: maxLag).total
+            if score > current {
+                best = peak
+                bestScore = score
+            } else {
+                bestScore = current
+            }
+        }
+        return best
+    }
+
+    /// Re-score measured periods on sample differences, which suppress the
+    /// low-frequency energy dominating the original NSDF. Fractional delay
+    /// matters because the difference signal emphasises upper partials.
+    private func edgePeriodicity(lag: Double, maxLag: Int) -> (total: Double, weakerHalf: Double) {
+        let shift = Int(lag)
+        let mix = Float(lag - Double(shift))
+        let count = window.count - maxLag - 1
+        guard count >= 64, shift > 0, shift < maxLag else { return (0, 0) }
+        var cross = 0.0, energy = 0.0, weakest = 1.0
+        for half in 0..<2 {
+            var xy: Float = 0, power: Float = 0
+            for i in (half * count / 2)..<((half + 1) * count / 2) {
+                let j = i + shift
+                let x = window[i + 1] - window[i]
+                let left = window[j + 1] - window[j]
+                let right = window[j + 2] - window[j + 1]
+                let y = left + mix * (right - left)
+                xy += x * y
+                power += x * x + y * y
+            }
+            guard power > 1e-12 else { return (0, 0) }
+            weakest = min(weakest, Double(2 * xy / power))
+            cross += Double(xy)
+            energy += Double(power)
+        }
+        return (2 * cross / energy, weakest)
     }
 
     /// Sub-sample refinement of the NSDF peak with a parabola through three samples.
