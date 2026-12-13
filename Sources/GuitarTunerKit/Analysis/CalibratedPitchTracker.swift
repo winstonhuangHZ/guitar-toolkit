@@ -56,7 +56,16 @@ public struct CalibratedPitchTracker: Sendable {
             candidate = nil
         }
         let stable = stabilizer.process(analysis, at: time)
-        return octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        var result = octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        if let hz = MultiSourceProbe.proposal(result, samples: samples, rate: sampleRate) {
+            #if MULTI_SOURCE_ABSTAIN
+            result.frequency = nil
+            result.clarity = 0
+            #else
+            result.frequency = hz
+            #endif
+        }
+        return result
     }
 
     private mutating func confirmQuietPitch(_ hz: Double, clarity: Double, at time: TimeInterval) -> Bool {
