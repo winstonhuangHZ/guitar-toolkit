@@ -178,9 +178,13 @@ public struct PitchDetector: Sendable {
         // NSDF is conceptually 1 at lag 0; enforce it even for a silent-ish window.
         nsdf[0] = 1
 
-        guard let peak = selectPeak(minLag: minLag, maxLag: maxLag) else { return nil }
+        guard var peak = selectPeak(minLag: minLag, maxLag: maxLag) else { return nil }
         guard peak.value >= Float(minimumClarity) else { return nil }
 
+        if let shorter = primitivePeriod(of: peak.index, minLag: minLag, maxLag: maxLag, sampleRate: sampleRate),
+           shorter.value >= Float(minimumClarity) {
+            peak = shorter
+        }
         let refinedLag = parabolicLag(around: peak.index, minLag: minLag, maxLag: maxLag)
         guard refinedLag > 0 else { return nil }
 
@@ -289,6 +293,27 @@ public struct PitchDetector: Sendable {
             }
         }
         return first
+    }
+
+    /// A longer repeat can beat a shorter one when a second, drifting
+    /// component cancels out of phase. Only replace a measured local peak
+    /// with another measured peak, never with a calculated octave.
+    private func primitivePeriod(
+        of lag: Int, minLag: Int, maxLag: Int, sampleRate: Double
+    ) -> (index: Int, value: Float)? {
+        guard lag >= 2 * (minLag + 1), lag * 6 < window.count else { return nil }
+        let centre = lag / 2
+        let radius = max(2, centre / 40)
+        var best = max(centre - radius, minLag + 1)
+        for i in best...(centre + radius) where nsdf[i] > nsdf[best] { best = i }
+        guard nsdf[best] >= Float(max(0.5, configuration.minimumClarity)),
+              nsdf[best] > nsdf[best - 1], nsdf[best] > nsdf[best + 1] else { return nil }
+        let longer = parabolicLag(around: lag, minLag: minLag, maxLag: maxLag)
+        let shorter = parabolicLag(around: best, minLag: minLag, maxLag: maxLag)
+        guard sampleRate / shorter <= configuration.maxFrequency,
+              abs(2 * shorter - longer) <= 0.01 * longer,
+              CycleEquality.canDiscardAlternateCycles(window, period: longer) else { return nil }
+        return (best, nsdf[best])
     }
 
     /// Sub-sample refinement of the NSDF peak with a parabola through three samples.

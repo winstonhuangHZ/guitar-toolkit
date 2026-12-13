@@ -25,6 +25,7 @@ private func cents(_ measured: Double?, from target: Double) -> Double {
 func runPitchDetectorChecks(_ runner: CheckRunner) {
     runner.group("Pitch detector")
     checkRingingOctave(runner)
+    checkAlternatingCycles(runner)
 
     // MARK: Tuning accuracy
 
@@ -320,5 +321,29 @@ private func checkRingingOctave(_ runner: CheckRunner) {
         runner.near(third.frequency ?? 0, 110, accuracy: 1, "odd overtone supports a real weak lower string")
         let newNote = tracker.process(frame(0.075, 0.035), sampleRate: rate, time: 0.20, detector: &detector)
         runner.near(newNote.frequency ?? 0, 110, accuracy: 1, "new lower onset accepted immediately")
+    }
+}
+
+/// A non-harmonic residual can favour the doubled lag, despite its phase
+/// changing from one pair of short cycles to the next. A real lower note,
+/// including one with a weak fundamental, keeps a coherent alternation.
+private func checkAlternatingCycles(_ runner: CheckRunner) {
+    for rate in [44_100.0, 48_000.0] {
+        func partial(_ frequency: Double, _ amplitude: Double) -> [Float] {
+            let start = 0.25 - 4096 / rate
+            return CheckSignals.sine(
+                frequency: frequency, sampleRate: rate, count: 4096,
+                amplitude: amplitude, phase: 2 * Double.pi * frequency * start
+            )
+        }
+        let upper = CheckSignals.mix(partial(262, 0.25), partial(524, 0.08))
+        let drifting = CheckSignals.mix(upper, partial(147, 0.12))
+        let lower = CheckSignals.mix(upper, partial(131, 0.12))
+        let weak = CheckSignals.mix(upper, CheckSignals.mix(partial(131, 0.01), partial(393, 0.10)))
+        for (signal, target) in [(drifting, 262.0), (lower, 131), (weak, 131)] {
+            let reading = analyze(signal, sampleRate: rate)
+            runner.less(abs(cents(reading.frequency, from: target)), 12,
+                        "alternate-cycle coherence at \(rate) Hz, target \(target) Hz")
+        }
     }
 }
