@@ -51,3 +51,66 @@ for delayMS in [300, 500, 800] {
     )
   }
 }
+
+
+// Shadow comparison only. A short-hop candidate couples low-band level change
+// with first-difference energy (a cheap high-frequency weighted spectral proxy).
+// No change to the live microphone gate. Each hop is read exactly once.
+func onsetTimes(_ signal: [Float], phaseSamples: Int) -> [Int] {
+  let hop = rate / 100
+  var previous: [(level: Double, edge: Double)] = []
+  var onsets = [Int]()
+  for start in stride(from: 1 + phaseSamples, to: signal.count - hop, by: hop) {
+    var level = 0.0
+    var edge = 0.0
+    for i in start..<(start + hop) {
+      let a = Double(signal[i])
+      let delta = a - Double(signal[i-1])
+      level += a * a
+      edge += delta * delta
+    }
+    if previous.count == 5 {
+      let prior = previous.map(\.level).sorted()[2]
+      let priorEdge = previous.map(\.edge).sorted()[2]
+      if level > prior * 1.25, edge > priorEdge * 3,
+         start - (onsets.last ?? -rate) > rate * 16 / 100 {
+        onsets.append(start)
+      }
+      previous.removeFirst()
+    }
+    previous.append((level, edge))
+  }
+  return onsets
+}
+let e7 = ToneSynthesizer.guitarStrum(ChordLibrary.voicing(id: "E7")!, duration: 1.8, sampleRate: Double(rate))
+for delayMS in [300, 500, 800] {
+  for gain in [0.0, 0.3, 0.5, 0.7, 1.0] {
+    let delay = rate * delayMS / 1000
+    var duplicates = 0
+    var matched = [Int]()
+    var nested = 0
+    var adjacent = 0
+    var total = 0
+    let pairs = sources.map { ($0, $0) } + [(sources[0], e7), (e7, sources[0]), (sources[0], sources[1])]
+    for (i, pair) in pairs.enumerated() {
+      var mix = pair.0.map { 0.5 * $0 }
+      for k in delay..<mix.count { mix[k] += Float(gain * 0.5) * pair.1[k-delay] }
+      for phase in 0..<10 {
+        let hits = onsetTimes(mix, phaseSamples: phase * rate / 1000).filter {
+          $0 > rate * 16 / 100 && $0 < delay + rate * 4 / 10
+        }
+        let after = hits.filter { $0 >= delay - rate / 100 }
+        let missed = after.isEmpty
+        duplicates += hits.count - (gain > 0 && !missed ? 1 : 0)
+        total += 1
+        guard let onset = after.first else { continue }
+        let lag = (onset + rate / 100 - delay) * 1000 / rate
+        if i < 4 { matched.append(lag) }
+        else if i < 6 { nested += 1 }
+        else { adjacent += 1 }
+      }
+    }
+    let median = matched.isEmpty ? "n/a" : String(matched.sorted()[matched.count/2])
+    print("SHADOW delayMs=\(delayMS) gain=\(gain) same=\(matched.count)/40 nested=\(nested)/20 adjacent=\(adjacent)/10 extraEvents=\(duplicates)/\(total) medianSameDetectionMs=\(median)")
+  }
+}

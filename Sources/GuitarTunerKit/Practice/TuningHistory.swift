@@ -9,19 +9,38 @@ public struct TuningSample: Sendable, Equatable, Codable {
     public var label: String
     public var cents: Double
     public var referencePitch: Double
+    public var openMIDINumbers: [Int]?
+    public var capoFret: Int?
+    public var inTuneToleranceCents: Double?
+
+    /// Legacy data has no recorded setup. Never merge it into a current setup
+    /// or combine different historical references, even for a reused custom id.
+    var groupID: String {
+        guard let pitches = openMIDINumbers, let capoFret, let tolerance = inTuneToleranceCents else {
+            return referencePitch == 440 ? targetID : targetID + ":legacy:" + String(referencePitch)
+        }
+        let open = pitches.map(String.init).joined(separator: ".")
+        return "\(targetID):v2:\(open):\(capoFret):\(referencePitch):\(tolerance)"
+    }
 
     public init(
         timestamp: TimeInterval,
         targetID: String,
         label: String,
         cents: Double,
-        referencePitch: Double = NoteMath.defaultReferencePitch
+        referencePitch: Double = NoteMath.defaultReferencePitch,
+        openMIDINumbers: [Int]? = nil,
+        capoFret: Int? = nil,
+        inTuneToleranceCents: Double? = nil
     ) {
         self.timestamp = timestamp
         self.targetID = targetID
         self.label = label
         self.cents = cents
         self.referencePitch = referencePitch
+        self.openMIDINumbers = openMIDINumbers
+        self.capoFret = capoFret
+        self.inTuneToleranceCents = inTuneToleranceCents
     }
 }
 
@@ -36,13 +55,17 @@ public struct TuningHistorySummary: Sendable, Equatable {
         /// How often it was within the in-tune window.
         public var inTuneRatio: Double
         public var lastSeen: TimeInterval?
+        public var toleranceCents: Double
+        public var legacyTolerance: Bool
+        public var referencePitch: Double
+        public var capoFret: Int?
 
         /// A string that is consistently off in the same direction is worth a look —
         /// it usually means the instrument drifted, not the player.
         public var hint: String? {
             guard sampleCount >= 5 else { return nil }
-            if averageCents <= -6 { return "\(label) has been sitting flat" }
-            if averageCents >= 6 { return "\(label) has been sitting sharp" }
+            if averageCents < -toleranceCents { return "\(label) has been sitting flat" }
+            if averageCents > toleranceCents { return "\(label) has been sitting sharp" }
             if inTuneRatio < 0.4 { return "\(label) rarely settles in tune" }
             return nil
         }
@@ -137,20 +160,26 @@ public struct TuningHistoryStore: @unchecked Sendable {
 
         var groups: [String: [TuningSample]] = [:]
         for sample in samples {
-            groups[sample.targetID, default: []].append(sample)
+            groups[sample.groupID, default: []].append(sample)
         }
 
         let stats = groups.map { id, group -> TuningHistorySummary.StringStat in
             let cents = group.map(\.cents)
             let average = cents.reduce(0, +) / Double(cents.count)
-            let inTune = cents.filter { abs($0) <= inTuneToleranceCents }.count
+            let setup = group.last
+            let tolerance = setup?.inTuneToleranceCents ?? inTuneToleranceCents
+            let inTune = cents.filter { abs($0) <= tolerance }.count
             return TuningHistorySummary.StringStat(
                 id: id,
                 label: group.last?.label ?? id,
                 sampleCount: group.count,
                 averageCents: average,
                 inTuneRatio: Double(inTune) / Double(cents.count),
-                lastSeen: group.map(\.timestamp).max()
+                lastSeen: group.map(\.timestamp).max(),
+                toleranceCents: tolerance,
+                legacyTolerance: setup?.inTuneToleranceCents == nil,
+                referencePitch: setup?.referencePitch ?? NoteMath.defaultReferencePitch,
+                capoFret: setup?.capoFret
             )
         }
         .sorted { $0.id < $1.id }

@@ -87,6 +87,10 @@ public struct SettingsView: View {
                     )
                 ) {
                     Text(ToolkitStrings.text("System default")).tag("")
+                    if let preferred = controller.selectedInputDeviceID,
+                       !controller.availableInputDevices.contains(where: { $0.id == preferred }) {
+                        Text(ToolkitStrings.text("Preferred input unavailable")).tag(preferred)
+                    }
                     ForEach(controller.availableInputDevices) { device in
                         Text(device.isDefault ? ToolkitStrings.format("%@ (default)", device.name) : device.name)
                             .tag(device.id)
@@ -96,6 +100,11 @@ public struct SettingsView: View {
                 .labelsHidden()
             }
 
+            if controller.usingInputFallback {
+                let name = controller.availableInputDevices.first { $0.id == controller.activeInputDeviceID }?.name
+                Text(ToolkitStrings.format("Preferred input unavailable. Using %@.", name ?? ToolkitStrings.text("System default")))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             HStack {
                 Text(ToolkitStrings.text("Noise rejection"))
                 Slider(value: $controller.noiseRejection, in: 2...8, step: 0.5)

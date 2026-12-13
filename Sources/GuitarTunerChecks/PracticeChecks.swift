@@ -71,6 +71,25 @@ func runSettingsChecks(_ runner: CheckRunner) {
     broken.progressionID = "nope"
     broken.practiceVoicingID = "nope"
     broken.lockedStringID = 99
+    var removed = settings
+    removed.presetID = "removed-custom-tuning"
+    removed.lockedStringID = 1
+    runner.isNil(removed.sanitized().lockedStringID, "orphaned string lock cannot carry over to Standard E")
+    let suite = "guitar-toolkit-progressions-" + UUID().uuidString
+    if let defaults = UserDefaults(suiteName: suite) {
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let customStore = SettingsStore(defaults: defaults)
+        var custom = CustomProgression()
+        custom.name = "Practise my changes"
+        var active = settings
+        active.progressionID = custom.id.uuidString
+        defaults.set(try? JSONEncoder().encode([custom]), forKey: "customProgressions.v1")
+        customStore.save(active)
+        runner.equal(customStore.load().progressionSelection, .custom(custom.id), "custom UUID survives both stores")
+        runner.equal(customStore.customProgression(for: customStore.load())?.name, custom.name, "correct saved draft selected")
+        defaults.removeObject(forKey: "customProgressions.v1")
+        runner.equal(customStore.load().progressionSelection, .builtIn(ProgressionTemplate.popFour.id), "removed active draft falls back")
+    }
     let fixed = broken.sanitized()
     runner.equal(fixed.referencePitch, 466, "reference pitch is clamped")
     runner.equal(fixed.inTuneToleranceCents, 25, "tolerance is clamped")
@@ -233,6 +252,16 @@ func runMetronomeChecks(_ runner: CheckRunner) {
 }
 
 func runToneSynthesizerChecks(_ runner: CheckRunner) {
+    runner.group("Output ownership")
+    var leases = OutputOwnership()
+    let owner = UUID()
+    let first = leases.acquire(owner: owner, kind: .learning)!
+    runner.isNil(leases.acquire(owner: UUID(), kind: .reference), "late reference cannot steal another trainer's output")
+    let replacement = leases.acquire(owner: owner, kind: .learning)!
+    runner.expect(!leases.release(first), "stale completion rejected")
+    runner.equal(leases.active, replacement, "replacement survives old completion")
+    runner.expect(leases.release(replacement), "current completion releases exactly once")
+    runner.expect(!leases.release(replacement), "duplicate completion is ignored")
     runner.group("Tone synthesis")
 
     let sampleRate = 48_000.0
@@ -499,6 +528,47 @@ func runProgressionChecks(_ runner: CheckRunner) {
     var shortTrainer = ProgressionTrainer(progression: shortProgression)
     _ = shortTrainer.onBeat(chroma: chroma(for: cMajor))
     runner.equal(shortTrainer.scores.first?.outcome, .correct, "one-beat chord can be scored")
+    let contradictory = ChromaProfile(weights: (0..<12).map { [0, 4, 6, 7].contains($0) ? 1.0 : 0 }, isSilent: false)
+    var partial = ProgressionTrainer(progression: shortProgression)
+    _ = partial.onBeat(chroma: contradictory)
+    runner.equal(partial.scores.first?.outcome, .wrongChord, "80% plus an unexpected F-sharp is not a pass")
+    var mixedProgression = shortProgression
+    mixedProgression.steps.append(ProgressionStep(id: 1, voicing: cMajor, beats: 1))
+    var mixedResult = ProgressionTrainer(progression: mixedProgression)
+    _ = mixedResult.onBeat(chroma: chroma(for: cMajor))
+    _ = mixedResult.onBeat(chroma: .silent)
+    runner.equal(mixedResult.judgedCount, 1, "no-signal steps aren't learner mistakes")
+    runner.near(mixedResult.accuracy, 1, accuracy: 0.0001, "one of one judged correct")
+    runner.near(mixedResult.coverage, 0.5, accuracy: 0.0001, "one of two steps heard")
+    var duplicated = ProgressionTrainer(progression: shortProgression)
+    duplicated.minimumConfirmations = 2
+    duplicated.discardRecentFrames(before: 2)
+    for time in [1.99, 2.05, 2.05, 2.02] { duplicated.ingest(chroma: chroma(for: cMajor), at: time) }
+    _ = duplicated.onBeat(at: 2.15)
+    runner.equal(duplicated.scores.first?.outcome, .uncertain, "late and duplicate evidence cannot confirm a chord")
+    for root in NoteName.allCases {
+        let power = ChordVoicingSearch.find(root: root, quality: .power, tuning: .standardGuitar)
+        runner.expect(!power.isEmpty && power.allSatisfy { $0.hasAllDefiningTones && $0.pitchClasses.count == 2 },
+                      "every power voicing contains both the root and the fifth")
+    }
+    let invalidD = ChordVoicing(id: "root-only", root: .d, quality: .power, frets: [nil, 5, 0, 7, nil, nil])
+    runner.expect(!invalidD.hasAllDefiningTones, "D-D-D is not D5")
+    for tuning in [TuningPreset.dropD, .bassFourString, .sevenStringStandard, .ukulele] {
+        let resolved = ProgressionTemplate.popFour.resolve(in: .cMajor, tuning: tuning)
+        runner.expect(resolved.steps.count == 4 && resolved.steps.allSatisfy { $0.voicing.tuning == tuning && $0.voicing.hasAllDefiningTones },
+                      "all progression steps reflect the active tuning \(tuning.name)")
+        for shape in resolved.steps.map(\.voicing) {
+            for capo in [0, 2, 12] {
+                let sounding = shape.sounding(capoFret: capo)
+                let question = LearningQuestion.chordReference(shape, capo: capo)
+                runner.equal(sounding.notes.map(\.midiNumber), shape.notes.map { $0.midiNumber + capo }, "sounding notes transpose exactly once")
+                runner.equal(question.audio[0], sounding.notes.map { Double($0.midiNumber) }, "practice and playback agree")
+                runner.equal(sounding.frets, shape.frets, "physical shape survives capo changes")
+            }
+        }
+    }
+    runner.expect(ProgressionTemplate.popFour.resolve(in: .cMajor, tuning: .chromatic).steps.isEmpty,
+                  "unavailable tunings do not silently fall back to Standard E")
     var shortSilence = ProgressionTrainer(progression: shortProgression)
     _ = shortSilence.onBeat(chroma: .silent)
     runner.equal(shortSilence.scores.first?.outcome, .noSignal, "one-beat silence remains no signal")

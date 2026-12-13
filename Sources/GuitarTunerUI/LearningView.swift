@@ -46,7 +46,10 @@ struct LearningView: View {
     @State private var captureOwner = UUID()
     @State private var showShape = false
     @State private var feedback = "No signal"
-    @State private var evidenceStart: ContinuousClock.Instant?
+    @State private var evidenceStart: TimeInterval?
+    @State private var promptBoundary: TimeInterval = -.infinity
+    @State private var evidenceGeneration: UInt64?
+    @State private var lastObservation: TimeInterval = -.infinity
     @State private var questionStarted = 0.0
     @State private var confirmationTimes: [Double] = []
     @State private var uncertain = 0
@@ -103,15 +106,14 @@ struct LearningView: View {
         .toggleStyle(ToolkitToggleStyle())
         .onDisappear { reset() }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background, activeSince != nil {
+            if phase != .active, activeSince != nil {
                 pause()
             }
         }
-        .onChange(of: controller.chromaFrame) { _, _ in
-            if selection.usesChordInput { checkPerformance() }
-        }
-        .onChange(of: controller.reading.timestamp) { _, _ in
-            if selection == .pitchMatch { checkPerformance() }
+        .onReceive(controller.measurements) { frame in
+            if selection == .pitchMatch || (selection.usesChordInput && frame.hasChroma) {
+                checkPerformance(frame)
+            }
         }
         .onChange(of: controller.status) { _, status in
             guard selection == .pitchMatch, feedback == "Listen to the reference",
@@ -410,7 +412,7 @@ struct LearningView: View {
                         guard feedbackStarted == nil, activeSince != nil,
                               questions.indices.contains(index), questions[index] == item else { return }
                         skipped += 1
-                        recordAttempt(.skipped, item: item)
+                        recordAttempt(selection.usesMicrophone && (feedback == "No signal" || feedback == "Uncertain") ? .inconclusive : .skipped, item: item)
                         review.append(item)
                         advance()
                     }
@@ -480,7 +482,12 @@ struct LearningView: View {
         generating = false
         if items.isEmpty { error = "This chord range and tuning do not supply enough playable choices." }
         else {
-            let order = PracticeJournal.shared.review.order(items.map(skillKey), strategy: mode.usesMicrophone ? .balanced : strategy, at: .now)
+            let review = PracticeJournal.shared.review
+            let keys = items.map { item in
+                let stable = skillKey(item)
+                return review.skills[stable] == nil && review.skills[legacyKey(item)] != nil ? legacyKey(item) : stable
+            }
+            let order = review.order(keys, strategy: mode.usesMicrophone ? .balanced : strategy, at: .now)
             begin(order.map { items[$0] })
         }
     }
@@ -493,48 +500,44 @@ struct LearningView: View {
     }
 
     private func resume() {
+        promptBoundary = CaptureClock.now
         let now = ContinuousClock.now
         activeSince = now
         if feedbackStarted != nil { feedbackStarted = now }
         run = UUID()
     }
 
-    private func checkPerformance() {
-        guard activeSince != nil, feedbackStarted == nil, !playingChordReference,
+    private func checkPerformance(_ frame: TunerController.Measurement) {
+        let time = frame.stamp.endTime
+        guard time > promptBoundary, time > lastObservation, activeSince != nil, feedbackStarted == nil, !playingChordReference,
               controller.isRunning, questions.indices.contains(index) else { return }
         let item = questions[index]
+        if evidenceGeneration != frame.stamp.generation || time - lastObservation > 0.25 {
+            evidenceStart = nil
+            evidenceGeneration = frame.stamp.generation
+        }
+        lastObservation = time
         let chord = selection == .play ? item.diagram?.chordPitchClasses : nil
-        let rms = controller.reading.rms
+        let rms = frame.reading.rms
         let canAnswer = chord.map { chordAttackGate.allowsAnswer(for: $0, rms: rms) } ?? true
         let outcome: String
         if selection == .pitchMatch {
             guard pitchReady, let target = item.targetNote else { return }
-            let reading = controller.reading
+            let reading = frame.reading
             if let frequency = reading.rawFrequency, reading.rms >= reading.gate, !reading.isHeld {
                 let expected = NoteMath.frequency(midiNumber: target, referencePitch: controller.referencePitch)
                 outcome = abs(1200 * log2(frequency / expected)) <= Double(pitchTolerance) ? "Correct" : "Different pitch"
             } else {
                 outcome = reading.rms >= reading.gate && reading.rms > 0 ? "Uncertain" : "No signal"
             }
-        } else if selection == .play, item.matchesDetectedChord(controller.chordDetection, capo: controller.capoFret) {
-            outcome = "Correct"
         } else {
-            guard let diagram = item.diagram else { return }
-            let shift = controller.capoFret
-            let tuning = TuningPreset(id: diagram.tuning.id, name: diagram.tuning.name,
-                                      instrument: diagram.tuning.instrument, strings: diagram.tuning.strings(capoFret: shift))
-            let root = NoteName(rawValue: (diagram.root.rawValue + shift) % 12) ?? diagram.root
-            let target = ChordVoicing(id: diagram.id, root: root, quality: diagram.quality,
-                                      tuning: tuning, frets: diagram.frets, baseFret: diagram.baseFret)
-            let chroma = controller.chroma
-            let evaluation = ChordEvaluator().evaluate(chroma: chroma, target: target)
-            if chroma.isSilent { outcome = "No signal" }
-            else if evaluation.isCorrect && evaluation.notes.filter({ $0.verdict == .correct }).count >= target.pitchClasses.count - 1 {
-                outcome = "Correct"
-            } else if chroma.soundingPitchClasses(above: 0.6).count >= target.pitchClasses.count,
-                      !evaluation.unexpectedNoteNames.isEmpty {
-                outcome = "Different chord"
-            } else { outcome = "Uncertain" }
+            guard let target = item.diagram?.sounding(capoFret: controller.capoFret) else { return }
+            switch ChordEvaluator().judge(chroma: controller.chroma, target: target).outcome {
+            case .noSignal: outcome = "No signal"
+            case .correct: outcome = "Correct"
+            case .wrongChord: outcome = "Different chord"
+            case .uncertain: outcome = "Uncertain"
+            }
         }
         if waitingForSilence {
             guard outcome == "No signal" else {
@@ -544,6 +547,7 @@ struct LearningView: View {
             waitingForSilence = false
         }
         if outcome == "Correct", !canAnswer {
+            evidenceStart = nil
             feedback = "Strum the chord again"
             return
         }
@@ -557,10 +561,9 @@ struct LearningView: View {
             hadUncertainty = true
         }
         guard outcome == "Correct" else { evidenceStart = nil; return }
-        if selection != .play {
-            guard let evidenceStart else { self.evidenceStart = .now; return }
-            guard evidenceStart.duration(to: .now) >= .milliseconds(300) else { return }
-        }
+        // Require two distinct captures for Play, not an arbitrary wall-clock delay.
+        guard let evidenceStart else { self.evidenceStart = time; return }
+        if selection != .play && time - evidenceStart < 0.3 { return }
         if selection != .play { feedbackStarted = .now }
         if let chord { chordAttackGate.consume(chord, rms: rms) }
         correct += 1
@@ -608,6 +611,11 @@ struct LearningView: View {
     }
 
     private func skillKey(_ item: LearningQuestion) -> String {
+        item.skillID(mode: selection, tuning: controller.preset, capo: controller.capoFret)
+    }
+
+    // Read-only v2 mapping, used only until a legacy skill is next practised.
+    private func legacyKey(_ item: LearningQuestion) -> String {
         let context = selection.usesMicrophone || LearningMode.games.contains(selection)
             ? controller.preset.strings.map { String($0.midiNumber) }.joined(separator: ",") + "/\(controller.capoFret)"
             : ""
@@ -616,13 +624,12 @@ struct LearningView: View {
 
     private func recordAttempt(_ outcome: PracticeReview.Outcome, item: LearningQuestion) {
         guard recordsPractice else { return }
-        let shape = item.diagram ?? (item.shapes.indices.contains(item.correct) ? item.shapes[item.correct] : nil)
-        let identity = shape?.frets.map { $0.map(String.init) ?? "x" }.joined(separator: "-")
-            ?? String(describing: item.audio)
-        PracticeJournal.shared.record(outcome, skill: skillKey(item), item: identity)
+        let identity = item.itemID(mode: selection, tuning: controller.preset, capo: controller.capoFret)
+        PracticeJournal.shared.record(outcome, skill: skillKey(item), item: identity, legacySkill: legacyKey(item))
     }
 
     private func advance() {
+        promptBoundary = CaptureClock.now
         stopAudio()
         feedback = "No signal"
         questionStarted = elapsed
@@ -735,31 +742,17 @@ struct LearningView: View {
         playbackTask = Task {
             do {
                 try await controller.playLearningAudio(item, volume: volume, owner: captureOwner)
+                guard !Task.isCancelled, run == playbackRun else { return }
                 if selection.usesChordInput {
-                    try await Task.sleep(for: .seconds(item.audioDuration))
-                    guard !Task.isCancelled, run == playbackRun else { return }
-                    controller.stopLearningAudio(owner: captureOwner)
-                    if selection == .play {
-                        // Let the captured reference leave the chroma window before scoring again.
-                        let range = ChromaAnalyzer.midiRange(for: controller.preset, capoFret: controller.capoFret)
-                        let samples = ChromaAnalyzer.recommendedWindowSize(forFirstMIDINote: range.lowerBound)
-                        let sampleRate = controller.sampleRate > 0 ? controller.sampleRate : 44_100
-                        try await Task.sleep(for: .seconds(Double(samples) / sampleRate + 0.1))
-                        guard !Task.isCancelled, run == playbackRun else { return }
-                    }
                     playingChordReference = false
                     feedback = waitingForSilence ? "Mute the strings, then play" : "Listening…"
                 }
                 if item.tapOffsets != nil {
-                    try await Task.sleep(for: .seconds(item.beatSeconds * Double(item.audio.count)))
-                    guard !Task.isCancelled, run == playbackRun else { return }
-                    controller.stopLearningAudio(owner: captureOwner)
                     canTapRhythm = true
                 }
                 if selection == .pitchMatch {
-                    try await Task.sleep(for: .seconds(item.beatSeconds * Double(item.audio.count) + decay))
+                    try await Task.sleep(for: .seconds(decay))
                     guard !Task.isCancelled, run == playbackRun else { return }
-                    controller.stopLearningAudio(owner: captureOwner)
                     feedback = "Preparing microphone"
                     await controller.requestCapture(for: captureOwner, workload: selection.usesChordInput ? .chord : .pitch)
                     guard !Task.isCancelled, run == playbackRun else { return }
@@ -792,8 +785,11 @@ struct PracticeJournalView: View {
                 Toggle(ToolkitStrings.text("Save completed sessions"), isOn: $recordsPractice)
                 LabeledContent(ToolkitStrings.text("Today"), value: total(since: Calendar.current.startOfDay(for: .now)))
                 LabeledContent(ToolkitStrings.text("This week"), value: total(since: Calendar.current.dateInterval(of: .weekOfYear, for: .now)?.start ?? .now))
-                if !journal.games.isEmpty {
-                    Text(ToolkitStrings.text("Time totals exclude game rounds.")).font(.caption).foregroundStyle(.secondary)
+                if journal.games.contains(where: { $0.duration == nil }) {
+                    Text(ToolkitStrings.text("Rounds without a recorded duration are excluded.")).font(.caption).foregroundStyle(.secondary)
+                }
+                if let failure = journal.saveError {
+                    Text(ToolkitStrings.format("Journal storage: %@", ToolkitStrings.text(failure))).foregroundStyle(.secondary)
                 }
                 ToolkitActionRow {
                     Button(ToolkitStrings.text("Export JSON")) { prepare(journal.exportJSON(), as: .json) }
@@ -866,7 +862,8 @@ struct PracticeJournalView: View {
     // numbers. Keep it untouched in storage and show a readable label here.
     private func gameTitle(_ entry: GameHistoryEntry) -> String {
         guard entry.game == .timeAttack else { return ToolkitStrings.text(entry.configuration) }
-        let fields = entry.configuration.split(separator: "/", omittingEmptySubsequences: false)
+        let display = entry.configuration.components(separatedBy: ";").first ?? entry.configuration
+        let fields = display.split(separator: "/", omittingEmptySubsequences: false)
         guard fields.count > 3, !fields[0].isEmpty,
               let duration = Int(fields[1]), [30, 60, 120].contains(duration),
               let capo = Int(fields[2]), (0...TuningPreset.maximumCapoFret).contains(capo)
@@ -878,12 +875,13 @@ struct PracticeJournalView: View {
         guard notes.count == fields.count - 3 else { return entry.configuration }
         let capoText = capo == 0 ? ToolkitStrings.text("No capo") : ToolkitStrings.format("Capo %@", capo.formatted())
         let time = Duration.seconds(duration).formatted(.units(allowed: [.seconds], width: .abbreviated))
-        let pack = fields[0] == "All playable chords" ? "Library chords" : String(fields[0])
+        let pack = fields[0] == "All playable chords" && !entry.configuration.contains(";v2;") ? "Library chords" : String(fields[0])
         return [ToolkitStrings.text(pack), time, capoText, notes.joined(separator: " ")].joined(separator: " · ")
     }
 
     private func total(since date: Date) -> String {
-        let seconds = journal.sessions.filter { $0.date >= date }.reduce(0.0) { $0 + $1.seconds }
+        let lessons = journal.sessions.filter { $0.date >= date }.reduce(0.0) { $0 + $1.seconds }
+        let seconds = lessons + journal.games.filter { $0.date >= date }.compactMap(\.duration).reduce(0, +)
         return Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
     }
 

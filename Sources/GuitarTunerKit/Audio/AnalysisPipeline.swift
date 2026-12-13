@@ -3,7 +3,8 @@ import Foundation
 /// Owns the audio-analysis loop: it pulls the newest samples out of the ring buffer,
 /// runs the detector on a private serial queue and hands finished readings to the UI.
 ///
-/// Everything below runs off the main actor; only `onReading` hops back.
+/// Everything below runs off the main actor. One ordered delivery carries every
+/// result from a given capture, even when the UI coalesces display updates.
 final class AnalysisPipeline: @unchecked Sendable {
     private let queue = DispatchQueue(label: "com.guitartuner.analysis", qos: .userInitiated)
     private let ringBuffer: AudioSampleRingBuffer
@@ -16,7 +17,20 @@ final class AnalysisPipeline: @unchecked Sendable {
     private let chromaAnalyzer = ChromaAnalyzer()
     private var selection: TuningSelection
     private var window: [Float] = []
-    private var chromaWindow: [Float] = []
+    struct Frame: Sendable {
+        let stamp: AudioCaptureStamp
+        let startTime: TimeInterval
+        let reading: TunerReading
+        let spectrum: SpectrumSnapshot?
+        let chroma: ChromaProfile?
+        let analysedAt: TimeInterval
+    }
+
+    private var lastStamp: AudioCaptureStamp?
+    private var expectedGeneration: UInt64
+    private var cleanInputAfter: TimeInterval = -.infinity
+    private var clicks = ClickExclusion()
+    private var profile: AnalysisProfile
     private var frameIndex = 0
     private var showsSpectrum = true
     private var analyzesChroma = true
@@ -36,24 +50,24 @@ final class AnalysisPipeline: @unchecked Sendable {
     private var timer: DispatchSourceTimer?
     private var isRunning = false
 
-    /// Called on an arbitrary thread for every finished frame.
+    /// Set before starting the analyser. onReading also supports headless clients.
     var onReading: (@Sendable (TunerReading) -> Void)?
-    /// Called on an arbitrary thread for every analysed spectrum frame.
-    var onSpectrum: (@Sendable (SpectrumSnapshot) -> Void)?
-    /// Called on an arbitrary thread for every analysed chroma frame.
-    var onChroma: (@Sendable (ChromaProfile) -> Void)?
+    var onFrame: (@Sendable (Frame) -> Void)?
 
     init(
         ringBuffer: AudioSampleRingBuffer,
         selection: TuningSelection,
+        inputMode: AudioInputMode = .microphone,
         updateInterval: TimeInterval = PitchDetectionConfiguration.liveUpdateInterval
     ) {
         self.ringBuffer = ringBuffer
         self.selection = selection
+        self.profile = AnalysisProfile.make(inputMode: inputMode, selection: selection)
+        self.expectedGeneration = ringBuffer.currentGeneration
         self.updateInterval = max(0.02, updateInterval)
         self.detector = PitchDetector()
         self.evaluator = TunerEvaluator()
-        updateProfileLocked(AnalysisProfile.make(inputMode: .microphone, selection: selection))
+        configureLocked(selection: selection, profile: profile)
     }
 
     deinit {
@@ -63,8 +77,10 @@ final class AnalysisPipeline: @unchecked Sendable {
     // MARK: - Lifecycle
 
     func start() {
+        let generation = ringBuffer.currentGeneration
         queue.async { [weak self] in
             guard let self, !self.isRunning else { return }
+            self.expectedGeneration = generation
             self.isRunning = true
             let interval = self.updateInterval
             let timer = DispatchSource.makeTimerSource(queue: self.queue)
@@ -91,22 +107,41 @@ final class AnalysisPipeline: @unchecked Sendable {
     // MARK: - Configuration
 
     func update(selection: TuningSelection, profile: AnalysisProfile) {
+        let generation = ringBuffer.discardPriorSamples()
         queue.async { [weak self] in
             guard let self else { return }
-            let presetChanged = self.selection.preset != selection.preset
-            let referenceChanged = self.selection.referencePitch != selection.referencePitch
-            self.selection = selection
-            self.chromaAnalyzer.configure(
-                for: selection.preset,
-                capoFret: selection.capoFret,
-                referencePitch: selection.referencePitch
-            )
-            if presetChanged || referenceChanged {
-                self.evaluator.reset()
-                self.pitchTracker.resetPitch()
-            }
-            self.updateProfileLocked(profile)
+            self.expectedGeneration = generation
+            self.resetLocked()
+            self.configureLocked(selection: selection, profile: profile)
         }
+    }
+
+    private func configureLocked(selection: TuningSelection, profile: AnalysisProfile) {
+        self.selection = selection
+        self.profile = profile
+        chromaAnalyzer.configure(for: selection.preset, capoFret: selection.capoFret,
+                                 referencePitch: selection.referencePitch)
+        updateProfileLocked(profile)
+    }
+
+    /// Clearing the ring is immediate, so a queued delivery cannot count towards
+    /// a different activity. Suppress the *entire* overlapping sample interval.
+    func excludeInput(through deadline: TimeInterval) {
+        let generation = ringBuffer.discardPriorSamples()
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.expectedGeneration = generation
+            self.cleanInputAfter = deadline
+            self.resetLocked()
+        }
+    }
+
+    func scheduleClick(at start: TimeInterval, duration: TimeInterval) {
+        queue.async { [weak self] in self?.clicks.schedule(at: start, duration: duration) }
+    }
+
+    func resetClickSchedule() {
+        queue.async { [weak self] in self?.clicks.reset() }
     }
 
     func setWorkload(spectrum: Bool, chroma: Bool) {
@@ -130,7 +165,9 @@ final class AnalysisPipeline: @unchecked Sendable {
     }
 
     func reset() {
+        let generation = ringBuffer.currentGeneration
         queue.async { [weak self] in
+            self?.expectedGeneration = generation
             self?.resetLocked()
         }
     }
@@ -145,22 +182,34 @@ final class AnalysisPipeline: @unchecked Sendable {
     private func resetLocked() {
         pitchTracker.reset()
         evaluator.reset()
+        lastStamp = nil
+        frameIndex = 0
     }
 
     // MARK: - Loop
 
     private func tick() {
+        guard isRunning else { return }
         let sampleRate = ringBuffer.sampleRate
-        let available = ringBuffer.availableSampleCount
-        guard sampleRate > 0, available > 0 else { return }
-
+        guard sampleRate.isFinite, sampleRate > 0 else { return }
         updateAnalysisWindow(sampleRate: sampleRate)
-        let requested = min(max(detector.configuration.analysisWindowSize, showsSpectrum ? spectrumAnalyzer.windowSize : 0), available)
-        let count = ringBuffer.latest(count: requested, into: &window)
-        guard count >= detector.configuration.minimumSampleCount else { return }
-
+        // Analyse all windows from the same chronological snapshot. Each analyser
+        // uses the suffix that fits its own window. Never sample the ring twice.
+        let requested = max(detector.configuration.analysisWindowSize,
+                            showsSpectrum ? spectrumAnalyzer.windowSize : 0,
+                            analyzesChroma ? chromaAnalyzer.maximumWindowSize : 0)
+        guard let stamp = ringBuffer.snapshot(count: requested, after: lastStamp, into: &window),
+              stamp.generation == expectedGeneration, stamp.sampleRate == sampleRate else { return }
+        let count = window.count
+        let now = stamp.endTime
+        let start = now - Double(count) / sampleRate
+        if let previous = lastStamp, now - previous.endTime > 0.2 || previous.droppedBlocks != stamp.droppedBlocks {
+            resetLocked()
+        }
+        lastStamp = stamp
+        guard count >= detector.configuration.minimumSampleCount, start > cleanInputAfter else { return }
+        clicks.suppress(in: &window, rate: sampleRate, endingAt: now)
         let frame = window
-        let now = Date.timeIntervalSinceReferenceDate
         let stabilized = pitchTracker.process(frame, sampleRate: sampleRate, time: now, detector: &detector)
         let analysis = stabilized.analysis
 
@@ -174,7 +223,6 @@ final class AnalysisPipeline: @unchecked Sendable {
         }
 
         let reading = evaluator.evaluate(stabilized, selection: selection, timestamp: now)
-        onReading?(reading)
         #if canImport(AVFoundation)
         if let rawLevelProbe, let filteredLevelProbe, frameIndex.isMultiple(of: 4) {
             let stringID: Int?
@@ -189,17 +237,14 @@ final class AnalysisPipeline: @unchecked Sendable {
         #endif
 
 
-        // The spectrum is a display element: 5 Hz reduces FFT and redraw cost
-        // well below the detector's.
-        if showsSpectrum, let onSpectrum, frameIndex % 4 == 0 {
-            onSpectrum(spectrumAnalyzer.analyze(samples: frame, sampleRate: sampleRate))
-        }
-        if analyzesChroma, let onChroma, frameIndex % 2 == 1 {
-            let chromaCount = min(chromaAnalyzer.maximumWindowSize, available)
-            if ringBuffer.latest(count: chromaCount, into: &chromaWindow) >= 1024 {
-                onChroma(chromaAnalyzer.analyze(samples: chromaWindow, sampleRate: sampleRate))
-            }
-        }
+        let spectrum = showsSpectrum && frameIndex.isMultiple(of: 4)
+            ? spectrumAnalyzer.analyze(samples: frame, sampleRate: sampleRate) : nil
+        let chroma = analyzesChroma && !frameIndex.isMultiple(of: 2) && count >= 1024
+            ? chromaAnalyzer.analyze(samples: frame, sampleRate: sampleRate) : nil
+        guard stamp.generation == ringBuffer.currentGeneration else { return }
+        onReading?(reading)
+        onFrame?(Frame(stamp: stamp, startTime: start, reading: reading, spectrum: spectrum,
+                       chroma: chroma, analysedAt: CaptureClock.now))
     }
 
     /// Low tunings need a longer window to see enough periods: 8-string F♯1 (23 Hz) has a

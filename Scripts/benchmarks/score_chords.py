@@ -44,11 +44,32 @@ with open(a.frames,newline='') as f:
             _, expired=heapq.heappop(expiry); active_indices.discard(expired)
         active=[events[i] for i in active_indices]
         expected=frozenset(e['midi']%12 for e in active)
-        if len(expected)<3:
-            counts['excluded_not_three_notes']+=1; continue
+        # Only two-class sets interpretable as root + perfect fifth are power
+        # targets. Arbitrary dyads cannot be relabelled as chords.
+        power = len(expected) == 2 and any((root + 7) % 12 in expected for root in expected)
+        if len(expected) < 3 and not power:
+            counts['excluded_non_chord'] += 1
+            continue
+        counts['power_frames'] += int(power)
         counts['eligible_frames']+=1
         key=';'.join(map(str,sorted(expected)))
         summary=by_expected.setdefault(key,Counter()); summary['frames']+=1
+        evidence = row.get('chord_evidence')
+        if not evidence:
+            # Legacy replay files lack explicit evidence and ranked candidates.
+            evidence = ('probable' if float(row.get('chord_confidence') or 0) >= 0.4
+                        else 'tentative') if row['chord_root'] else 'legacyUnreported'
+        counts['evidence_' + evidence] += 1
+        counts['abstained'] += int(evidence != 'probable' or not row['chord_root'])
+        if 'chord_ranked' in row:
+            counts['ranked_available'] += 1
+            matches = []
+            for candidate in filter(None, (row.get('chord_ranked') or '').split(';')):
+                raw_root, quality, _score = candidate.split(':')
+                matches.append(frozenset((int(raw_root)+i) % 12 for i in QUALITIES[quality]) == expected)
+            counts['raw_leader_exact'] += int(bool(matches) and matches[0])
+            counts['raw_top_five_exact'] += int(any(matches))
+            counts['raw_candidates'] += len(matches)
         if not row['chord_root']:
             counts['no_candidate']+=1; summary['no_candidate']+=1; continue
         root=int(row['chord_root']); quality=row['chord_quality']
@@ -65,10 +86,17 @@ with open(a.frames,newline='') as f:
             if float(score) >= 0.6:
                 counts['at_least_0_6'] += 1
                 counts['at_least_0_6_exact'] += int(correct)
-        if float(row['chord_confidence'])>=0.5:
+        if evidence == 'probable':
+            counts['judged'] += 1
+            counts['judged_correct'] += int(correct)
+            counts['judged_wrong'] += int(not correct)
             counts['confident']+=1; counts['confident_exact']+=int(correct)
         if not correct and len(examples)<30:
             examples.append({'time':t,'expected':sorted(expected),'root':root,'quality':quality,'predicted':sorted(predicted),'confidence':float(row['chord_confidence'])})
-out={'max_after_start':a.max_after_start,'min_velocity':a.min_velocity,'midi_metadata':meta,'events_total':len(all_events),'eligible_events':len(events),'counts':dict(counts),'by_pitch_set':{k:dict(v) for k,v in by_expected.items()},'failure_examples':examples}
+for key in ('eligible_frames', 'abstained', 'judged', 'judged_correct', 'judged_wrong'):
+    counts[key] += 0
+out={'judged_accuracy': counts['judged_correct'] / counts['judged'] if counts['judged'] else None,
+     'coverage': counts['judged'] / counts['eligible_frames'] if counts['eligible_frames'] else None,
+     'max_after_start':a.max_after_start,'min_velocity':a.min_velocity,'midi_metadata':meta,'events_total':len(all_events),'eligible_events':len(events),'counts':dict(counts),'by_pitch_set':{k:dict(v) for k,v in by_expected.items()},'failure_examples':examples}
 Path(a.output).write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(out['counts']))

@@ -25,10 +25,12 @@ public struct HuntRound {
 
     public let answers: Set<Position>
     public let findAll: Bool
-    public private(set) var found: Set<Position> = []
+    public private(set) var independentlyFound: Set<Position> = []
+    public private(set) var revealed: Set<Position> = []
+    public var found: Set<Position> { independentlyFound.union(revealed) }
     public private(set) var mistakes = 0
     public private(set) var lastMistake: Position?
-    public private(set) var assisted = false
+    public var assisted: Bool { !revealed.isEmpty }
 
     public init(answers: Set<Position>, findAll: Bool) {
         self.answers = answers
@@ -40,7 +42,7 @@ public struct HuntRound {
     public mutating func select(_ position: Position) {
         guard !complete, !found.contains(position) else { return }
         lastMistake = nil
-        if answers.contains(position) { found.insert(position) }
+        if answers.contains(position) { independentlyFound.insert(position) }
         else {
             mistakes += 1
             lastMistake = position
@@ -51,8 +53,8 @@ public struct HuntRound {
         guard let position = answers.subtracting(found).min(by: {
             ($0.string, $0.fret) < ($1.string, $1.fret)
         }), !complete else { return }
-        assisted = true
-        select(position)
+        lastMistake = nil
+        revealed.insert(position)
     }
 }
 

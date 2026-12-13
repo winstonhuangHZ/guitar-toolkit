@@ -568,3 +568,18 @@
 "Accuracy" = "Accuracy";
 "Best streak" = "Best streak";
 "Replays" = "Replays";
+"Preferred input unavailable" = "Preferred input unavailable";
+"Preferred input unavailable. Using %@." = "Preferred input unavailable. Using %@.";
+"Audio input stopped. Check the input device and microphone access, then restart listening." = "Audio input stopped. Check the input device and microphone access, then restart listening.";
+
+"Judged" = "Judged";
+
+"Completed with help" = "Completed with help";
+"Save & use for practice" = "Save & use for practice";
+"Legacy · ±%@¢ · A4 %@ Hz" = "Legacy · ±%@¢ · A4 %@ Hz";
+"±%@¢ · A4 %@ Hz" = "±%@¢ · A4 %@ Hz";
+"Rounds without a recorded duration are excluded." = "Rounds without a recorded duration are excluded.";
+"Journal storage: %@" = "Journal storage: %@";
+"Unable to read the journal. The damaged data has not been discarded." = "Unable to read the journal. The damaged data has not been discarded.";
+"The latest journal was damaged. A previous snapshot was restored." = "The latest journal was damaged. A previous snapshot was restored.";
+"No playable shape for this tuning." = "No playable shape for this tuning.";

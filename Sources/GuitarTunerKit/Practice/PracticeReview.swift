@@ -59,6 +59,14 @@ public struct PracticeReview: Codable, Sendable {
     public mutating func record(_ outcome: Outcome, skill: String, item: String, at date: Date) {
         guard outcome != .inconclusive else { return }
         skills[skill, default: Skill()].record(outcome, item: item, at: date)
+        if skills.count > 4096, let oldest = skills.min(by: {
+            ($0.value.lastSeen ?? .distantPast) < ($1.value.lastSeen ?? .distantPast)
+        })?.key { skills[oldest] = nil }
+    }
+
+    public mutating func migrate(legacy: String, to key: String) {
+        guard skills[key] == nil, let original = skills.removeValue(forKey: legacy) else { return }
+        skills[key] = original
     }
 
     public func order(_ keys: [String], strategy: Strategy, at date: Date) -> [Int] {
@@ -110,9 +118,11 @@ public struct GameHistoryEntry: Codable, Identifiable, Sendable {
     public let total: Int
     public let skipped: Int
     public let metrics: [String: Int]
+    /// Active play only. Missing legacy values are unknown, not zero.
+    public let duration: TimeInterval?
 
     public init(id: UUID = UUID(), date: Date = .now, game: Game, configuration: String,
-                correct: Int, total: Int, skipped: Int = 0, metrics: [String: Int] = [:]) {
+                correct: Int, total: Int, skipped: Int = 0, metrics: [String: Int] = [:], duration: TimeInterval? = nil) {
         self.id = id
         self.date = date
         self.game = game
@@ -121,5 +131,6 @@ public struct GameHistoryEntry: Codable, Identifiable, Sendable {
         self.total = total
         self.skipped = skipped
         self.metrics = metrics
+        self.duration = duration.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
     }
 }

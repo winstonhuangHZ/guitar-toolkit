@@ -25,6 +25,23 @@ RATE = 48000
 LEAD = 1.5
 
 
+def measure(rows, expected_hz, length):
+    eligible = [r for r in rows if LEAD <= float(r["time"]) <= LEAD + length + 0.1]
+    def live(row):
+        return bool(row["stable_hz"]) and row["held"] == "0"
+    heard = [r for r in eligible if live(r)]
+    correct = sum(abs(1200 * math.log2(float(r["stable_hz"]) / expected_hz)) <= 45 for r in heard)
+    quiet_false = sum(live(r) and (float(r["time"]) < LEAD or float(r["time"]) > LEAD + length + 0.12)
+                      for r in rows)
+    return dict(correct=correct, wrong=len(heard)-correct, missed=len(eligible)-len(heard),
+                eligible=len(eligible), quiet_false=quiet_false)
+
+
+def passed(baseline, current):
+    return (current["correct"] >= max(baseline["correct"], 4)
+            and current["wrong"] == 0 and current["quiet_false"] == 0)
+
+
 def run(binary, corpus, directory, target, gain_db):
     name, start, midi, length = target
     pcm = subprocess.check_output([
@@ -51,14 +68,7 @@ def run(binary, corpus, directory, target, gain_db):
         subprocess.run([str(binary), str(wav), str(out), "microphone", "standard"],
                        env=environment, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         rows = list(csv.DictReader(io.StringIO(out.read_text())))
-        live = [r for r in rows if r["stable_hz"] and r["held"] == "0"]
-        correct = [
-            r for r in live if LEAD <= float(r["time"]) <= LEAD + length + 0.1
-            and abs(1200 * math.log2(float(r["stable_hz"]) / expected_hz)) <= 45
-        ]
-        false_silence = [r for r in live if float(r["time"]) < LEAD
-                         or float(r["time"]) > LEAD + length + 0.12]
-        results.append((len(correct), len(false_silence)))
+        results.append(measure(rows, expected_hz, length))
     return results
 
 
@@ -70,11 +80,13 @@ def main():
     args = parser.parse_args()
     success = True
     with tempfile.TemporaryDirectory(prefix="quiet-guitar-") as tmp:
-        print("string,baseline_live,calibrated_live,baseline_silence_false,calibrated_silence_false")
+        fields = ["correct", "wrong", "missed", "eligible", "quiet_false"]
+        print("string,variant," + ",".join(fields))
         for target in STRINGS:
             old, new = run(args.binary.resolve(), args.recording, Path(tmp), target, args.gain_db)
-            print(f"{target[0]},{old[0]},{new[0]},{old[1]},{new[1]}", flush=True)
-            success &= new[0] >= max(old[0], 4) and new[1] == 0
+            for variant, result in [("baseline", old), ("calibrated", new)]:
+                print(",".join([target[0], variant] + [str(result[k]) for k in fields]), flush=True)
+            success &= passed(old, new)
     return int(not success)
 
 

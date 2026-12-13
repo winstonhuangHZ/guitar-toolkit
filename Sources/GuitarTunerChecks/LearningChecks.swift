@@ -66,6 +66,9 @@ func runLearningChecks(_ runner: CheckRunner) {
         runner.expect(!item.matchesDetectedChord(cMajor, capo: 2), "untransposed shape is not the sounding target")
         runner.expect(!item.matchesDetectedChord(dMinor, capo: 2), "wrong chord quality does not pass")
         runner.expect(!item.matchesDetectedChord(.none, capo: 2), "silence does not pass")
+        var tentative = dMajor
+        tentative.evidence = .tentative
+        runner.expect(!item.matchesDetectedChord(tentative, capo: 2), "tentative names never override grading")
     }
     let e: Set<Int> = [4, 8, 11]
     let e5: Set<Int> = [4, 11]

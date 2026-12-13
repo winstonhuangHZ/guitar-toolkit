@@ -24,13 +24,15 @@ import mido
 
 def extract_notes(data):
     midi = mido.MidiFile(file=io.BytesIO(data))
-    tempo_events = [(0, 500000)]
+    tempo_events = []
     for track in midi.tracks:
         tick = 0
         for msg in track:
             tick += msg.time
             if msg.type == 'set_tempo': tempo_events.append((tick, msg.tempo))
-    tempo_events.sort()
+    # Use the MIDI default only until the first event. Stable order matches
+    # mido.merge_tracks: the last event at a given tick wins (track, then message).
+    tempo_events.sort(key=lambda pair: pair[0])
     def to_seconds(tick):
         previous = 0; seconds = 0.0; tempo = 500000
         for at, new in tempo_events:
@@ -108,7 +110,9 @@ def main():
                 stat['chord_frames'] += 1
                 stat['chord_detected'] += int(bool(row['chord_root']))
                 stat['chord_under_threshold'] += int(bool(row.get('chord_candidate_score')) and float(row['chord_candidate_score']) < 0.6)
-                stat['chord_confident'] += int(bool(row['chord_root']) and float(row['chord_confidence']) >= 0.5)
+                probable = (row['chord_evidence'] == 'probable' if row.get('chord_evidence')
+                            else float(row['chord_confidence'] or 0) >= 0.4)
+                stat['chord_confident'] += int(bool(row['chord_root']) and probable)
             if row['raw_hz']:
                 error = 1200 * math.log2(float(row['raw_hz']) / hz)
                 stat['octaves'] += int(abs(abs(error) - 1200) <= 50)

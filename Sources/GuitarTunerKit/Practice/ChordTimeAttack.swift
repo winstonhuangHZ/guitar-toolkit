@@ -7,6 +7,7 @@ public struct ChordTimeAttack {
     }
 
     private let targets: [String]
+    private let soundGroups: [String: String]
     private let shuffle: ([String]) -> [String]
     private var bag: [String] = []
     private var deadline: Double?
@@ -39,11 +40,41 @@ public struct ChordTimeAttack {
     public var showingFeedback: Bool { lastFeedback != nil }
     public var finished: Bool { remaining <= 0 }
 
-    public init?(targets: [String], duration: Int, now: Double,
+    /// Distinguish answer labels from sounds. For example, inversions of an
+    /// augmented triad may have several legitimate root names; never offer two.
+    public static func soundGroups(_ pool: [String: [ChordVoicing]]) -> [String: String] {
+        pool.compactMapValues { shapes in
+            shapes.first?.chordPitchClasses.sorted().map(String.init).joined(separator: ".")
+        }
+    }
+
+    /// Versioned, order-independent comparison key. Old journal entries retain
+    /// their original keys. The stable hash identifies the exact shape pool,
+    /// including custom positions; it is not a cryptographic identity.
+    public static func comparisonKey(pack: String, duration: Int, capo: Int, tuning: TuningPreset,
+                                     position: Int, pool: [String: [ChordVoicing]]) -> String {
+        let notes = tuning.strings.map { String($0.midiNumber) }
+        let base = ([pack, String(duration), String(capo)] + notes).joined(separator: "/")
+        let groups = soundGroups(pool)
+        let count = min(4, Set(groups.values).count)
+        var digest: UInt64 = 14_695_981_039_346_656_037
+        for name in pool.keys.sorted() {
+            let shapes = (pool[name] ?? []).map { shape in
+                shape.frets.map { $0.map(String.init) ?? "x" }.joined(separator: ".")
+            }.sorted().joined(separator: "|")
+            for byte in (name + ":" + shapes + ";").utf8 {
+                digest = (digest ^ UInt64(byte)) &* 1_099_511_628_211
+            }
+        }
+        return base + ";v2;pos=\(position);choices=\(count);pool=" + String(digest, radix: 16)
+    }
+
+    public init?(targets: [String], duration: Int, now: Double, soundGroups: [String: String] = [:],
                  shuffle: @escaping ([String]) -> [String] = { $0.shuffled() }) {
         let unique = Array(Set(targets)).sorted()
-        guard unique.count >= 2, duration > 0 else { return nil }
+        guard Set(unique.map { soundGroups[$0] ?? $0 }).count >= 2, duration > 0 else { return nil }
         self.targets = unique
+        self.soundGroups = soundGroups
         self.shuffle = shuffle
         remaining = Double(duration)
         deadline = now + remaining
@@ -97,8 +128,38 @@ public struct ChordTimeAttack {
             if bag.last == target { bag.swapAt(0, bag.count - 1) }
         }
         target = bag.removeLast()
-        let distractors = shuffle(targets.filter { $0 != target }).prefix(3)
-        choices = shuffle([target] + Array(distractors))
+        var groups = Set([soundGroups[target] ?? target])
+        let distractors = shuffle(targets.filter { $0 != target }).filter { candidate in
+            groups.insert(soundGroups[candidate] ?? candidate).inserted
+        }
+        choices = shuffle([target] + Array(distractors.prefix(3)))
         number += 1
+    }
+}
+
+
+/// Expensive voicing enumeration runs off the main actor and is shared across
+/// windows. A tuning includes all open pitches, not just a possibly reused ID.
+public actor PlayableChordCatalogue {
+    public static let shared = PlayableChordCatalogue()
+    public typealias Pool = [ChordChoice: [ChordVoicing]]
+    private var cache: [TuningPreset: Pool] = [:]
+
+    public func shapes(for tuning: TuningPreset) -> Pool {
+        if let result = cache[tuning] { return result }
+        guard !tuning.isChromatic else { return [:] }
+        var result: Pool = [:]
+        for root in NoteName.allCases {
+            for quality in ChordQuality.allCases {
+                if Task.isCancelled { return [:] }
+                let shapes = ChordVoicingSearch.find(root: root, quality: quality, tuning: tuning, limit: 8)
+                    .filter { $0.hasAllDefiningTones && $0.pitchClasses == $0.chordPitchClasses }
+                if !shapes.isEmpty { result[ChordChoice(root: root, quality: quality)] = shapes }
+            }
+        }
+        guard !Task.isCancelled else { return [:] }
+        if cache.count >= 3, let oldest = cache.keys.first { cache[oldest] = nil }
+        cache[tuning] = result
+        return result
     }
 }

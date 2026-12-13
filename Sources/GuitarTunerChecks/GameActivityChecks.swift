@@ -24,6 +24,17 @@ func runGameActivityChecks(_ runner: CheckRunner) {
     single.hint()
     runner.expect(single.complete && single.assisted, "Find a Note accepts one position and marks assistance")
 
+    var assisted = HuntRound(answers: a, findAll: true)
+    for _ in a { assisted.hint() }
+    runner.expect(assisted.complete && assisted.assisted && assisted.revealed == a,
+                  "hints may reveal all four A positions")
+    for position in a { assisted.select(position) }
+    runner.expect(assisted.independentlyFound.isEmpty, "re-tapping hinted positions cannot produce 4/4 mastery")
+    var partial = HuntRound(answers: a, findAll: true)
+    partial.select(.init(string: 5, fret: 5))
+    for _ in 0..<3 { partial.hint() }
+    runner.expect(partial.independentlyFound.count == 1 && partial.revealed.count == 3, "only unaided finds score")
+
     var pitch = PitchChallengeRound()
     runner.equal(pitch.cents, 50, "adaptive play starts at 50 cents")
     pitch.record(correct: true)

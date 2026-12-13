@@ -31,7 +31,13 @@ public struct MetronomeBeat: Sendable, Equatable {
 @MainActor
 final class PlaybackEngine {
     #if canImport(AVFoundation)
-    private let player = AVAudioPlayerNode()
+    private var player = AVAudioPlayerNode() // click bus only
+    private var referencePlayer = AVAudioPlayerNode()
+    private var playingID: UUID?
+    private var completion: CheckedContinuation<Void, Error>?
+    var onReferenceBoundary: ((TimeInterval) -> Void)?
+    var onClickScheduled: ((TimeInterval, TimeInterval) -> Void)?
+    var onClickReset: (() -> Void)?
     private var accentClick: AVAudioPCMBuffer?
     private var plainClick: AVAudioPCMBuffer?
     private var bufferFormat: AVAudioFormat?
@@ -69,52 +75,101 @@ final class PlaybackEngine {
             .first { $0 > 0 } ?? 48_000
         guard let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1) else { return }
         TunerLog.trace("playback attached at \(rate) Hz")
+        if referencePlayer.engine == nil {
+            engine.attach(referencePlayer)
+            engine.connect(referencePlayer, to: engine.mainMixerNode, format: format)
+        } else if connectedSampleRate != rate {
+            stopTone()
+            engine.disconnectNodeOutput(referencePlayer)
+            engine.connect(referencePlayer, to: engine.mainMixerNode, format: format)
+        }
+        // Reference amplitude is baked into the render. A muted click bus must
+        // never cause a silent ear-training question to be marked as heard.
+        referencePlayer.volume = 1
         if player.engine == nil {
             engine.attach(player)
             engine.connect(player, to: engine.mainMixerNode, format: format)
-            connectedSampleRate = sampleRate
-        } else if connectedSampleRate != sampleRate {
+            connectedSampleRate = rate
+        } else if connectedSampleRate != rate {
             // A device change moves the hardware rate; the clicks have to be re-rendered
             // and the connection re-made, or they play back at the wrong pitch.
             engine.disconnectNodeOutput(player)
             engine.connect(player, to: engine.mainMixerNode, format: format)
-            connectedSampleRate = sampleRate
+            connectedSampleRate = rate
         }
         bufferFormat = format
         accentClick = Self.makeBuffer(
-            samples: ToneSynthesizer.click(accented: true, sampleRate: sampleRate),
+            samples: ToneSynthesizer.click(accented: true, sampleRate: rate),
             format: format
         )
         plainClick = Self.makeBuffer(
-            samples: ToneSynthesizer.click(accented: false, sampleRate: sampleRate),
+            samples: ToneSynthesizer.click(accented: false, sampleRate: rate),
             format: format
         )
         player.volume = Float(volume)
     }
 
     func detach(from engine: AVAudioEngine) {
-        guard player.engine === engine else { return }
-        player.stop()
-        engine.detach(player)
+        stopAll()
+        if player.engine === engine { engine.detach(player) }
+        if referencePlayer.engine === engine { engine.detach(referencePlayer) }
         connectedSampleRate = nil
+        bufferFormat = nil
+        player = AVAudioPlayerNode()
+        referencePlayer = AVAudioPlayerNode()
     }
 
-    /// Plays a synthesised buffer once, replacing whatever tone was playing.
-    func playTone(_ samples: [Float]) {
-        guard player.engine != nil, let bufferFormat, !samples.isEmpty,
-              let buffer = Self.makeBuffer(samples: samples, format: bufferFormat) else { return }
-        if !player.isPlaying { player.play() }
-        inputRecoveryUntil = Date.timeIntervalSinceReferenceDate
-            + Double(buffer.frameLength) / bufferFormat.sampleRate + inputRecoverySeconds
-        player.scheduleBuffer(buffer, at: nil, options: [.interrupts], completionHandler: nil)
+    /// The callback is constructed outside the main actor. AVFAudio may invoke it
+    /// from a render thread, including after a stop. Never touch the node there.
+    private nonisolated static func didPlay(_ engine: PlaybackEngine, id: UUID)
+        -> @Sendable (AVAudioPlayerNodeCompletionCallbackType) -> Void {
+        { [weak engine] _ in engine?.enqueueRenderedCompletion(id: id) }
     }
 
-    /// Stops a reference tone. The metronome keeps its own schedule, so it is only stopped
-    /// when it is not running.
+    /// Isolate the main-queue hop from the nonisolated AVFAudio callback.
+    /// Only the dispatched block, not the callback, may assert the main actor.
+    private nonisolated func enqueueRenderedCompletion(id: UUID) {
+        DispatchQueue.main.async { [weak self] in self?.finish(id: id, played: true) }
+    }
+
+    func playTone(_ samples: [Float], id: UUID, sampleRate: Double) async throws {
+        guard referencePlayer.engine?.isRunning == true, let bufferFormat,
+              bufferFormat.sampleRate == sampleRate, !samples.isEmpty,
+              let buffer = Self.makeBuffer(samples: samples, format: bufferFormat) else {
+            throw TunerError.engineFailed("The audio output changed. Try playing the reference again.")
+        }
+        try Task.checkCancellation()
+        stopTone()
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                playingID = id
+                completion = continuation
+                inputRecoveryUntil = .infinity
+                onReferenceBoundary?(.infinity)
+                referencePlayer.scheduleBuffer(buffer, at: nil, options: [], completionCallbackType: .dataPlayedBack,
+                                               completionHandler: Self.didPlay(self, id: id))
+                referencePlayer.play()
+            }
+        } onCancel: { [weak self] in
+            Task { @MainActor in self?.finish(id: id, played: false) }
+        }
+        try Task.checkCancellation()
+    }
+
+    private func finish(id: UUID, played: Bool) {
+        guard playingID == id else { return }
+        playingID = nil
+        let pending = completion
+        completion = nil
+        referencePlayer.stop()
+        inputRecoveryUntil = CaptureClock.now + inputRecoverySeconds
+        onReferenceBoundary?(inputRecoveryUntil)
+        if played { pending?.resume() }
+        else { pending?.resume(throwing: CancellationError()) }
+    }
+
     func stopTone() {
-        guard !isMetronomeRunning else { return }
-        markPlaybackStopped()
-        player.stop()
+        if let playingID { finish(id: playingID, played: false) }
     }
 
     func startMetronome(pattern: MetronomePattern, tempo: Double, accents: Bool, volume: Double) {
@@ -148,6 +203,7 @@ final class PlaybackEngine {
         if let volume {
             self.volume = volume
             player.volume = Float(volume)
+            if isMetronomeRunning { rescheduleMasks() }
         }
         guard isMetronomeRunning else {
             clock.update(pattern: pattern, tempo: tempo)
@@ -173,20 +229,34 @@ final class PlaybackEngine {
         presentationTask?.cancel()
         presentationTask = nil
         pendingBeats.removeAll(keepingCapacity: true)
-        markPlaybackStopped()
+        if isMetronomeRunning && playingID == nil {
+            inputRecoveryUntil = max(inputRecoveryUntil, CaptureClock.now + inputRecoverySeconds)
+        }
+        onClickReset?()
         isMetronomeRunning = false
         player.stop()
     }
 
     func stopAll() {
+        stopTone()
         stopMetronome()
     }
 
-    private func markPlaybackStopped() {
-        let now = Date.timeIntervalSinceReferenceDate
-        if isMetronomeRunning || inputRecoveryUntil > now {
-            inputRecoveryUntil = now + inputRecoverySeconds
+    /// Rebuild unsounded click exclusions when the user mutes or unmutes.
+    private func rescheduleMasks() {
+        onClickReset?()
+        for beat in pendingBeats {
+            let accent = accentsEnabled && (beat.accent == .downbeat || beat.accent == .groupStart)
+            if let buffer = accent ? accentClick : plainClick {
+                scheduleMask(beat: beat, buffer: buffer)
+            }
         }
+    }
+
+    private func scheduleMask(beat: MetronomeBeat, buffer: AVAudioPCMBuffer) {
+        guard volume > 0, buffer.format.sampleRate > 0 else { return }
+        let start = AVAudioTime.seconds(forHostTime: beat.hostTime) + player.outputPresentationLatency
+        onClickScheduled?(start, Double(buffer.frameLength) / buffer.format.sampleRate)
     }
 
     /// Schedules every tick that falls inside the look-ahead window.
@@ -225,6 +295,7 @@ final class PlaybackEngine {
                 barNumber: clock.barNumber
             ))
 
+            if let beat = pendingBeats.last { scheduleMask(beat: beat, buffer: buffer) }
             nextTickSampleTime += clock.tickDuration * sampleRate
             clock.advance()
         }

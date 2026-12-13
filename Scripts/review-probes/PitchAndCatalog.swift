@@ -60,14 +60,23 @@ func shapes() {
     }
   }
   let missing = choices.filter { !hand.contains($0) }
+  #if REVIEW_DISTINCT_CREDIT
+  print("CATALOG Standard E no favorites: handwritten=\(hand.count), enumerated=\(choices.count), additional=\(missing.count)")
+  #else
   print(
     "CATALOG Standard E no favorites, pool roots×qualities with same cap=8 and exact class filter: handwritten=\(hand.count), offered=\(choices.count-missing.count), available=\(choices.count), excluded=\(missing.count); example \(missing.map(\.name).prefix(8))"
   )
+  #endif
   print(
     "POWER standard root-only=\(powerIssues.count) of \(allShapes) examples \(powerIssues.prefix(3).map { $0.name + ":" + $0.frets.map { $0.map(String.init) ?? "x" }.joined(separator:"-") })"
   )
   for preset in [TuningPreset.dropD, .standardGuitar, .bassFourString, .sevenStringStandard] {
+    #if REVIEW_DISTINCT_CREDIT
+    let pc = ProgressionTemplate.popFour.resolve(in: .cMajor, tuning: preset).steps
+    precondition(pc.count == 4 && pc.allSatisfy { $0.voicing.hasAllDefiningTones })
+    #else
     let pc = ProgressionTemplate.popFour.resolve(in: .cMajor).steps
+    #endif
     let incompatible = pc.filter {
       $0.voicing.tuning.strings.map(\.midiNumber) != preset.strings.map(\.midiNumber)
     }
@@ -81,9 +90,13 @@ func hint() {
   let positions = HuntRound.positions(openNotes: [64, 59, 55, 50, 45, 40], frets: 0...5)[9]!
   var round = HuntRound(answers: positions, findAll: true)
   for _ in 0..<positions.count { round.hint() }
+  #if REVIEW_DISTINCT_CREDIT
+  print("HUNT independent=\(round.independentlyFound.count) hints=\(round.revealed.count) complete=\(round.complete) mastered=\(round.independentlyFound == positions)")
+  #else
   print(
     "HUNT independent=0 hints=\(positions.count) complete=\(round.complete) found=\(round.found.count) assisted=\(round.assisted)"
   )
+  #endif
 }
 noiseCheck()
 shapes()

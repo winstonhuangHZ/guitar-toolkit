@@ -78,7 +78,7 @@ struct CompactTunerView: View {
                         controller.releaseCapture(for: owner)
                     } else {
                         listening = true
-                        Task { await controller.requestCapture(for: owner) }
+                        Task { await controller.requestCapture(for: owner, workload: .tuner) }
                     }
                 }
                 .buttonStyle(ToolkitButtonStyle(prominent: true))

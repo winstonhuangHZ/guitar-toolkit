@@ -98,3 +98,11 @@ public enum ChordQuality: String, CaseIterable, Sendable, Codable, Identifiable 
     /// How many distinct pitch classes the template expects.
     public var pitchClassCount: Int { Set(intervals.map { $0 % 12 }).count }
 }
+
+public extension ChordQuality {
+    /// A perfect fifth is optional in, for example, an open C7, but not in C5.
+    func definingPitchClasses(abovePitchClass root: Int) -> Set<Int> {
+        Set(intervals.filter { self == .power || $0 % 12 != 7 }
+            .map { ((root + $0) % 12 + 12) % 12 })
+    }
+}

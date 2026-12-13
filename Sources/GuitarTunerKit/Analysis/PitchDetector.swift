@@ -60,6 +60,13 @@ public struct PitchDetector: Sendable {
             analysis.isGated = isBelowAcquisitionGate
             return analysis
         }
+        // Retention relaxes the clarity threshold *only for the same note*.
+        // A loud but poorly periodic window must still earn a new acquisition.
+        if let trackedFrequency, estimate.clarity < config.minimumClarity,
+           abs(NoteMath.cents(from: estimate.frequency, to: trackedFrequency)) > 90 {
+            analysis.isGated = isBelowAcquisitionGate
+            return analysis
+        }
         if isBelowAcquisitionGate {
             // A quieter window can continue the current note, but cannot acquire or
             // switch to another one through the lower sustain gate.

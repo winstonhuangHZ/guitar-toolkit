@@ -65,7 +65,8 @@ var chromaticEvaluator = TunerEvaluator()
 let chromaticSelection = TuningSelection(preset: .chromatic)
 let chromaAnalyzer = ChromaAnalyzer()
 let chordDetector = ChordDetector()
-let windowSize = max(config.analysisWindowSize, SpectrumAnalyzer().windowSize)
+chromaAnalyzer.configure(for: selection.preset, capoFret: selection.capoFret, referencePitch: selection.referencePitch)
+let windowSize = max(config.analysisWindowSize, SpectrumAnalyzer().windowSize, chromaAnalyzer.maximumWindowSize)
 let ring = AudioSampleRingBuffer(capacity: max(1 << 16, windowSize * 2), sampleRate: sampleRate)
 let interval = Int((sampleRate * PitchDetectionConfiguration.liveUpdateInterval).rounded())
 var frames: Int64 = 0
@@ -73,7 +74,7 @@ var nextAnalysis = interval
 var frameIndex = 0
 var snapshot = [Float]()
 var sampleBuffer = [Float]()
-var output = "time,rms,gate,clarity,raw_hz,stable_hz,held,target_midi,target_cents,in_tune,harmonic_divisor,chromatic_midi,chromatic_cents,chord_analyzed,chord_root,chord_quality,chord_confidence,chord_candidate_score,pitch_processing_ms,chord_processing_ms,chroma,bend_phase,bend_cents,bend_reached,bend_peak,bend_hold\n"
+var output = "time,rms,gate,clarity,raw_hz,stable_hz,held,target_midi,target_cents,in_tune,harmonic_divisor,chromatic_midi,chromatic_cents,chord_analyzed,chord_root,chord_quality,chord_confidence,chord_candidate_score,pitch_processing_ms,chord_processing_ms,chroma,bend_phase,bend_cents,bend_reached,bend_peak,bend_hold,chord_evidence,chord_ranked\n"
 FileManager.default.createFile(atPath: outputURL.path, contents: nil)
 let out = try FileHandle(forWritingTo: outputURL)
 func write(_ text: String) throws { try out.write(contentsOf: Data(text.utf8)) }
@@ -132,6 +133,11 @@ while frames < file.length {
     fields += [frameIndex % 2 == 1 ? "1" : "0", chord.best.map { String($0.root.rawValue) } ?? "", chord.best?.quality.rawValue ?? ""]
     fields += [value(chord.confidence), value(chord.best?.score), value(pitchMilliseconds), value(chordMilliseconds), weights]
     fields += [runBend ? bend.phase.rawValue : "", value(bend.currentCents), runBend ? (bend.reachedTarget ? "1" : "0") : "", value(bend.peakCents), runBend ? value(bend.longestHold) : ""]
+    // Keep all ranked diagnostic candidates, even below the reporting threshold.
+    let ranked = chord.candidates.map { candidate in
+        "\(candidate.root.rawValue):\(candidate.quality.rawValue):\(value(candidate.score))"
+    }.joined(separator: ";")
+    fields += [frameIndex % 2 == 1 ? chord.evidence.rawValue : "", ranked]
     output += fields.joined(separator: ",") + "\n"
     if output.utf8.count > 262144 { try write(output); output = "" }
 }

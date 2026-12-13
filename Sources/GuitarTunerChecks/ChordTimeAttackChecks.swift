@@ -2,6 +2,20 @@ import GuitarTunerKit
 
 func runChordTimeAttackChecks(_ runner: CheckRunner) {
     runner.group("Chord Time Attack")
+    let aliases = ["Caug": "0,4,8", "Eaug": "0,4,8", "Am": "0,4,9"]
+    let equivalent = ChordTimeAttack(targets: ["Caug", "Eaug"], duration: 30, now: 1, soundGroups: aliases)
+    runner.expect(equivalent == nil, "equivalent sounds are not enough choices")
+    let separate = ChordTimeAttack(targets: Array(aliases.keys), duration: 30, now: 1, soundGroups: aliases)
+    runner.equal(separate?.choices.count, 2, "equivalent distractors are excluded")
+    if let c = ChordLibrary.voicing(id: "C"), let e = ChordLibrary.voicing(id: "E") {
+        func key(_ pool: [String: [ChordVoicing]], position: Int = 0) -> String {
+            ChordTimeAttack.comparisonKey(pack: "Custom", duration: 60, capo: 2, tuning: .standardGuitar,
+                                           position: position, pool: pool)
+        }
+        runner.equal(key(["C": [c], "E": [e]]), key(["E": [e], "C": [c]]), "question order cannot split bests")
+        runner.expect(key(["E": [e]]) != key(["C": [c]]), "different pools never share a best")
+        runner.expect(key(["C": [c]]) != key(["C": [c]], position: 1), "position filters split bests")
+    }
     let targets = ["Am", "D", "E"]
     guard var game = ChordTimeAttack(targets: targets, duration: 30, now: 0,
                                     shuffle: { Array($0.reversed()) }) else {

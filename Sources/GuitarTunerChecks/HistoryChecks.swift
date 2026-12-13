@@ -75,6 +75,17 @@ func runHistoryChecks(_ runner: CheckRunner) {
     store.clear()
     runner.equal(store.load().count, 0, "clearing removes the file contents")
 
+    let variants = [(40, 0, 440, 2), (40, 0, 440, 9), (38, 0, 440, 9), (38, 1, 440, 9), (38, 1, 442, 9)]
+    for (pitch, capo, reference, tolerance) in variants {
+        store.append(contentsOf: [TuningSample(timestamp: base, targetID: "mine:0", label: "Low",
+            cents: 4, referencePitch: Double(reference), openMIDINumbers: [pitch], capoFret: capo,
+            inTuneToleranceCents: Double(tolerance))])
+    }
+    let profiles = store.summary().stats
+    runner.equal(profiles.count, variants.count, "open pitches, reference, capo and tolerance are independent histories")
+    runner.equal(profiles.filter { $0.inTuneRatio == 1 }.count, 4, "each stored threshold governs its own outcomes")
+    runner.expect(summary.stats.allSatisfy { $0.legacyTolerance }, "legacy measurements remain identifiable")
+
     // Two stores must not share state.
     let otherURL = temporaryHistoryURL("history-other")
     try? FileManager.default.removeItem(at: otherURL.deletingLastPathComponent())

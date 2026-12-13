@@ -93,10 +93,15 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  engineering:
+    needs: select-version
+    if: needs.select-version.outputs.publish == 'true'
+    uses: ./.github/workflows/engineering-checks.yml
+
   publish:
     name: Publish checksummed beta
     if: needs.select-version.outputs.publish == 'true'
-    needs: [select-version, package]
+    needs: [select-version, package, engineering]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -142,14 +147,14 @@ jobs:
         run: |
           set -euo pipefail
           cat > release-notes.md <<'NOTES'
-          Guitar Toolkit is a native tuner and practice workbench. This is a beta for macOS 14 and later.
+          Guitar Toolkit is a native tuner and practice workbench. This is a beta with macOS 14 as the declared minimum. Automated Mac builds were tested on macOS 15.
           It includes chromatic and string tuning, a tuning library, chord and fretboard tools, a metronome, and practice games.
 
           - Apple Silicon: choose the `macos-arm64.zip` download.
           - Intel: choose the `macos-x86_64.zip` download.
           - Verify the download with `shasum -a 256 <downloaded-zip>`; compare with `SHA256SUMS.txt`.
           - These builds are ad-hoc signed, not Developer ID signed or notarised. macOS may block the downloaded app; building from source is an alternative.
-          - iOS is source-only for this release. Live microphone behaviour depends on the device and input route.
+          - iOS is source-only for this release. Live microphone behaviour depends on the device and input route. Quick, quiet repeat strums may not score.
           NOTES
           gh release create "$TAG" \
             "Guitar-Toolkit-$TAG-macos-arm64.zip" \

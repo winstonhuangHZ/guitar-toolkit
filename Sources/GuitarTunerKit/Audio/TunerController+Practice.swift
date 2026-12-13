@@ -1,4 +1,7 @@
 import Foundation
+#if os(iOS)
+import AVFAudio
+#endif
 
 /// Reference tones, metronome, progressions, input devices and the tuning history.
 ///
@@ -12,6 +15,7 @@ public extension TunerController {
     var settings: TunerSettings { tunerSettings }
 
     var progressionScores: [ProgressionTrainer.StepScore] { trainer.scores }
+    var progressionJudgedCount: Int { trainer.judgedCount }
     var progressionAccuracy: Double { trainer.accuracy }
     var progressionBestStreak: Int { trainer.bestStreak }
     var progressionCurrentVoicing: ChordVoicing? { trainer.currentVoicing }
@@ -37,24 +41,25 @@ public extension TunerController {
 
     func playReferenceTone(midiNumber: Double) {
         stopPracticeReference()
-        let frequency = NoteMath.frequency(midiNumber: midiNumber, referencePitch: selection.referencePitch)
-        let rate = outputSampleRate
-        // Synthesising a couple of seconds of audio is fast but not free; keep it off the
-        // main actor so the UI does not hitch when a button is tapped.
-        Task { [weak self] in
-            guard let self else { return }
-            guard !self.isMetronomeRunning, (try? self.startPlaybackEngine()) != nil else { return }
-            let samples = await Self.synthesizeTone(frequency: frequency, sampleRate: rate)
-            guard !samples.isEmpty else { return }
-            self.playback.playTone(samples)
+        guard !isMetronomeRunning else { return }
+        let id = UUID()
+        practiceReferenceID = id
+        practiceReferenceTask = Task { [weak self] in
+            guard let self, !Task.isCancelled, self.practiceReferenceID == id else { return }
+            try? await self.playOwned(.reference, owner: id) { rate, reference in
+                let frequency = NoteMath.frequency(midiNumber: midiNumber, referencePitch: reference)
+                return await Self.synthesizeTone(frequency: frequency, sampleRate: rate)
+            }
+            guard self.practiceReferenceID == id else { return }
+            self.stopPracticeReference()
         }
     }
 
     /// Plays the whole practice chord — the fastest way to hear what a shape should sound
     /// like before trying to play it.
-    func playPracticeChord(capoFret: Int? = nil, owner: UUID? = nil) {
+    func playPracticeChord(owner: UUID? = nil) {
         guard let target = practiceTarget else { return }
-        playPracticeReference(.chordReference(target, capo: capoFret ?? selection.capoFret, duration: 2),
+        playPracticeReference(.chordReference(target, capo: 0, duration: 2),
                               owner: owner)
     }
 
@@ -84,7 +89,6 @@ public extension TunerController {
             guard let self, !Task.isCancelled else { return }
             do {
                 try await self.playLearningAudio(question, volume: 0.55, owner: id)
-                try await Task.sleep(for: .seconds(question.audioDuration + 0.05))
             } catch {}
             guard self.practiceReferenceID == id else { return }
             self.stopPracticeReference()
@@ -204,7 +208,8 @@ public extension TunerController {
     }
 
     func setProgression(_ newProgression: Progression) {
-        customProgressionError = nil
+        customProgressionError = newProgression.steps.isEmpty ? "No playable shape for this tuning." : nil
+        progressionKey = newProgression.key
         if newProgression.templateID != customProgression?.id.uuidString { customProgression = nil }
         guard newProgression != progression else { return }
         progressionRunToken &+= 1
@@ -224,12 +229,12 @@ public extension TunerController {
         guard customProgression == nil, key != progressionKey else { return }
         progressionKey = key
         let template = ProgressionTemplate.template(id: progression.templateID) ?? .popFour
-        setProgression(template.resolve(in: key))
+        setProgression(template.resolve(in: key, tuning: preset))
     }
 
     /// Starts listening for the progression, with the metronome keeping time.
     func startProgression() {
-        guard isRunning, customProgressionError == nil else { return }
+        guard isRunning, customProgressionError == nil, !progression.steps.isEmpty else { return }
         progressionRunToken &+= 1
         let token = progressionRunToken
         Task {
@@ -237,16 +242,11 @@ public extension TunerController {
             var scoringProgression = progression
             scoringProgression.steps = progression.steps.map { step in
                 var adjusted = step
-                let source = step.voicing
-                let tuning = TuningPreset(id: source.tuning.id, name: source.tuning.name,
-                                          instrument: source.tuning.instrument,
-                                          strings: source.tuning.strings(capoFret: capoFret))
-                adjusted.voicing = ChordVoicing(id: source.id,
-                    root: InstrumentCalculations.transpose(source.root, by: capoFret),
-                    quality: source.quality, tuning: tuning, frets: source.frets, baseFret: source.baseFret)
+                adjusted.voicing = step.voicing.sounding(capoFret: capoFret)
                 return adjusted
             }
             trainer.update(progression: scoringProgression)
+            trainer.minimumConfirmations = 2
             progressionCountInBeats = (customProgression?.countIn ?? 0) * metronomePattern.beats
             progressionAwaitingFirstBeat = true
             progressionUpdate = nil
@@ -270,7 +270,7 @@ public extension TunerController {
     }
 
     /// Called on every metronome beat.
-    func advanceProgressionIfNeeded() {
+    func advanceProgressionIfNeeded(at time: TimeInterval = CaptureClock.now) {
         guard isProgressionRunning else { return }
         if progressionCountInBeats > 0 {
             progressionCountInBeats -= 1
@@ -280,10 +280,10 @@ public extension TunerController {
         // after the player has had its full allotted duration.
         if progressionAwaitingFirstBeat {
             progressionAwaitingFirstBeat = false
-            trainer.discardRecentFrames()
+            trainer.discardRecentFrames(before: time)
             return
         }
-        let update = trainer.onBeat(at: Date.timeIntervalSinceReferenceDate)
+        let update = trainer.onBeat(at: time)
         progressionUpdate = update
         if update?.isFinished == true && customProgression?.loops == true {
             trainer.reset()
@@ -300,9 +300,7 @@ public extension TunerController {
         availableInputDevices = AudioInputDevices.available()
         // Deliberately does not adopt the current device: `nil` means "let the system
         // decide", and only an explicit choice is pushed onto the audio unit.
-        if let id = selectedInputDeviceID, !availableInputDevices.contains(where: { $0.id == id }) {
-            selectedInputDeviceID = nil
-        }
+        // An unplugged preferred device remains selected for the next connection.
     }
 
     func selectInputDevice(id: String?) {
@@ -318,7 +316,10 @@ public extension TunerController {
         if !engine.isRunning { rebuildAudioEngine() }
         #endif
         if wasRunning {
-            Task { await start() }
+            Task { [weak self] in
+                guard let self, self.selectedInputDeviceID == id, self.hasCaptureOwner else { return }
+                await self.start()
+            }
         }
     }
 
@@ -367,6 +368,9 @@ public extension TunerController {
         if let id {
             let applied = AudioInputDevices.select(deviceID: id)
             TunerLog.trace("input device \(id) \(applied ? "selected" : "could not be selected")")
+            if !applied { try AVAudioSession.sharedInstance().setPreferredInput(nil) }
+        } else {
+            try AVAudioSession.sharedInstance().setPreferredInput(nil)
         }
         #endif
     }
@@ -382,10 +386,17 @@ public extension TunerController {
         }
     }
 
+    func flushSettings() {
+        settingsSaveTask?.cancel()
+        settingsSaveTask = nil
+        settingsStore.save(tunerSettings)
+    }
+
     /// Keeps one sample per second of stable, in-range readings.
     func recordTuningSample(from reading: TunerReading) {
-        guard isRecordingHistory,
-              !reading.isHeld,
+        guard isRecordingHistory, isRunning, isTuningOnly, !isMetronomeRunning,
+              !hasPlaybackInterference(at: reading.timestamp), reading.rawFrequency != nil,
+              reading.rms >= reading.gate, reading.clarity >= selection.minimumClarityForInTune, !reading.isHeld,
               let cents = reading.cents,
               let target = reading.target else { return }
 
@@ -397,7 +408,10 @@ public extension TunerController {
             targetID: "\(selection.preset.id):\(target.id)",
             label: target.detailedLabel,
             cents: cents,
-            referencePitch: selection.referencePitch
+            referencePitch: selection.referencePitch,
+            openMIDINumbers: selection.preset.strings.map(\.midiNumber),
+            capoFret: selection.capoFret,
+            inTuneToleranceCents: selection.inTuneToleranceCents
         )
         lastHistorySample = sample
         asyncHistory.append(sample)

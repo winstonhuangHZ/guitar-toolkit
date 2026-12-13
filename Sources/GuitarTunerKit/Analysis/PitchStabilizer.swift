@@ -41,7 +41,10 @@ public struct PitchStabilizer: Sendable {
     public var isTracking: Bool { lastFrequency != nil }
 
     public mutating func process(_ analysis: PitchAnalysis, at time: TimeInterval) -> StabilizedPitch {
-        guard let frequency = analysis.frequency else {
+        if let lastUpdate, time < lastUpdate || time - lastUpdate > configuration.holdDuration {
+            reset()
+        }
+        guard let frequency = analysis.frequency, frequency.isFinite, frequency > 0 else {
             return holdOrClear(analysis: analysis, at: time)
         }
 
@@ -55,11 +58,13 @@ public struct PitchStabilizer: Sendable {
             history.removeFirst(history.count - configuration.medianWindow)
         }
 
-        lastFrequency = frequency
+        // Hold the value we actually showed, not the last pre-filter outlier.
+        let accepted = median(of: history)
+        lastFrequency = accepted
         lastUpdate = time
 
         return StabilizedPitch(
-            frequency: median(of: history),
+            frequency: accepted,
             rawFrequency: frequency,
             clarity: analysis.clarity,
             analysis: analysis,

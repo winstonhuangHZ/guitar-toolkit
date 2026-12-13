@@ -568,3 +568,18 @@
 "Accuracy" = "正确率";
 "Best streak" = "最长连对";
 "Replays" = "重播次数";
+"Preferred input unavailable" = "首选输入设备不可用";
+"Preferred input unavailable. Using %@." = "首选输入设备不可用，正在使用 %@。";
+"Audio input stopped. Check the input device and microphone access, then restart listening." = "音频输入已中断。请检查输入设备和麦克风权限，然后重新开始聆听。";
+
+"Judged" = "可判定";
+
+"Completed with help" = "借助提示完成";
+"Save & use for practice" = "保存并用于练习";
+"Legacy · ±%@¢ · A4 %@ Hz" = "旧记录 · ±%@ 音分 · A4 %@ Hz";
+"±%@¢ · A4 %@ Hz" = "±%@ 音分 · A4 %@ Hz";
+"Rounds without a recorded duration are excluded." = "时长未知的回合不计入总时长。";
+"Journal storage: %@" = "练习记录存储：%@";
+"Unable to read the journal. The damaged data has not been discarded." = "无法读取练习记录。损坏的数据仍予保留。";
+"The latest journal was damaged. A previous snapshot was restored." = "最新的练习记录已损坏，已恢复上一份快照。";
+"No playable shape for this tuning." = "此调弦下没有可演奏的指法。";

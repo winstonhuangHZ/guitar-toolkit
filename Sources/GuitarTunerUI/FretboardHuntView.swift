@@ -23,6 +23,9 @@ struct FretboardHuntView: View {
     @State private var showMarkers = true
     @State private var timed = false
     @State private var deadline: ContinuousClock.Instant?
+    @State private var pausedTime: Duration?
+    @State private var startedAt: ContinuousClock.Instant?
+    @State private var activeDuration: Duration = .zero
     @State private var roundID = UUID()
     @State private var outcome: Outcome?
     @State private var frozenSeconds: Int64?
@@ -38,7 +41,7 @@ struct FretboardHuntView: View {
         Array(controller.preset.strings(capoFret: controller.capoFret).reversed())
     }
 
-    private var canAct: Bool { outcome == nil && (deadline.map { ContinuousClock.now < $0 } ?? true) }
+    private var canAct: Bool { scenePhase == .active && outcome == nil && (deadline.map { ContinuousClock.now < $0 } ?? true) }
     private var visibleStrings: [Int] { strings.indices.filter { !excludedStrings.contains($0) } }
     private var positions: [Int: Set<HuntRound.Position>] {
         HuntRound.positions(openNotes: strings.map(\.midiNumber), frets: lowerFret...upperFret,
@@ -67,7 +70,7 @@ struct FretboardHuntView: View {
                     }
                     ToolkitReadoutPair {
                         if mode != .namePosition {
-                            ToolkitMetric(title: "Found", value: "\(round.found.count) / \(mode == .findAll ? round.answers.count : 1)", role: .prominent)
+                            ToolkitMetric(title: "Found", value: "\(round.independentlyFound.count) / \(mode == .findAll ? round.answers.count : 1)", role: .prominent)
                         }
                     } trailing: {
                         if let deadline {
@@ -114,7 +117,8 @@ struct FretboardHuntView: View {
                 }
                 if let outcome {
                     let message = switch outcome {
-                    case .correct: ToolkitStrings.format("Correct · %@", note)
+                    case .correct: round.assisted ? ToolkitStrings.text("Completed with help")
+                        : ToolkitStrings.format("Correct · %@", note)
                     case .incorrect: mode == .namePosition
                         ? ToolkitStrings.format("Incorrect. Answer: %@.", note)
                         : ToolkitStrings.text("Incorrect")
@@ -123,7 +127,10 @@ struct FretboardHuntView: View {
                     Text(message).font(.headline)
                 }
                 ToolkitActionRow {
-                    if mode != .namePosition {
+                    if outcome != nil {
+                        Button(ToolkitStrings.text("Next note")) { next() }
+                            .buttonStyle(ToolkitButtonStyle(prominent: true))
+                    } else if mode != .namePosition {
                         Button(ToolkitStrings.text("Hint")) {
                             guard canAct else { return }
                             self.round?.hint()
@@ -175,16 +182,29 @@ struct FretboardHuntView: View {
             guard let deadline else { return }
             let token = roundID
             do { try await ContinuousClock().sleep(until: deadline) } catch { return }
-            guard !Task.isCancelled, roundID == token else { return }
+            guard !Task.isCancelled, roundID == token, self.deadline == deadline,
+                  scenePhase == .active else { return }
             finish(.expired)
         }
-        .task(id: outcome != nil && scenePhase != .background ? roundID : nil) {
-            guard outcome != nil, scenePhase != .background else { return }
-            let token = roundID
-            do { try await Task.sleep(for: .seconds(1)) } catch { return }
-            guard !Task.isCancelled, roundID == token, outcome != nil,
-                  scenePhase != .background else { return }
-            next()
+        .onChange(of: scenePhase) { _, phase in
+            guard round != nil, outcome == nil else { return }
+            let now = ContinuousClock.now
+            if phase == .active {
+                if let pausedTime {
+                    deadline = now.advanced(by: pausedTime)
+                    self.pausedTime = nil
+                }
+                if startedAt == nil { startedAt = now }
+            } else {
+                if let deadline {
+                    pausedTime = max(.zero, now.duration(to: deadline))
+                    self.deadline = nil
+                }
+                if let startedAt {
+                    activeDuration += startedAt.duration(to: now)
+                    self.startedAt = nil
+                }
+            }
         }
         .onChange(of: controller.preset) { _, _ in reset() }
         .onChange(of: controller.capoFret) { _, _ in reset() }
@@ -192,6 +212,9 @@ struct FretboardHuntView: View {
 
     private func reset() {
         roundID = UUID()
+        startedAt = nil
+        activeDuration = .zero
+        pausedTime = nil
         deadline = nil
         frozenSeconds = nil
         outcome = nil
@@ -226,11 +249,14 @@ struct FretboardHuntView: View {
         guard recordsPractice, let round, let target else { return }
         let note = Note(midiNumber: 60 + target).name.sharpName
         let total = mode == .findAll ? round.answers.count : 1
-        let found = mode == .namePosition ? (positionGuess == target ? 1 : 0) : round.found.count
+        let found = mode == .namePosition ? (positionGuess == target ? 1 : 0) : round.independentlyFound.count
+        let elapsed = (activeDuration + (startedAt?.duration(to: .now) ?? .zero)).components
         PracticeJournal.shared.record(GameHistoryEntry(
             id: roundID, game: .hunt, configuration: "\(mode.rawValue) · \(note)",
             correct: found, total: total, skipped: skipped ? 1 : 0,
-            metrics: ["mistakes": round.mistakes + nameMistakes, "assisted": round.assisted ? 1 : 0]
+            metrics: ["mistakes": round.mistakes + nameMistakes, "assisted": round.assisted ? 1 : 0,
+                      "revealed": round.revealed.count],
+            duration: Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
         ))
     }
 
@@ -242,6 +268,9 @@ struct FretboardHuntView: View {
         }
         guard let note = bag.popLast(), let answers = positions[note] else { return }
         roundID = UUID()
+        activeDuration = .zero
+        startedAt = .now
+        pausedTime = nil
         outcome = nil
         frozenSeconds = nil
         nameMistakes = 0
