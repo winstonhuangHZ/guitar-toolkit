@@ -29,6 +29,7 @@ public struct PitchStabilizer: Sendable {
     private var history: [Double] = []
     private var lastFrequency: Double?
     private var lastUpdate: TimeInterval?
+    private var previousWasFresh = false
 
     public init(configuration: PitchStabilizerConfiguration = .default) {
         self.configuration = configuration
@@ -50,6 +51,17 @@ public struct PitchStabilizer: Sendable {
 
         if let last = lastFrequency,
            abs(NoteMath.cents(from: frequency, to: last)) > configuration.resetThresholdCents {
+            // Quiet modulation sidebands can briefly favour a subharmonic.
+            // If the old period is still independently audible, defer *one*
+            // marginal switch rather than latching the wrong string through
+            // the entire decay. A repeat wins immediately after this hold.
+            if previousWasFresh, let lastUpdate,
+               time - lastUpdate <= 1.5 * PitchDetectionConfiguration.liveUpdateInterval,
+               analysis.trackedPeriodSupported, analysis.rms < 2 * analysis.gate,
+               analysis.clarity < 0.95, isSubharmonic(frequency, of: last),
+               history.count >= 3, history.allSatisfy({ abs(NoteMath.cents(from: $0, to: last)) <= 50 }) {
+                return holdOrClear(analysis: analysis, at: time)
+            }
             history.removeAll(keepingCapacity: true)
         }
 
@@ -62,6 +74,7 @@ public struct PitchStabilizer: Sendable {
         let accepted = median(of: history)
         lastFrequency = accepted
         lastUpdate = time
+        previousWasFresh = true
 
         return StabilizedPitch(
             frequency: accepted,
@@ -76,9 +89,11 @@ public struct PitchStabilizer: Sendable {
         history.removeAll(keepingCapacity: true)
         lastFrequency = nil
         lastUpdate = nil
+        previousWasFresh = false
     }
 
     private mutating func holdOrClear(analysis: PitchAnalysis, at time: TimeInterval) -> StabilizedPitch {
+        previousWasFresh = false
         let held: Double? = {
             guard let lastFrequency, let lastUpdate else { return nil }
             guard time - lastUpdate <= configuration.holdDuration else { return nil }
@@ -100,6 +115,11 @@ public struct PitchStabilizer: Sendable {
             analysis: analysis,
             isHeld: held != nil
         )
+    }
+
+    private func isSubharmonic(_ hz: Double, of prior: Double) -> Bool {
+        let order = (prior / hz).rounded()
+        return order >= 2 && abs(NoteMath.cents(from: hz * order, to: prior)) <= 50
     }
 
     private func median(of values: [Double]) -> Double {

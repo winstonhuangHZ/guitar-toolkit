@@ -82,11 +82,10 @@ public struct ChromaProfile: Sendable, Equatable {
 
 /// Turns an audio window into a `ChromaProfile`.
 ///
-/// Per note it sums the magnitude of that note's harmonics (harmonic product spectrum),
-/// rather than folding the raw spectrum onto twelve bins. That matters for a guitar: the
-/// 3rd harmonic of E sits a twelfth above it and would otherwise be read as a B, so a
-/// single low E would look like an E5 chord. Harmonic summing reinforces the *fundamental*
-/// the harmonics belong to and keeps the chord tones clean.
+/// Assign each local spectral maximum to at most one note per harmonic, rather than
+/// sampling the same broad FFT lobe for multiple neighbouring strings. A note needs
+/// a fundamental of its own. Its upper partials can reinforce it, but a strong low
+/// string is also evidence *against* counting its overtones as separate notes.
 public final class ChromaAnalyzer: @unchecked Sendable {
     public static let defaultFirstMIDINote = 36   // C2
     public static let defaultLastMIDINote = 84    // C6
@@ -111,9 +110,9 @@ public final class ChromaAnalyzer: @unchecked Sendable {
         return first...last
     }
 
-    /// Harmonics checked when testing whether a fundamental has a series of its own.
+    /// Number of partials, including the fundamental. Bounded to 1...12 per frame.
     public var harmonicCount: Int = 5
-    /// A harmonic counts as present when it reaches this fraction of the fundamental.
+    /// An upper partial contributes full support at this fraction of the fundamental.
     public var harmonicPresenceRatio: Double = 0.18
     public var maximumWindowSize: Int = 8192
     public var firstMIDINote: Int = ChromaAnalyzer.defaultFirstMIDINote
@@ -126,6 +125,10 @@ public final class ChromaAnalyzer: @unchecked Sendable {
     public var silenceMagnitude: Double = 0.0006
 
     private let spectral = SpectralTransform()
+
+    private static let partialOffsets = (1...12).map { 12 * log2(Double($0)) }
+    // Non-octave overtones 3, 5, 6, 7, 9 and 10 as semitone distances.
+    private static let overtoneGaps = [19, 28, 31, 34, 38, 40]
 
     public init() {}
 
@@ -153,7 +156,8 @@ public final class ChromaAnalyzer: @unchecked Sendable {
     }
 
     public func analyze(samples: [Float], sampleRate: Double) -> ChromaProfile {
-        guard sampleRate > 0, samples.count >= 1024 else { return .silent }
+        guard sampleRate.isFinite, sampleRate > 0, samples.count >= 1024,
+              referencePitch.isFinite, referencePitch > 0 else { return .silent }
 
         let size = SpectralTransform.preferredSize(
             for: min(samples.count, maximumWindowSize),
@@ -166,88 +170,97 @@ public final class ChromaAnalyzer: @unchecked Sendable {
         let noteCount = max(0, lastMIDINote - firstMIDINote + 1)
         guard noteCount > 0 else { return .silent }
 
-        var noteStrengths = [Double](repeating: 0, count: noteCount)
-        var weights = [Double](repeating: 0, count: ChromaProfile.pitchClassCount)
-        var peakMagnitude = 0.0
-
+        let count = min(Self.partialOffsets.count, max(1, harmonicCount))
+        let binHz = sampleRate / Double(size)
+        let topHz = NoteMath.frequency(
+            midiNumber: Double(lastMIDINote) + 0.5, referencePitch: referencePitch
+        ) * Double(count)
+        guard binHz > 0, topHz > 0 else { return .silent }
+        // Keep one neighbour on each side for Hann peak interpolation.
+        let end = min(Int(min(topHz / binHz + 1, Double(magnitudes.count))), magnitudes.count - 1)
+        guard end > 2 else { return .silent }
+        let peak = Double(magnitudes[1..<end].max() ?? 0)
         // Hann coherent gain 0.5 and the mirrored negative frequency give the factor 4.
         let amplitudeScale = 4 / Double(size)
+        guard peak.isFinite, peak * amplitudeScale > silenceMagnitude else { return .silent }
 
-        for index in 0..<noteCount {
-            let midiNumber = firstMIDINote + index
-            let fundamental = NoteMath.frequency(
-                midiNumber: Double(midiNumber),
-                referencePitch: referencePitch
-            )
+        // One small, flat note × partial table. Ignore sidelobes below about -36 dB.
+        var partials = [Double](repeating: 0, count: noteCount * count)
+        var energy = 0.0
+        for bin in 1..<end {
+            let amplitude = Double(magnitudes[bin])
+            energy += amplitude * amplitude
+            guard amplitude > peak * 0.015 else { continue }
+            let left = Double(magnitudes[bin - 1])
+            let right = Double(magnitudes[bin + 1])
+            guard amplitude > left, amplitude >= right else { continue }
+
+            // Three-bin interpolation for a Hann window. For example, E2 at 48 kHz is
+            // between bins 14 and 15: rounding the bin first would misplace its pitch.
+            let shift = 2 * (right - left) / (left + right + 2 * amplitude)
+            let frequency = (Double(bin) + shift) * binHz
+            guard let pitch = NoteMath.midiNumber(forFrequency: frequency, referencePitch: referencePitch)
+            else { continue }
+            let midi = pitch - Double(firstMIDINote)
+            guard midi.isFinite, midi >= -0.5, midi < Double(noteCount) + Self.partialOffsets[count - 1]
+            else { continue }
+            for h in 0..<count {
+                let exact = midi - Self.partialOffsets[h]
+                let note = Int(exact.rounded())
+                guard note >= 0, note < noteCount else { continue }
+                // Full weight within 30 cents, taper to zero at the semitone boundary.
+                let deviation = abs(exact - Double(note))
+                let strength = amplitude * min(1, max(0, (0.5 - deviation) * 5))
+                let slot = note * count + h
+                partials[slot] = max(partials[slot], strength)
+            }
+        }
+        // No peak carries even 1% of the energy: do not normalise a broadband floor.
+        guard energy < 100 * peak * peak else { return .silent }
+
+        var noteStrengths = [Double](repeating: 0, count: noteCount)
+        var peakMagnitude = 0.0
+        for note in 0..<noteCount {
+            let base = note * count
+            let fundamental = partials[base]
             guard fundamental > 0 else { continue }
-
-            let harmonicLimit = max(1, harmonicCount)
-
-            // Harmonic sum. The FFT cannot resolve semitones in the bass — at 82 Hz the
-            // bins are only 0.8 apart — so neighbouring notes inevitably see each other's
-            // energy. What separates a real note from a leaking neighbour is the *series*:
-            // a note that is really there has energy at 2f, 3f, 4f…
-            // Read at the exact equal-tempered frequency. Searching a window for a better
-            // match sounds appealing (strings are never in tune) but it lets a bass note
-            // latch onto its neighbour's peak: below ~250 Hz the bins are closer together
-            // than a semitone, and the leakage was measurably worse than the detuning it
-            // recovered (41 of 46 shapes recognised instead of 45).
-            let fundamentalMagnitude = magnitude(
-                at: fundamental,
-                in: magnitudes,
-                size: size,
-                sampleRate: sampleRate
-            )
-
-            // A note is present when its fundamental is there *and* the series above it
-            // follows. Both halves matter:
-            //  - summing harmonic energy instead would credit a note for partials that
-            //    belong to lower notes (the 3rd harmonic of E lands on B, so every plain
-            //    triad would read as a seventh chord);
-            //  - trusting the fundamental alone would credit leakage: below ~250 Hz the
-            //    FFT cannot separate semitones, so neighbouring notes see a strong peak
-            //    they do not own. Such a phantom has no series of its own.
-            var harmonicHits = 0
-            var harmonicsChecked = 0
-            if harmonicLimit > 1 {
-                for harmonic in 2...harmonicLimit {
-                    let frequency = fundamental * Double(harmonic)
-                    guard frequency < sampleRate / 2 else { break }
-                    harmonicsChecked += 1
-                    let magnitude = magnitude(
-                        at: frequency,
-                        in: magnitudes,
-                        size: size,
-                        sampleRate: sampleRate
-                    )
-                    if magnitude >= harmonicPresenceRatio * fundamentalMagnitude {
-                        harmonicHits += 1
-                    }
+            var sum = 0.0
+            var support = 0.0
+            for h in 1..<count {
+                // A shared overtone cannot contribute more than this note's own peak.
+                let amplitude = partials[base + h]
+                sum += min(fundamental, amplitude)
+                support += min(1, amplitude / max(1e-9, harmonicPresenceRatio * fundamental))
+            }
+            let completeness = count == 1 ? 1 : support / Double(count - 1)
+            // Soft support preserves a quiet or decaying third after its partials fade.
+            var strength = (fundamental + sum) * (0.32 + 0.68 * completeness)
+            for gap in Self.overtoneGaps where note >= gap {
+                let lower = noteStrengths[note - gap]
+                guard lower > 0.55 * strength else { continue }
+                // A fretted note a twelfth up can genuinely coincide with partial 3.
+                // Keep it only with its own strong peak and a nearly complete series.
+                let independentTwelfth = gap == 19 && strength > 0.70 * lower
+                    && completeness > 0.83 && fundamental > partials[(note - gap) * count]
+                if !independentTwelfth {
+                    strength *= 0.04
+                    break
                 }
             }
-            let completeness = harmonicsChecked > 0
-                ? Double(harmonicHits) / Double(harmonicsChecked)
-                : 1
-            let strength = fundamentalMagnitude * completeness * amplitudeScale
-            noteStrengths[index] = strength
+            noteStrengths[note] = strength
             peakMagnitude = max(peakMagnitude, strength)
-            let pitchClass = ((midiNumber % 12) + 12) % 12
-            // Strongest note per pitch class, not the sum: an open E major sounds its root
-            // on three strings and its third on one, and summing would make the third look
-            // like it is barely there.
+        }
+        guard peakMagnitude * amplitudeScale > silenceMagnitude else { return .silent }
+
+        // Compress the dynamic range only *after* masking. Take the strongest note
+        // per pitch class so octave doublings don't drown out a single quiet string.
+        var weights = [Double](repeating: 0, count: ChromaProfile.pitchClassCount)
+        for index in noteStrengths.indices {
+            let strength = pow(noteStrengths[index] / peakMagnitude, 0.63)
+            noteStrengths[index] = strength
+            let pitchClass = ((firstMIDINote + index) % 12 + 12) % 12
             weights[pitchClass] = max(weights[pitchClass], strength)
         }
-
-        guard peakMagnitude > silenceMagnitude else { return .silent }
-
-        for index in noteStrengths.indices {
-            noteStrengths[index] /= peakMagnitude
-        }
-        let chromaPeak = max(weights.max() ?? 0, 1e-12)
-        for index in weights.indices {
-            weights[index] /= chromaPeak
-        }
-
         return ChromaProfile(
             weights: weights,
             noteStrengths: noteStrengths,
@@ -255,24 +268,4 @@ public final class ChromaAnalyzer: @unchecked Sendable {
             isSilent: false
         )
     }
-
-    /// Magnitude at an arbitrary frequency, linearly interpolated between bins.
-    ///
-    /// Reading the nearest bin (or the max over a small window) is not good enough: the
-    /// bins are 5.9 Hz apart at 48 kHz, which is *less than a semitone* below 250 Hz, so
-    /// three neighbouring bass notes would all read the same peak.
-    private func magnitude(
-        at frequency: Double,
-        in magnitudes: [Float],
-        size: Int,
-        sampleRate: Double
-    ) -> Double {
-        let position = frequency * Double(size) / sampleRate
-        let lower = Int(position.rounded(.down))
-        let upper = lower + 1
-        guard lower >= 1, upper < magnitudes.count else { return 0 }
-        let fraction = position - Double(lower)
-        return Double(magnitudes[lower]) * (1 - fraction) + Double(magnitudes[upper]) * fraction
-    }
-
 }

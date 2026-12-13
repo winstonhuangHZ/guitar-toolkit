@@ -1,0 +1,43 @@
+{
+  "major": {
+    "clips": 44,
+    "correct_majority": 23,
+    "exact": 258,
+    "frames": 440,
+    "named_majority": 43,
+    "power": 142,
+    "probable": 0,
+    "reported": 423,
+    "root": 405
+  },
+  "minor": {
+    "clips": 44,
+    "correct_majority": 26,
+    "exact": 283,
+    "frames": 440,
+    "named_majority": 44,
+    "power": 141,
+    "probable": 0,
+    "reported": 429,
+    "root": 426
+  },
+  "single": {
+    "clips": 312,
+    "frames": 3120,
+    "named_majority": 4,
+    "power": 67,
+    "probable": 0,
+    "reported": 67
+  },
+  "triads": {
+    "clips": 88,
+    "correct_majority": 49,
+    "exact": 541,
+    "frames": 880,
+    "named_majority": 87,
+    "power": 283,
+    "probable": 0,
+    "reported": 852,
+    "root": 831
+  }
+}

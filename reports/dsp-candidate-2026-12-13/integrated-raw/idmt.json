@@ -1,0 +1,258 @@
+{
+  "0b90cbb/chromatic/attack/display": {
+    "eligible": 1560,
+    "fresh": 1537,
+    "held": 1,
+    "matched": 1524,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/attack/gauge": {
+    "eligible": 1560,
+    "fresh": 1537,
+    "held": 1,
+    "matched": 1524,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/attack/raw": {
+    "eligible": 1560,
+    "fresh": 1537,
+    "held": 0,
+    "matched": 1530,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/attack/stable": {
+    "eligible": 1560,
+    "fresh": 1537,
+    "held": 1,
+    "matched": 1524,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/decay/display": {
+    "eligible": 7246,
+    "fresh": 7153,
+    "held": 93,
+    "matched": 7143,
+    "octave": 10
+  },
+  "0b90cbb/chromatic/decay/gauge": {
+    "eligible": 7246,
+    "fresh": 7153,
+    "held": 93,
+    "matched": 7143,
+    "octave": 10
+  },
+  "0b90cbb/chromatic/decay/raw": {
+    "eligible": 7246,
+    "fresh": 7153,
+    "held": 0,
+    "matched": 7143,
+    "octave": 10
+  },
+  "0b90cbb/chromatic/decay/stable": {
+    "eligible": 7246,
+    "fresh": 7153,
+    "held": 93,
+    "matched": 7143,
+    "octave": 10
+  },
+  "0b90cbb/chromatic/steady/display": {
+    "acquired": 312,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      109.90000000000003
+    ],
+    "clips": 312,
+    "eligible": 3943,
+    "fresh": 3943,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.7623913113463161,
+      1.643939411910287
+    ],
+    "jitter_clips": 312,
+    "matched": 3943,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/steady/gauge": {
+    "acquired": 312,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      109.90000000000003
+    ],
+    "clips": 312,
+    "eligible": 3943,
+    "fresh": 3943,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.7628044495076916,
+      1.631233603144183
+    ],
+    "jitter_clips": 312,
+    "matched": 3943,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/steady/raw": {
+    "acquired": 312,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      100.0
+    ],
+    "clips": 312,
+    "eligible": 3943,
+    "fresh": 3943,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.6310127385749851,
+      1.3924993075597563
+    ],
+    "jitter_clips": 312,
+    "matched": 3943,
+    "octave": 0
+  },
+  "0b90cbb/chromatic/steady/stable": {
+    "acquired": 312,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      109.90000000000003
+    ],
+    "clips": 312,
+    "eligible": 3943,
+    "fresh": 3943,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.7623913113462482,
+      1.6439394119103201
+    ],
+    "jitter_clips": 312,
+    "matched": 3943,
+    "octave": 0
+  },
+  "0b90cbb/standard/attack/display": {
+    "eligible": 120,
+    "fresh": 116,
+    "held": 0,
+    "matched": 116,
+    "octave": 0
+  },
+  "0b90cbb/standard/attack/gauge": {
+    "eligible": 120,
+    "fresh": 116,
+    "held": 0,
+    "matched": 116,
+    "octave": 0
+  },
+  "0b90cbb/standard/attack/raw": {
+    "eligible": 120,
+    "fresh": 116,
+    "held": 0,
+    "matched": 116,
+    "octave": 0
+  },
+  "0b90cbb/standard/attack/stable": {
+    "eligible": 120,
+    "fresh": 116,
+    "held": 0,
+    "matched": 116,
+    "octave": 0
+  },
+  "0b90cbb/standard/decay/display": {
+    "eligible": 583,
+    "fresh": 577,
+    "held": 6,
+    "matched": 577,
+    "octave": 0
+  },
+  "0b90cbb/standard/decay/gauge": {
+    "eligible": 583,
+    "fresh": 577,
+    "held": 6,
+    "matched": 577,
+    "octave": 0
+  },
+  "0b90cbb/standard/decay/raw": {
+    "eligible": 583,
+    "fresh": 577,
+    "held": 0,
+    "matched": 577,
+    "octave": 0
+  },
+  "0b90cbb/standard/decay/stable": {
+    "eligible": 583,
+    "fresh": 577,
+    "held": 6,
+    "matched": 577,
+    "octave": 0
+  },
+  "0b90cbb/standard/steady/display": {
+    "acquired": 24,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      110.0
+    ],
+    "clips": 24,
+    "eligible": 304,
+    "fresh": 304,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.6615262844837262,
+      1.328567186454906
+    ],
+    "jitter_clips": 24,
+    "matched": 304,
+    "octave": 0
+  },
+  "0b90cbb/standard/steady/gauge": {
+    "acquired": 24,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      110.0
+    ],
+    "clips": 24,
+    "eligible": 304,
+    "fresh": 304,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.6682094248322895,
+      1.3191795378704765
+    ],
+    "jitter_clips": 24,
+    "matched": 304,
+    "octave": 0
+  },
+  "0b90cbb/standard/steady/raw": {
+    "acquired": 24,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      110.0
+    ],
+    "clips": 24,
+    "eligible": 304,
+    "fresh": 304,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.5655989679156501,
+      1.1566501175689374
+    ],
+    "jitter_clips": 24,
+    "matched": 304,
+    "octave": 0
+  },
+  "0b90cbb/standard/steady/stable": {
+    "acquired": 24,
+    "acquisition_ms_p50_p90": [
+      100.0,
+      110.0
+    ],
+    "clips": 24,
+    "eligible": 304,
+    "fresh": 304,
+    "held": 0,
+    "jitter_cents_p50_p90": [
+      0.6615262844837881,
+      1.328567186454857
+    ],
+    "jitter_clips": 24,
+    "matched": 304,
+    "octave": 0
+  }
+}

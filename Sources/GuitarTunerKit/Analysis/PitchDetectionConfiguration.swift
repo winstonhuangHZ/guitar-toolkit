@@ -69,6 +69,9 @@ public struct PitchAnalysis: Sendable, Equatable {
     public var lag: Double?
     /// True when the frame was rejected purely because it sat under the RMS gate.
     public var isGated: Bool
+    /// The previous pitch still clears the normal periodicity threshold in
+    /// this very window. Used only by the stabiliser, not to alter raw Hz.
+    var trackedPeriodSupported = false
 
     public init(
         rms: Double = 0,

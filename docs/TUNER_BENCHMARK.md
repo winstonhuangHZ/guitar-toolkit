@@ -2,6 +2,31 @@
 
 **Tested build:** [v0.9.0](https://github.com/winstonhuangHZ/guitar_tuner/releases/tag/v0.9.0), commit [`9a1c23b`](https://github.com/winstonhuangHZ/guitar_tuner/commit/9a1c23bdf94ab4940780dded6a8f77a468053c66). **Baseline:** September 25, 2026 development snapshot [`255e1a2`](https://github.com/winstonhuangHZ/guitar_tuner/commit/255e1a26846f16a5e9cfaf150d92c0ed575e432e). The baseline is identified by commit, not a release version. The paired comparison covers the tuner only.
 
+## v0.10.0 release comparison
+
+v0.10.0 uses the DSP from the refined candidate (`86d0b33b3e0a5ee5cf34a5907716a95d14114d01`). September and v0.9.0 refer to the exact revisions above. This section is separate from the original v0.9.0 report below.
+
+![Three-version chord recognition comparison](../assets/benchmarks/v0.10.0-chords.svg)
+
+![Three-version octave error comparison](../assets/benchmarks/v0.10.0-octaves.svg)
+
+| Metric | September `255e1a2` | v0.9.0 `9a1c23b` | v0.10.0 DSP |
+| --- | ---: | ---: | ---: |
+| GuitarSet accompaniment: exact chord | 7,363/36,577 (20.1%) | 5,748/36,577 (15.7%) | **14,898/36,577 (40.7%)** |
+| GuitarSet complete triad: exact chord | 3,919/10,918 (35.9%) | 3,327/10,918 (30.5%) | **8,189/10,918 (75.0%)** |
+| GADA isolated acoustic chords: exact chord | 57/79 | 55/79 | **76/79** |
+| IDMT isolated electric chords: exact chord | 541/880 (61.5%) | 531/880 (60.3%) | **872/880 (99.1%)** |
+| GuitarSet sustained acoustic notes: octave errors | 270/27,108 | 295/27,108 | **270/27,108** |
+| GuitarSet sustained acoustic notes: fresh within 5¢ | 11,909/27,108 (43.9%) | 12,552/27,108 (46.3%) | **12,852/27,108 (47.4%)** |
+| IDMT steady electric notes: octave errors | 15/3,943 | 15/3,943 | **0/3,943** |
+| IDMT decaying electric notes: octave errors | 92/7,246 | 95/7,246 | **10/7,246** |
+
+The chord chart compares the name each version would show on the same recordings. September did not have the later confidence tiers. The exact denominator includes wrong names and abstentions. Complete GuitarSet triads require all three annotated pitch classes at the window centre; IDMT chords are isolated electric strums, not continuous accompaniment. The tuned candidate reports less often than the first experimental checkpoint, trading some correct names for fewer wrong ones. See [the refinement comparison](../reports/dsp-candidate-2026-12-13/refinement/README.md) for the latency and blank-label trade-offs.
+
+The octave chart counts GuitarSet fresh stabilised estimates within 50¢ of a ±1-octave error, measured against each annotated acoustic pitch contour. IDMT counts an octave difference from the nominal MIDI note in annotated electric single-note windows. Its labels do not support absolute cent accuracy. Chart percentages divide by all eligible frames, not only by frames that received an estimate. v0.10.0 matches September's acoustic octave count; it does not beat it. These are offline pre-EQ replays, not measurements from a Mac or iPhone microphone.
+
+[Final GuitarSet tuner rerun](../reports/dsp-candidate-2026-12-13/release-v0.10.0-pitch.json) · [final IDMT tuner rerun](../reports/dsp-candidate-2026-12-13/release-v0.10.0-idmt.json) · [SHA and results ledger](../reports/dsp-candidate-2026-12-13/LEDGER.md). Regenerate both charts with `python3 Scripts/benchmarks/plot-release-010.py`.
+
 ## Real recordings
 
 | Dataset and scope | v0.9.0 | September `255e1a2` |

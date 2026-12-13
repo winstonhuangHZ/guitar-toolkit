@@ -46,7 +46,7 @@ public struct ChordDetection: Sendable, Equatable {
 
     public static let none = ChordDetection()
 
-    /// Best candidate that cleared the absolute score threshold. Check `evidence` before
+    /// Best candidate that cleared the score and evidence checks. Check `evidence` before
     /// presenting it: a tentative result needs a qualifier, while an insufficient result
     /// has no candidate here at all.
     public var best: Candidate? {
@@ -152,13 +152,31 @@ public struct ChordDetector: Sendable {
             return ChordDetection(chroma: chroma, evidence: .insufficientEvidence)
         }
 
-        let bass = chroma.bassPitchClass(above: bassThreshold)
+        let support = ChordQualityEvidence(chroma, bassThreshold: bassThreshold)
+        if let support, !support.hasSeparateTones(minimum: minimumSoundingNotes, threshold: soundingThreshold) {
+            return ChordDetection(chroma: chroma, evidence: .insufficientEvidence)
+        }
+
+        let scoring = support?.scoringProfile(chroma) ?? chroma
+        var residual = chroma
+        if let support {
+            for pc in 0..<12 {
+                residual.weights[pc] = 0.7 * chroma.weights[pc] + 0.3 * support.local[pc]
+            }
+        }
+        let bass = support?.bass ?? chroma.bassPitchClass(above: bassThreshold)
 
         var candidates: [ChordDetection.Candidate] = []
         for root in NoteName.allCases {
             for quality in candidateQualities {
                 let intervals = Set(quality.intervals.map { (($0 % 12) + 12) % 12 })
-                var score = matchScore(chroma: chroma, intervals: intervals, root: root.rawValue)
+                var score = matchScore(
+                    chroma: scoring, residual: residual, intervals: intervals, root: root.rawValue
+                )
+                score += support?.adjustment(
+                    root: root.rawValue, quality: quality,
+                    saturation: presenceSaturation, complexity: complexityPenalty
+                ) ?? 0
                 score -= complexityPenalty * Double(max(0, intervals.count - 3))
                 if bass == root.rawValue { score += bassRootBonus }
                 candidates.append(
@@ -187,6 +205,18 @@ public struct ChordDetector: Sendable {
         // competing answers, so the margin is measured against the best *differently
         // shaped* candidate.
         let bestShape = best.quality.pitchClasses(abovePitchClass: best.root.rawValue)
+        let supportCheck = support?.assess(
+            root: best.root.rawValue, quality: best.quality, shape: bestShape,
+            soundingThreshold: soundingThreshold, saturation: presenceSaturation
+        )
+        if supportCheck?.contradicted == true {
+            return ChordDetection(
+                candidates: Array(candidates.prefix(5)),
+                chroma: chroma,
+                score: best.score,
+                evidence: .insufficientEvidence
+            )
+        }
         let rival = candidates.first { candidate in
             candidate.quality.pitchClasses(abovePitchClass: candidate.root.rawValue) != bestShape
         }
@@ -194,7 +224,8 @@ public struct ChordDetector: Sendable {
 
         let fit = (best.score - minimumScore) / max(1 - minimumScore, 1e-6)
         let decisiveness = margin / max(decisiveMargin, 1e-6)
-        let confidence = min(max(fit, 0), 1) * min(max(decisiveness, 0), 1)
+        let clarity = supportCheck?.clarity ?? 1
+        let confidence = min(max(fit, 0), 1) * min(max(decisiveness, 0), 1) * clarity
         // Clean full chords can have a close differently-shaped rival when several
         // extensions share the same sounding notes. Below 0.4 still means "possible",
         // but the absolute score threshold above prevents 0%-grade matches from
@@ -219,7 +250,9 @@ public struct ChordDetector: Sendable {
     /// coverage and charging for unexplained energy keeps both directions honest — a full
     /// triad beats the power chord, and a real power chord (no third anywhere) still wins
     /// over the triad, which would be missing a defining tone.
-    private func matchScore(chroma: ChromaProfile, intervals: Set<Int>, root: Int) -> Double {
+    private func matchScore(
+        chroma: ChromaProfile, residual: ChromaProfile, intervals: Set<Int>, root: Int
+    ) -> Double {
         guard !intervals.isEmpty else { return 0 }
 
         var covered = 0.0
@@ -237,7 +270,7 @@ public struct ChordDetector: Sendable {
         for pitchClass in 0..<ChromaProfile.pitchClassCount {
             let interval = ((pitchClass - root) % 12 + 12) % 12
             guard !intervals.contains(interval) else { continue }
-            unexplained += chroma.weight(ofPitchClass: pitchClass)
+            unexplained += residual.weight(ofPitchClass: pitchClass)
         }
 
         return covered / templateWeight - extraPenalty * unexplained / Double(ChromaProfile.pitchClassCount)
