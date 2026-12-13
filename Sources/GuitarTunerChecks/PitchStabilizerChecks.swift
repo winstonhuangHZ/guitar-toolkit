@@ -31,6 +31,7 @@ private func unclear(rms: Double = 0.05) -> PitchAnalysis {
 
 func runPitchStabilizerChecks(_ runner: CheckRunner) {
     runner.group("Pitch stabilizer")
+    checkAmbiguousSwitches(runner)
 
     // A single wild frame must not move the needle.
     var stabilizer = PitchStabilizer()
@@ -88,4 +89,41 @@ func runPitchStabilizerChecks(_ runner: CheckRunner) {
     stabilizer.reset()
     runner.isNil(stabilizer.process(gatedAnalysis(), at: 0.05).frequency, "reset clears the held value")
     runner.isNil(stabilizer.lastStableFrequency, "reset clears the last stable value")
+}
+
+/// A short gain fluctuation can introduce sidebands that briefly favour a
+/// much longer period. The very same lower pitch can also be a real switch.
+private func checkAmbiguousSwitches(_ runner: CheckRunner) {
+    let rate = 48_000.0
+    let carrier = 329.6276
+    let tone = CheckSignals.sine(frequency: carrier, sampleRate: rate, count: 4096, amplitude: 0.0055)
+    let noise = CheckSignals.whiteNoise(count: 4096, amplitude: 0.0026, seed: 9009)
+    var detector = PitchDetector()
+    var settled = PitchStabilizer()
+    let initial = detector.analyze(samples: tone, sampleRate: rate, gate: 0.003)
+    for i in 0..<5 { _ = settled.process(initial, at: 0.05 * Double(i)) }
+
+    for divisor in [2.0, 3.0, 4.0] {
+        let lower = carrier / divisor
+        let modulation = CheckSignals.sine(frequency: lower, sampleRate: rate, count: 4096, amplitude: 0.65)
+        let mixed = CheckSignals.mix(zip(tone, modulation).map { $0 * (1 + $1) }, noise)
+        let suspect = detector.analyze(samples: mixed, sampleRate: rate, gate: 0.003, retaining: carrier)
+        var probe = settled
+        let held = probe.process(suspect, at: 0.25)
+        runner.expect(held.isHeld && held.frequency == settled.lastStableFrequency, "hold ambiguous ÷\(divisor)")
+        runner.near(held.rawFrequency ?? 0, lower, accuracy: 1, "raw observation survives a hold")
+        var persistent = probe
+        let confirmed = persistent.process(suspect, at: 0.30)
+        runner.expect(!confirmed.isHeld && confirmed.frequency == suspect.frequency, "only defer one tick")
+        let recovery = probe.process(initial, at: 0.30)
+        runner.expect(!recovery.isHeld && recovery.frequency == initial.frequency, "recover on next frame")
+
+        let newTone = CheckSignals.sine(frequency: lower, sampleRate: rate, count: 4096, amplitude: 0.0055)
+        let change = detector.analyze(samples: CheckSignals.mix(newTone, noise), sampleRate: rate,
+                                      gate: 0.003, retaining: carrier)
+        var switched = settled
+        let live = switched.process(change, at: 0.25)
+        runner.expect(!live.isHeld, "new noisy string accepted immediately")
+        runner.near(live.frequency ?? 0, lower, accuracy: 1, "new string wins over history")
+    }
 }

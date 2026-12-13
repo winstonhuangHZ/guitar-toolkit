@@ -78,6 +78,12 @@ public struct PitchDetector: Sendable {
             analysis.gate = sustainGate
         }
 
+        if let trackedFrequency, trackedFrequency > estimate.frequency {
+            let priorLag = (sampleRate / trackedFrequency).rounded()
+            if priorLag >= 1, priorLag < Double(nsdf.count) {
+                analysis.trackedPeriodSupported = nsdf[Int(priorLag)] >= Float(config.minimumClarity)
+            }
+        }
         analysis.frequency = estimate.frequency
         analysis.clarity = estimate.clarity
         analysis.lag = estimate.lag

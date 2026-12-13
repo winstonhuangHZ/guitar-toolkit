@@ -29,3 +29,13 @@ git fetch "$bundle" 'refs/tags/bench-20261213/*:refs/archive/bench-20261213/*'
 ```
 
 A benchmark run should use a fresh output directory and a run manifest with the exact source SHAs, corpus versions and conditions. Do not replace historical results with reruns at a new commit. Whole-recording scores and development ablations have their own denominators; the archive does not average them together.
+
+## Refinement pass
+
+| Source | Evidence |
+| --- | --- |
+| `c9c26342fa47c0069ecddfe41a149bd57a007a48` → `63f6c083ca574918fa54526869a78131e56941cd` | [Chord precision acceptance, raw and card](refinement/README.md#chords-fewer-wrong-names-more-abstention) |
+| `606e742405cc350c8c36c61cae17e41c552f01c4` → `a56875e3f9d044e2008c5c93972a24f315bb29e3` | Test-only additions; 264 standalone chord checks |
+| `de55d364f1af3a5fbed2a2e9a5d3c3c37e189e9a` → `86d0b33b3e0a5ee5cf34a5907716a95d14114d01` | [Pitch tail guard and integrated ±7¢ retest](refinement/pitch/) |
+
+Import the first source bundle before verifying the [refinement source bundle](refinement/source-commits.bundle), which depends on `67e5764`. No first-pass results were overwritten.

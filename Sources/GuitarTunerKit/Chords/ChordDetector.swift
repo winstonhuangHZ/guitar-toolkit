@@ -46,7 +46,7 @@ public struct ChordDetection: Sendable, Equatable {
 
     public static let none = ChordDetection()
 
-    /// Best candidate that cleared the absolute score threshold. Check `evidence` before
+    /// Best candidate that cleared the score and evidence checks. Check `evidence` before
     /// presenting it: a tentative result needs a qualifier, while an insufficient result
     /// has no candidate here at all.
     public var best: Candidate? {
@@ -205,6 +205,18 @@ public struct ChordDetector: Sendable {
         // competing answers, so the margin is measured against the best *differently
         // shaped* candidate.
         let bestShape = best.quality.pitchClasses(abovePitchClass: best.root.rawValue)
+        let supportCheck = support?.assess(
+            root: best.root.rawValue, quality: best.quality, shape: bestShape,
+            soundingThreshold: soundingThreshold, saturation: presenceSaturation
+        )
+        if supportCheck?.contradicted == true {
+            return ChordDetection(
+                candidates: Array(candidates.prefix(5)),
+                chroma: chroma,
+                score: best.score,
+                evidence: .insufficientEvidence
+            )
+        }
         let rival = candidates.first { candidate in
             candidate.quality.pitchClasses(abovePitchClass: candidate.root.rawValue) != bestShape
         }
@@ -212,9 +224,7 @@ public struct ChordDetector: Sendable {
 
         let fit = (best.score - minimumScore) / max(1 - minimumScore, 1e-6)
         let decisiveness = margin / max(decisiveMargin, 1e-6)
-        let clarity = support?.confidenceScale(
-            root: best.root.rawValue, quality: best.quality, saturation: presenceSaturation
-        ) ?? 1
+        let clarity = supportCheck?.clarity ?? 1
         let confidence = min(max(fit, 0), 1) * min(max(decisiveness, 0), 1) * clarity
         // Clean full chords can have a close differently-shaped rival when several
         // extensions share the same sounding notes. Below 0.4 still means "possible",

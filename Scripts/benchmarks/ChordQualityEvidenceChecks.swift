@@ -52,6 +52,27 @@ enum ChordQualityEvidenceChecks {
                       "preserve audible sevenths")
             }
 
+            // Isolate the major template so a competing pitch cannot
+            // simply promote an extended chord. An audible foreign note
+            // stronger than the third should veto the public name, not
+            // erase the underlying diagnostic.
+            let majorOnly = ChordDetector(candidateQualities: [.major])
+            let clean = profile([0: 1, 7: 0.84, 16: 0.35])
+            let quiet = profile([0: 1, 7: 0.84, 16: 0.35, 13: 0.29])
+            let mixed = profile([0: 1, 7: 0.84, 16: 0.35, 13: 0.38])
+            let tentative = majorOnly.detect(quiet)
+            let rejected = majorOnly.detect(mixed)
+            check(tentative.root?.rawValue == root, "quiet residual should preserve the name")
+            check(tentative.confidence < majorOnly.detect(clean).confidence,
+                  "a competing note reduces confidence")
+            check(rejected.evidence == .insufficientEvidence && rejected.best == nil,
+                  "louder competitor vetoes a weak third")
+            check(rejected.leadingCandidate?.root.rawValue == root && rejected.score >= majorOnly.minimumScore,
+                  "contradicted winner retained for diagnosis")
+            let stricter = ChordDetector(candidateQualities: [.major], soundingThreshold: 0.4)
+            check(stricter.detect(mixed).root?.rawValue == root,
+                  "only a sounding competitor can veto the name")
+
             let actualPower = detector.detect(profile(power))
             check(actualPower.root?.rawValue == root && actualPower.quality == .power, "a real fifth")
             check(actualPower.isConfident, "strong unambiguous power chord")

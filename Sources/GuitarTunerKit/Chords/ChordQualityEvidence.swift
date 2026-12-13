@@ -84,13 +84,31 @@ struct ChordQualityEvidence {
         return 2 * complexity * strength - penalty
     }
 
-    func confidenceScale(root: Int, quality: ChordQuality, saturation: Double) -> Double {
-        // A power chord can have a wide margin simply because its third
-        // dropped out. Require both notes to be especially clear for
-        // that two-note explanation to be considered probable.
-        let tones = quality.definingPitchClasses(abovePitchClass: root)
+    /// A wide margin between templates is not proof that the winning
+    /// template explains the audio. Compare the weakest defining note
+    /// against the strongest independent pitch the winner leaves out.
+    func assess(
+        root: Int, quality: ChordQuality, shape: Set<Int>,
+        soundingThreshold: Double, saturation: Double
+    ) -> (contradicted: Bool, clarity: Double) {
+        // The fifth is normally optional. For a suspension the root
+        // and second/fourth alone are too ambiguous to establish it.
+        let tones = quality == .sus2 || quality == .sus4
+            ? shape
+            : quality.definingPitchClasses(abovePitchClass: root)
         let weakest = tones.map { independent[$0] }.min() ?? 0
+        var outside = 0.0
+        for pc in independent.indices where !shape.contains(pc) {
+            outside = max(outside, independent[pc])
+        }
+
+        // Only a sounding competitor can veto the name. Quieter residual
+        // peaks reduce confidence smoothly; they cannot silence the result.
+        let contradicted = outside >= soundingThreshold && outside >= weakest
+        let ratio = min(1, outside / max(weakest, 1e-6))
+        let contrast = 1 - ratio * ratio
+        // A power chord can win by a wide margin if a third drops out.
         let target = quality == .power ? 2 * saturation : saturation
-        return min(1, weakest / max(target, 1e-6))
+        return (contradicted, min(1, weakest / max(target, 1e-6)) * contrast)
     }
 }

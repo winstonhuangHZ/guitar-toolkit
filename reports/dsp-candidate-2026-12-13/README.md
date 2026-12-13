@@ -2,6 +2,8 @@
 
 **Development candidate, not a release.** Compared with v0.9.0 (`9a1c23bdf94ab4940780dded6a8f77a468053c66`) and the 25 September baseline (`255e1a26846f16a5e9cfaf150d92c0ed575e432e`). Integrated DSP under test: `67e5764d7eafa2345a2bcfb7bb4411fffed629d7`. This report covers headless replay, before Apple input EQ; it is not an app or live microphone test.
 
+**Follow-up:** [Precision-first chord refinement and rare-jump guard](refinement/README.md). The tables below retain the original checkpoint measurements.
+
 ## Real recordings: chords
 
 GuitarSet players 00–03 were available for development; 04/05 were reserved until the integrated candidate was frozen. IDMT chords and single-note negatives were never used for tuning. The same frozen scorer and denominators were used on both builds.

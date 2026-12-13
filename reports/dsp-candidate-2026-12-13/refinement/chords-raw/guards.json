@@ -1,0 +1,196 @@
+{
+  "dev_00_03": {
+    "adjacent": 24833,
+    "adjacent_named": 14383,
+    "adjacent_named_triples": 11402,
+    "all": {
+      "evidence": {
+        "insufficientEvidence": 7112,
+        "noSignal": 276,
+        "probable": 10338,
+        "tentative": 8223
+      },
+      "exact": 10032,
+      "frames": 25949,
+      "probable_exact": 7264,
+      "reported": 18561,
+      "root": 15101,
+      "same_root_power_error": 2115,
+      "segments": 1116
+    },
+    "blank_switch": 7043,
+    "complete": {
+      "evidence": {
+        "insufficientEvidence": 692,
+        "probable": 4846,
+        "tentative": 2288
+      },
+      "exact": 5611,
+      "frames": 7826,
+      "probable_exact": 4406,
+      "reported": 7134,
+      "root": 6688,
+      "same_root_power_error": 389,
+      "segments": 662
+    },
+    "first_hit_by_200ms": 188,
+    "isolated_wrong_name": 1902,
+    "label_switch": 5389,
+    "lock_ms_p50_p90": [
+      347.3665973665967,
+      646.5018077631495
+    ],
+    "locked_by_350ms": 185,
+    "locked_by_700ms": 354,
+    "non_power": 22610,
+    "old_label_after_250ms": 2,
+    "power": {
+      "evidence": {
+        "insufficientEvidence": 900,
+        "noSignal": 67,
+        "probable": 1290,
+        "tentative": 1082
+      },
+      "exact": 1456,
+      "frames": 3339,
+      "probable_exact": 961,
+      "reported": 2372,
+      "root": 1857,
+      "same_root_power_error": 0,
+      "segments": 144
+    },
+    "predicted_power": 3727,
+    "transitions": 845,
+    "wrong_power_any_root": 2245,
+    "wrong_probable": 3074
+  },
+  "pooled": {
+    "adjacent": 35018,
+    "adjacent_named": 20429,
+    "adjacent_named_triples": 16322,
+    "all": {
+      "evidence": {
+        "insufficientEvidence": 9748,
+        "noSignal": 644,
+        "probable": 14755,
+        "tentative": 11430
+      },
+      "exact": 14548,
+      "frames": 36577,
+      "probable_exact": 10576,
+      "reported": 26185,
+      "root": 21268,
+      "same_root_power_error": 2842,
+      "segments": 1559
+    },
+    "blank_switch": 9734,
+    "complete": {
+      "evidence": {
+        "insufficientEvidence": 913,
+        "probable": 6879,
+        "tentative": 3126
+      },
+      "exact": 8006,
+      "frames": 10918,
+      "probable_exact": 6308,
+      "reported": 10005,
+      "root": 9400,
+      "same_root_power_error": 525,
+      "segments": 881
+    },
+    "first_hit_by_200ms": 246,
+    "isolated_wrong_name": 2664,
+    "label_switch": 7554,
+    "lock_ms_p50_p90": [
+      358.1632653061213,
+      650.0000000000018
+    ],
+    "locked_by_350ms": 230,
+    "locked_by_700ms": 483,
+    "non_power": 32757,
+    "old_label_after_250ms": 3,
+    "power": {
+      "evidence": {
+        "insufficientEvidence": 1024,
+        "noSignal": 67,
+        "probable": 1529,
+        "tentative": 1200
+      },
+      "exact": 1685,
+      "frames": 3820,
+      "probable_exact": 1140,
+      "reported": 2729,
+      "root": 2122,
+      "same_root_power_error": 0,
+      "segments": 157
+    },
+    "predicted_power": 4732,
+    "transitions": 1141,
+    "wrong_power_any_root": 3020,
+    "wrong_probable": 4179
+  },
+  "validation_04_05": {
+    "adjacent": 10185,
+    "adjacent_named": 6046,
+    "adjacent_named_triples": 4920,
+    "all": {
+      "evidence": {
+        "insufficientEvidence": 2636,
+        "noSignal": 368,
+        "probable": 4417,
+        "tentative": 3207
+      },
+      "exact": 4516,
+      "frames": 10628,
+      "probable_exact": 3312,
+      "reported": 7624,
+      "root": 6167,
+      "same_root_power_error": 727,
+      "segments": 443
+    },
+    "blank_switch": 2691,
+    "complete": {
+      "evidence": {
+        "insufficientEvidence": 221,
+        "probable": 2033,
+        "tentative": 838
+      },
+      "exact": 2395,
+      "frames": 3092,
+      "probable_exact": 1902,
+      "reported": 2871,
+      "root": 2712,
+      "same_root_power_error": 136,
+      "segments": 219
+    },
+    "first_hit_by_200ms": 58,
+    "isolated_wrong_name": 762,
+    "label_switch": 2165,
+    "lock_ms_p50_p90": [
+      476.27737226277134,
+      654.8979591836727
+    ],
+    "locked_by_350ms": 45,
+    "locked_by_700ms": 129,
+    "non_power": 10147,
+    "old_label_after_250ms": 1,
+    "power": {
+      "evidence": {
+        "insufficientEvidence": 124,
+        "probable": 239,
+        "tentative": 118
+      },
+      "exact": 229,
+      "frames": 481,
+      "probable_exact": 179,
+      "reported": 357,
+      "root": 265,
+      "same_root_power_error": 0,
+      "segments": 13
+    },
+    "predicted_power": 1005,
+    "transitions": 296,
+    "wrong_power_any_root": 775,
+    "wrong_probable": 1105
+  }
+}
