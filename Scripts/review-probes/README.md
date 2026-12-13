@@ -32,3 +32,12 @@ The runner reads Git objects, builds a temporary testable module using unmodifie
 - `TempoMap.py`: in-memory 90/120/150/180 BPM MIDI controls, four beats at tick zero. Compares expected duration, mido and the repository parser.
 
 Nine strict checks cover fresh evidence, held median, startup chroma, conflicting grades, no-signal treatment, tentative shortcut, low-clarity switching, power fifths and MIDI timing. These are review hypotheses or proposed acceptance criteria, not all equally severe defects. Displayed catalogue, hunt, profile and repeat-strum metrics are additional evidence. No result validates native AVFoundation, Accelerate, GUI scheduling, app signing, routing or room acoustics.
+
+## Repaired-revision diagnostics
+
+See [the remediation ledger](../../docs/ENGINEERING_REMEDIATION_2026-12-13.md) for comparisons and limitations.
+On repaired revisions the runner additionally exercises reference-window suppression and narrow click masking,
+the active-tuning template resolver and separately credited Hunt answers. The **REARM** rows retain the original
+production RMS gate protocol. **SHADOW** rows use a separate 10 ms hop experiment on same, nested and adjacent
+synthetic strums. They describe detected events, not credited answers, and are not a production threshold target.
+Use the full committed SHA as shown above. Archived revisions retain their original diagnostic API.
