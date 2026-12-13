@@ -578,3 +578,8 @@
 "Save & use for practice" = "Save & use for practice";
 "Legacy · ±%@¢ · A4 %@ Hz" = "Legacy · ±%@¢ · A4 %@ Hz";
 "±%@¢ · A4 %@ Hz" = "±%@¢ · A4 %@ Hz";
+"Rounds without a recorded duration are excluded." = "Rounds without a recorded duration are excluded.";
+"Journal storage: %@" = "Journal storage: %@";
+"Unable to read the journal. The damaged data has not been discarded." = "Unable to read the journal. The damaged data has not been discarded.";
+"The latest journal was damaged. A previous snapshot was restored." = "The latest journal was damaged. A previous snapshot was restored.";
+"No playable shape for this tuning." = "No playable shape for this tuning.";

@@ -106,7 +106,7 @@ struct LearningView: View {
         .toggleStyle(ToolkitToggleStyle())
         .onDisappear { reset() }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background, activeSince != nil {
+            if phase != .active, activeSince != nil {
                 pause()
             }
         }
@@ -482,7 +482,12 @@ struct LearningView: View {
         generating = false
         if items.isEmpty { error = "This chord range and tuning do not supply enough playable choices." }
         else {
-            let order = PracticeJournal.shared.review.order(items.map(skillKey), strategy: mode.usesMicrophone ? .balanced : strategy, at: .now)
+            let review = PracticeJournal.shared.review
+            let keys = items.map { item in
+                let stable = skillKey(item)
+                return review.skills[stable] == nil && review.skills[legacyKey(item)] != nil ? legacyKey(item) : stable
+            }
+            let order = review.order(keys, strategy: mode.usesMicrophone ? .balanced : strategy, at: .now)
             begin(order.map { items[$0] })
         }
     }
@@ -606,6 +611,11 @@ struct LearningView: View {
     }
 
     private func skillKey(_ item: LearningQuestion) -> String {
+        item.skillID(mode: selection, tuning: controller.preset, capo: controller.capoFret)
+    }
+
+    // Read-only v2 mapping, used only until a legacy skill is next practised.
+    private func legacyKey(_ item: LearningQuestion) -> String {
         let context = selection.usesMicrophone || LearningMode.games.contains(selection)
             ? controller.preset.strings.map { String($0.midiNumber) }.joined(separator: ",") + "/\(controller.capoFret)"
             : ""
@@ -614,10 +624,8 @@ struct LearningView: View {
 
     private func recordAttempt(_ outcome: PracticeReview.Outcome, item: LearningQuestion) {
         guard recordsPractice else { return }
-        let shape = item.diagram ?? (item.shapes.indices.contains(item.correct) ? item.shapes[item.correct] : nil)
-        let identity = shape?.frets.map { $0.map(String.init) ?? "x" }.joined(separator: "-")
-            ?? String(describing: item.audio)
-        PracticeJournal.shared.record(outcome, skill: skillKey(item), item: identity)
+        let identity = item.itemID(mode: selection, tuning: controller.preset, capo: controller.capoFret)
+        PracticeJournal.shared.record(outcome, skill: skillKey(item), item: identity, legacySkill: legacyKey(item))
     }
 
     private func advance() {
@@ -777,8 +785,11 @@ struct PracticeJournalView: View {
                 Toggle(ToolkitStrings.text("Save completed sessions"), isOn: $recordsPractice)
                 LabeledContent(ToolkitStrings.text("Today"), value: total(since: Calendar.current.startOfDay(for: .now)))
                 LabeledContent(ToolkitStrings.text("This week"), value: total(since: Calendar.current.dateInterval(of: .weekOfYear, for: .now)?.start ?? .now))
-                if !journal.games.isEmpty {
-                    Text(ToolkitStrings.text("Time totals exclude game rounds.")).font(.caption).foregroundStyle(.secondary)
+                if journal.games.contains(where: { $0.duration == nil }) {
+                    Text(ToolkitStrings.text("Rounds without a recorded duration are excluded.")).font(.caption).foregroundStyle(.secondary)
+                }
+                if let failure = journal.saveError {
+                    Text(ToolkitStrings.format("Journal storage: %@", ToolkitStrings.text(failure))).foregroundStyle(.secondary)
                 }
                 ToolkitActionRow {
                     Button(ToolkitStrings.text("Export JSON")) { prepare(journal.exportJSON(), as: .json) }
@@ -869,7 +880,8 @@ struct PracticeJournalView: View {
     }
 
     private func total(since date: Date) -> String {
-        let seconds = journal.sessions.filter { $0.date >= date }.reduce(0.0) { $0 + $1.seconds }
+        let lessons = journal.sessions.filter { $0.date >= date }.reduce(0.0) { $0 + $1.seconds }
+        let seconds = lessons + journal.games.filter { $0.date >= date }.compactMap(\.duration).reduce(0, +)
         return Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
     }
 

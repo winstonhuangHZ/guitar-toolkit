@@ -932,7 +932,10 @@ public final class TunerController {
         token.value = NotificationCenter.default.addObserver(forName: boundary, object: nil, queue: .main) {
             [weak self] _ in
             // A new task could run after the application is suspended/terminated.
-            MainActor.assumeIsolated { self?.flushSettings() }
+            MainActor.assumeIsolated {
+                self?.flushSettings()
+                PracticeJournal.shared.flush()
+            }
         }
         sessionTokens.append(token)
     }

@@ -578,3 +578,8 @@
 "Save & use for practice" = "保存并用于练习";
 "Legacy · ±%@¢ · A4 %@ Hz" = "旧记录 · ±%@ 音分 · A4 %@ Hz";
 "±%@¢ · A4 %@ Hz" = "±%@ 音分 · A4 %@ Hz";
+"Rounds without a recorded duration are excluded." = "时长未知的回合不计入总时长。";
+"Journal storage: %@" = "练习记录存储：%@";
+"Unable to read the journal. The damaged data has not been discarded." = "无法读取练习记录。损坏的数据仍予保留。";
+"The latest journal was damaged. A previous snapshot was restored." = "最新的练习记录已损坏，已恢复上一份快照。";
+"No playable shape for this tuning." = "此调弦下没有可演奏的指法。";

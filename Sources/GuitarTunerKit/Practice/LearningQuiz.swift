@@ -74,6 +74,46 @@ public struct LearningQuestion: Codable, Equatable, Sendable {
     public var tapOffsets: [Int]?
     public var promptKey: String?
     public var promptArguments: [String]?
+    /// Physical string, fret and question direction. Never derive progress
+    /// identity from the rendered/localised question.
+    public var fretboardPosition: [Int]?
+
+    public func skillID(mode: LearningMode, tuning: TuningPreset, capo: Int) -> String {
+        let context = mode.usesMicrophone || LearningMode.games.contains(mode)
+            ? tuning.strings.map { String($0.midiNumber) }.joined(separator: ",") + "/\(capo)" : ""
+        let target: String
+        if let shape = diagram ?? (shapes.indices.contains(correct) ? shapes[correct] : nil) {
+            target = "chord:\(shape.root.rawValue):\(shape.quality.rawValue):" + (shapes.isEmpty ? "name" : "shape")
+        } else if let fretboardPosition {
+            target = "position:" + fretboardPosition.map(String.init).joined(separator: ":")
+        } else if let requiredPitchClasses {
+            target = "build:" + requiredPitchClasses.sorted().map(String.init).joined(separator: ".")
+        } else if let targetNote {
+            target = "pitch:\(targetNote)"
+        } else if let tapOffsets {
+            target = "tap:" + tapOffsets.map(String.init).joined(separator: ".")
+        } else if !audio.isEmpty {
+            // Relative intervals identify the same ear-training skill across keys.
+            let tonic = audio.first?.first ?? 0
+            target = "audio:" + audio.map { group in
+                group.map { String((($0 - tonic) * 100).rounded()) }.joined(separator: ".")
+            }.joined(separator: "/")
+        } else {
+            // Older exports did not store the fretboard position. Keep their
+            // original answer without guessing a physical string or reading prose.
+            target = "legacy-answer:" + (choices.indices.contains(correct) ? choices[correct] : String(correct))
+        }
+        return ["v2", String(describing: mode), context, target].joined(separator: "|")
+    }
+
+    public func itemID(mode: LearningMode, tuning: TuningPreset, capo: Int) -> String {
+        let skill = skillID(mode: mode, tuning: tuning, capo: capo)
+        if let shape = diagram ?? (shapes.indices.contains(correct) ? shapes[correct] : nil) {
+            return skill + "|" + shape.frets.map { $0.map(String.init) ?? "x" }.joined(separator: ".")
+        }
+        let notes = audio.map { $0.map { String($0) }.joined(separator: ",") }.joined(separator: "/")
+        return notes.isEmpty ? skill : skill + "|" + notes
+    }
 
     public func matchesDetectedChord(_ detection: ChordDetection, capo: Int) -> Bool {
         guard let target = diagram?.sounding(capoFret: capo),
@@ -258,16 +298,20 @@ public enum LearningQuestions {
                 let answer = Note(midiNumber: string.midiNumber + fret + capo).name.sharpName
                 let position = "string \(tuning.strings.count - string.id), fret \(fret)"
                 if Bool.random(using: &rng) {
-                    return question(capo == 0 ? "Which note sounds on \(position)?" : "Which note sounds on \(position) relative to the capo?",
+                    var item = question(capo == 0 ? "Which note sounds on \(position)?" : "Which note sounds on \(position) relative to the capo?",
                                     answer: answer, options: NoteName.allCases.map(\.sharpName))
+                    item.fretboardPosition = [string.id, fret, 0]
+                    return item
                 }
                 let octave = Note(midiNumber: string.midiNumber + fret + capo)
                 let wrongFrets = (0...[4, 8, 12][level]).filter { candidate in
                     Note(midiNumber: string.midiNumber + candidate + capo).name != octave.name
                 }
-                return question("Find \(octave.description()) on string \(tuning.strings.count - string.id)" +
+                var item = question("Find \(octave.description()) on string \(tuning.strings.count - string.id)" +
                                 (capo == 0 ? "" : " relative to the capo"),
                                 answer: "Fret \(fret)", options: wrongFrets.map { "Fret \($0)" })
+                item.fretboardPosition = [string.id, fret, 1]
+                return item
             case .sharpFlat:
                 let offset = min(50, max(5, cents ?? [50, 20, 5][level])) / 100
                 let sharp = Bool.random(using: &rng)

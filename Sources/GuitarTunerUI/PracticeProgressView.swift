@@ -136,7 +136,7 @@ public struct PracticeProgressView: View {
             else { Text(controller.progression.name).font(.headline) }
             Button("Build a progression") { showsBuilder = true }
             if let error = controller.customProgressionError {
-                Text(error).foregroundStyle(.secondary)
+                Text(ToolkitStrings.text(error)).foregroundStyle(.secondary)
             }
 
             if controller.isProgressionRunning, let voicing = controller.progressionCurrentVoicing {

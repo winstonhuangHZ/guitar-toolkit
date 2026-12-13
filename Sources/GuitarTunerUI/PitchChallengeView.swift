@@ -8,6 +8,8 @@ struct PitchChallengeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var fixed = 0
     @State private var paused = false
+    @State private var startedAt: ContinuousClock.Instant?
+    @State private var activeDuration: Duration = .zero
     @State private var skipped = 0
     @State private var directions: [Bool] = []
     private let trialCount = 20
@@ -62,7 +64,7 @@ struct PitchChallengeView: View {
                     Button(ToolkitStrings.text("Play again")) { start() }.buttonStyle(ToolkitButtonStyle(prominent: true))
                 } else if paused {
                     Text(ToolkitStrings.text("Paused"))
-                    Button(ToolkitStrings.text("Resume")) { paused = false }
+                    Button(ToolkitStrings.text("Resume")) { startedAt = .now; paused = false }
                 } else {
                     ToolkitSection {
                         HStack(spacing: 14) {
@@ -138,7 +140,7 @@ struct PitchChallengeView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background, round != nil, answered < trialCount { pause() }
+            if phase != .active, round != nil, answered < trialCount { pause() }
         }
         .task(id: !paused && feedback != nil ? trialID : nil) {
             guard !paused, feedback != nil else { return }
@@ -151,6 +153,8 @@ struct PitchChallengeView: View {
 
     private func start() {
         reset()
+        startedAt = .now
+        activeDuration = .zero
         round = PitchChallengeRound(fixed: fixed == 0 ? nil : fixed)
         answered = 0
         skipped = 0
@@ -162,6 +166,10 @@ struct PitchChallengeView: View {
     }
 
     private func pause() {
+        if let startedAt {
+            activeDuration += startedAt.duration(to: .now)
+            self.startedAt = nil
+        }
         stopPlayback()
         paused = true
     }
@@ -242,9 +250,11 @@ struct PitchChallengeView: View {
                     metrics["total_\(offset)c"] = total
                     metrics["correct_\(offset)c"] = correctByOffset[offset, default: 0]
                 }
+                let elapsed = (activeDuration + (startedAt?.duration(to: .now) ?? .zero)).components
                 PracticeJournal.shared.record(GameHistoryEntry(
                     game: .pitch, configuration: fixed == 0 ? "Adaptive" : "Fixed \(fixed)¢",
-                    correct: correctByOffset.values.reduce(0, +), total: answered, skipped: skipped, metrics: metrics
+                    correct: correctByOffset.values.reduce(0, +), total: answered, skipped: skipped, metrics: metrics,
+                    duration: Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
                 ))
             }
         } else {

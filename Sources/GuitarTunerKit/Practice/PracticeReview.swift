@@ -59,6 +59,14 @@ public struct PracticeReview: Codable, Sendable {
     public mutating func record(_ outcome: Outcome, skill: String, item: String, at date: Date) {
         guard outcome != .inconclusive else { return }
         skills[skill, default: Skill()].record(outcome, item: item, at: date)
+        if skills.count > 4096, let oldest = skills.min(by: {
+            ($0.value.lastSeen ?? .distantPast) < ($1.value.lastSeen ?? .distantPast)
+        })?.key { skills[oldest] = nil }
+    }
+
+    public mutating func migrate(legacy: String, to key: String) {
+        guard skills[key] == nil, let original = skills.removeValue(forKey: legacy) else { return }
+        skills[key] = original
     }
 
     public func order(_ keys: [String], strategy: Strategy, at date: Date) -> [Int] {
