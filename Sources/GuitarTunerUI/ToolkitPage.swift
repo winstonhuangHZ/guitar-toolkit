@@ -158,7 +158,7 @@ struct ToolkitDisplay: ViewModifier {
         }
     }
 
-    @ScaledMetric(relativeTo: .title) private var size: CGFloat
+    @ScaledMetric private var size: CGFloat
     private let role: Role
 
     init(role: Role) {
