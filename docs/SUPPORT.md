@@ -2,6 +2,8 @@
 
 如果这个项目对您有帮助，欢迎自愿支持我的工作。
 
+### Bitcoin
+
 ![Bitcoin 打赏二维码](../assets/bitcoin-support.png)
 
 Bitcoin 地址：`bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs`

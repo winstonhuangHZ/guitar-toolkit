@@ -12,6 +12,7 @@ Microphone analysis runs on your device. No account required.</p>
 <p align="center">
   <a href="LICENSE"><img src="assets/badges/mit.svg" width="78" height="20" alt="Licence: MIT"></a>
   <a href="#quick-start"><img src="assets/badges/swift.svg" width="64" height="20" alt="Swift 6 required"></a>
+  <a href="docs/SUPPORT.md#bitcoin"><img src="assets/badges/bitcoin-support.svg" width="108" height="20" alt="Support via on-chain Bitcoin"></a>
 </p>
 
 <p align="center">
