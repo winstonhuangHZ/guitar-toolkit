@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10.1 Beta
+
+Revised Multi-source is the only new production algorithm from the six acoustic experiments. It checks suspected octave errors when another string is ringing, and preserves a confirmed correction as the note fades. This patch does not change chord recognition.
+
+![GuitarSet octave errors: 126 to 104 to 81. Separate controlled decay replay: 44 wrong-octave holds to zero.](assets/benchmarks/v0.10.1-acoustic.svg)
+
+The reserved recordings and generated decay clips are separate offline tests. Quiet notes can still be misread, and this beta has not been validated through a live microphone. [Methods and exact revisions](docs/TUNER_BENCHMARK.md#v0101-acoustic-octave-tracking).
+
 ## v0.10.0 Beta
 
 Better chord recognition on recordings and far fewer wrong-octave readings on electric guitar. The new chord display favours a blank over a weakly supported name, and the tuner can hold the last reliable pitch for one frame when a quiet signal suggests a sudden jump to a lower harmonic.

@@ -1,6 +1,6 @@
 # ADR-001: Acoustic guitar octave detection
 
-**2026-12-13. Decision accepted; implementation on hold.** Revised Multi-source is the only algorithm selected for a future main-branch PR. Do not merge or release this round without explicit approval after the gates below. “Accepted” refers to which algorithm continues, not to usability in a released app.
+**2026-12-13. Revised Multi-source selected for v0.10.1 beta.** Revised Multi-source is the only algorithm selected for a future main-branch PR. The maintainer approved the beta after offline validation and CI, with physical microphone testing still pending. This is a release-specific exception, not a change to the standard validation gates. “Accepted” refers to which algorithm continues, not to usability in a released app.
 
 ## Context and what we learned
 
@@ -30,4 +30,4 @@ Keep the candidate pinned while reproducing and fixing that transition. Require 
 
 ### Handoff fix (follow-up)
 
-The candidate now separates the published register from its internal hold anchor. [Paired offline replay](../../reports/acoustic-revised-hold/HOLD-FIX.md) reduced the original wrong-octave holds from 44 to zero and kept all 266 fresh corrections. It did not change the fresh weak-fundamental false positives. The original results above remain as historical evidence. Native validation, physical microphone and explicit merge approval remain outstanding for this revision.
+The candidate now separates the published register from its internal hold anchor. [Paired offline replay](../../reports/acoustic-revised-hold/HOLD-FIX.md) reduced the original wrong-octave holds from 44 to zero and kept all 266 fresh corrections. It did not change the fresh weak-fundamental false positives. The original results above remain as historical evidence. Engineering CI subsequently passed. The maintainer explicitly approved this beta with physical microphone validation deferred; later versions should still follow the usual release gates.
