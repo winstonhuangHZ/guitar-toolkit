@@ -1,0 +1,58 @@
+{
+  "adjacent": 10185,
+  "adjacent_named": 7562,
+  "adjacent_named_triples": 6578,
+  "all": {
+    "evidence": {
+      "legacyBlank": 1895,
+      "legacyConfident": 1823,
+      "legacyUncertain": 6910
+    },
+    "exact": 2239,
+    "frames": 10628,
+    "probable_exact": 0,
+    "reported": 8733,
+    "root": 5084,
+    "same_root_power_error": 1583,
+    "segments": 443
+  },
+  "blank_switch": 1711,
+  "complete": {
+    "evidence": {
+      "legacyBlank": 309,
+      "legacyConfident": 868,
+      "legacyUncertain": 1915
+    },
+    "exact": 1002,
+    "frames": 3092,
+    "probable_exact": 0,
+    "reported": 2783,
+    "root": 2093,
+    "same_root_power_error": 735,
+    "segments": 219
+  },
+  "first_hit_by_200ms": 30,
+  "isolated_wrong_name": 3007,
+  "label_switch": 5276,
+  "locked_by_350ms": 24,
+  "locked_by_700ms": 54,
+  "non_power": 10147,
+  "old_label_after_250ms": 1,
+  "power": {
+    "evidence": {
+      "legacyBlank": 112,
+      "legacyConfident": 145,
+      "legacyUncertain": 224
+    },
+    "exact": 205,
+    "frames": 481,
+    "probable_exact": 0,
+    "reported": 369,
+    "root": 231,
+    "same_root_power_error": 0,
+    "segments": 13
+  },
+  "predicted_power": 2022,
+  "transitions": 296,
+  "wrong_power_any_root": 1816
+}

@@ -50,6 +50,32 @@ func runPitchDetectorChecks(_ runner: CheckRunner) {
 
     // MARK: Harmonic content
 
+    // Upper partials of a stiff string run sharp. The reference is the
+    // first partial, including its fractional detune, not the nearest note.
+    var phases = CheckSignals.Random(seed: 294)
+    for rate in [44_100.0, 48_000.0] {
+        for hz in [82.73, 198.17, 328.46] {
+            for stiffness in [0.0, 0.0004, 0.0009] {
+                var signal = [Float](repeating: 0, count: 4096)
+                for partial in 1...12 {
+                    let k = Double(partial)
+                    let stretch = sqrt((1 + stiffness * k * k) / (1 + stiffness))
+                    let tone = CheckSignals.sine(
+                        frequency: hz * k * stretch, sampleRate: rate, count: signal.count,
+                        amplitude: partial == 1 ? 0.012 : 0.2 / k,
+                        phase: phases.nextUnit() * 2 * Double.pi
+                    )
+                    signal = CheckSignals.mix(signal, tone)
+                }
+                let reading = analyze(signal, sampleRate: rate)
+                runner.less(
+                    abs(cents(reading.frequency, from: hz)), 1,
+                    "weak first partial at \(hz) Hz, B=\(stiffness), \(rate) Hz sample rate"
+                )
+            }
+        }
+    }
+
     let fundamental = 196.0
     let rich = CheckSignals.harmonicTone(
         fundamental: fundamental,
@@ -163,6 +189,57 @@ func runPitchDetectorChecks(_ runner: CheckRunner) {
         accuracy: 12,
         "E1 on a 5-string bass range"
     )
+
+    // A low A just above the detector floor has a full peak but no trailing
+    // zero crossing. A rising edge alone (the 54 Hz control) must not qualify.
+    for rate in [44_100.0, 48_000.0] {
+        let edge = CheckSignals.harmonicTone(
+            fundamental: 55.25, harmonics: [0.35, 1], sampleRate: rate, count: 4096
+        )
+        runner.near(cents(analyze(edge, sampleRate: rate).frequency, from: 55.25), 0, accuracy: 2,
+                    "bracketed period at low search edge, \(rate) Hz")
+        let below = CheckSignals.sine(frequency: 54, sampleRate: rate, count: 4096)
+        runner.isNil(analyze(below, sampleRate: rate).frequency, "rising NSDF edge is not a peak")
+    }
+
+    // The second partial dominates, but alternate cycles differ. A genuine
+    // octave leap on the next frame, with only even partials, must still pass.
+    for hz in [46.2493, lowE, 146.8324, 415.3047] {
+        var detector = PitchDetector(configuration: bass)
+        var previous: Double?
+        for multiple in [1.0, 2.0, 1.0] {
+            let weights = multiple == 1 ? [0.16, 1, 0.08, 0.2] : [0, 1, 0, 0.2]
+            let frame = CheckSignals.harmonicTone(
+                fundamental: hz, harmonics: weights, sampleRate: checkSampleRate,
+                count: 8192, decay: 1
+            )
+            let reading = detector.analyze(samples: frame, sampleRate: checkSampleRate, retaining: previous)
+            runner.near(cents(reading.frequency, from: hz * multiple), 0, accuracy: 2,
+                        "weak odd partials vs genuine octave, \(hz) × \(multiple)")
+            previous = reading.frequency
+        }
+    }
+
+    // No target snapping: a detuned high E follows the actual signal regardless
+    // of the player's choice of concert pitch.
+    for reference in [432.0, 440.0, 442.0] {
+        let highE = reference * pow(2, -5.0 / 12) * CheckSignals.ratio(forCents: -7.25)
+        let signal = CheckSignals.harmonicTone(
+            fundamental: highE, harmonics: [0.18, 1, 0.06, 0.18],
+            sampleRate: checkSampleRate, count: 4096
+        )
+        runner.near(cents(analyze(signal).frequency, from: highE), 0, accuracy: 0.5,
+                    "detuned high E with A = \(reference)")
+    }
+
+    // Bleed from a different note can make the second peak marginally
+    // stronger without supporting a coherent lower fundamental.
+    let withBleed = CheckSignals.mix(
+        CheckSignals.sine(frequency: 220, sampleRate: checkSampleRate, count: 4096),
+        CheckSignals.sine(frequency: 125, sampleRate: checkSampleRate, count: 4096, amplitude: 0.06)
+    )
+    runner.near(cents(analyze(withBleed).frequency, from: 220), 0, accuracy: 5,
+                "nearby bass bleed must not halve an upper note")
 
     // MARK: Level reporting
 

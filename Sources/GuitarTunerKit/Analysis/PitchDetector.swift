@@ -10,7 +10,8 @@ import Foundation
 /// Why MPM peak picking instead of "take the tallest peak": the tallest NSDF peak is
 /// often at 2x or 3x the true period. MPM takes the *first* peak that reaches
 /// `peakSelectionRatio` of the tallest peak, which removes most octave errors on
-/// guitar, where the 2nd harmonic is frequently stronger than the fundamental.
+/// guitar. A strong second harmonic can still pass that rule at half a period;
+/// check whether the signal repeats substantially better after two such cycles.
 public struct PitchDetector: Sendable {
     public var configuration: PitchDetectionConfiguration
 
@@ -159,6 +160,10 @@ public struct PitchDetector: Sendable {
         let frequency = sampleRate / refinedLag
         guard frequency >= config.minFrequency, frequency <= config.maxFrequency else { return nil }
 
+        if let lag = PitchFineRefinement.correctedLag(window, lag: refinedLag, clarity: Double(peak.value)),
+           sampleRate / lag >= config.minFrequency, sampleRate / lag <= config.maxFrequency {
+            return (sampleRate / lag, Double(peak.value), lag)
+        }
         return (frequency, Double(peak.value), refinedLag)
     }
 
@@ -177,17 +182,21 @@ public struct PitchDetector: Sendable {
 
     /// McLeod peak picking.
     ///
-    /// Peaks are the maxima of *closed* positive regions — a region that is bounded by
-    /// negative NSDF values on both sides. Requiring both boundaries matters: a small
+    /// Take one maximum per positive region, normally bounded by negative
+    /// NSDF values on both sides. Requiring these boundaries matters: a small
     /// non-harmonic component (pick noise, a stray high tone) puts a ripple on the nsdf
     /// whose little bumps would otherwise be mistaken for the period.
     ///
     /// The tallest peak is not the answer either: it is usually 2x or 3x the true period.
     /// MPM therefore reports the first peak, in increasing lag, that reaches
-    /// `peakSelectionRatio` of the tallest one — that is the fundamental.
+    /// `peakSelectionRatio` of the tallest one as the first candidate.
     private mutating func selectPeak(minLag: Int, maxLag: Int) -> (index: Int, value: Float)? {
         peaks.removeAll(keepingCapacity: true)
 
+        // Replacing an otherwise usable shorter period risks halving a real
+        // upper note. Require a nearly exact repeat (≤0.5% normalised mismatch)
+        // before a newly admitted peak can overrule one.
+        let strongRepeat: Float = 0.995
         var lag = 1
         while lag < maxLag {
             while lag < maxLag, nsdf[lag] < 0 { lag += 1 }
@@ -195,10 +204,8 @@ public struct PitchDetector: Sendable {
             while lag < maxLag, nsdf[lag] >= 0 { lag += 1 }
             let regionEnd = lag - 1
 
-            // A region only counts when it is *bounded* by negative values: the lag-0
-            // region (still rising out of zero) is not a period estimate, and a region
-            // that has not been closed yet is not a full period either.
-            guard regionStart > 0, nsdf[regionStart - 1] < 0, lag < maxLag, regionEnd >= regionStart else {
+            // The lag-zero region is not a period estimate.
+            guard regionStart > 0, nsdf[regionStart - 1] < 0, regionEnd >= regionStart else {
                 continue
             }
 
@@ -211,13 +218,44 @@ public struct PitchDetector: Sendable {
                 bestIndex = index
             }
             guard nsdf[bestIndex] > 0 else { continue }
+            if lag == maxLag {
+                // Near the low-frequency limit the period can fit but the following
+                // quarter cycle cannot. Require a strong local maximum with measured
+                // samples on both sides; never treat a rising edge as a period.
+                let hasAlternative = peaks.contains { $0.value >= Float(configuration.minimumClarity) }
+                guard nsdf[bestIndex] >= (hasAlternative ? strongRepeat : 0.90),
+                      nsdf[bestIndex] > nsdf[bestIndex - 1],
+                      nsdf[bestIndex] > nsdf[bestIndex + 1] else { continue }
+            }
             peaks.append((bestIndex, nsdf[bestIndex]))
         }
 
         guard let tallest = peaks.max(by: { $0.value < $1.value }) else { return nil }
 
         let required = tallest.value * Float(configuration.peakSelectionRatio)
-        return peaks.first { $0.value >= required } ?? tallest
+        let first = peaks.first { $0.value >= required } ?? tallest
+
+        // If odd partials are weak, alternate cycles look similar, but not
+        // identical. Only choose a measured double-period peak when it explains
+        // the waveform very well and the gain is larger than small fluctuations.
+        // A true octave change has no such gain and needs no history to pass.
+        let minimumGain: Float = 0.03
+        let twice = 2 * first.index
+        let tolerance = max(2, twice / 50)
+        if twice <= maxLag + tolerance, tallest.value - first.value >= minimumGain,
+           let longer = peaks.first(where: {
+               abs($0.index - twice) <= tolerance && $0.value >= strongRepeat
+           }), longer.value - first.value >= minimumGain {
+            // Integer-lag quantisation can depress a narrow first peak. Compare
+            // against its interpolated height, without changing the returned lag.
+            let i = first.index
+            let slope = nsdf[i + 1] - nsdf[i - 1]
+            let curvature = 2 * nsdf[i] - nsdf[i - 1] - nsdf[i + 1]
+            if curvature > 0, longer.value - first.value >= minimumGain + slope * slope / (8 * curvature) {
+                return longer
+            }
+        }
+        return first
     }
 
     /// Sub-sample refinement of the NSDF peak with a parabola through three samples.

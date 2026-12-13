@@ -122,7 +122,11 @@ public final class TunerController {
     /// Twelve-bin pitch-class profile, and what it looks like as a chord (10 Hz).
     public private(set) var chromaFrame = 0
     public private(set) var chroma: ChromaProfile = .silent
+    /// Display ranking only. Practice is evaluated on the unmodified current frame.
     public private(set) var chordDetection: ChordDetection = .none
+    @ObservationIgnored private var chordTracker = ChordTemporalTracker(detector: TunerController.chordDetector)
+    @ObservationIgnored private var rawChordDetection: ChordDetection = .none
+    @ObservationIgnored private var lastChordTime: TimeInterval?
     /// Last target the tuner locked onto; kept so the display does not blank out the
     /// instant the string decays below the gate.
     public private(set) var lastStableTarget: PitchTarget?
@@ -446,8 +450,9 @@ public final class TunerController {
     }
 
     private func updateCaptureWorkload() {
-        pipeline.setWorkload(spectrum: captureOwners.values.contains(.spectrum),
-                             chroma: captureOwners.values.contains(.chord))
+        let needsChroma = captureOwners.values.contains(.chord)
+        if !needsChroma { invalidateChordEvidence() }
+        pipeline.setWorkload(spectrum: captureOwners.values.contains(.spectrum), chroma: needsChroma)
     }
 
     public func stopLearningAudio(owner: UUID? = nil) {
@@ -600,13 +605,19 @@ public final class TunerController {
         apply(reading: .idle)
         history.removeAll(keepingCapacity: true)
         spectrum = .empty
-        chroma = .silent
-        chordDetection = .none
-        chordEvaluation = nil
         hasAudioFrames = false
         audioDiagnostic = nil
         lastStableTarget = nil
         wasInTune = false
+    }
+
+    private func invalidateChordEvidence() {
+        chordTracker.reset()
+        lastChordTime = nil
+        rawChordDetection = .none
+        chordDetection = .none
+        chordEvaluation = nil
+        chroma = .silent
     }
 
     private func invalidateEvidence(keepTuneLatch: Bool = false) {
@@ -616,10 +627,8 @@ public final class TunerController {
         detectedStringID = nil
         lastStableTarget = nil
         suggestedString = nil
-        chordDetection = .none
-        chordEvaluation = nil
+        invalidateChordEvidence()
         spectrum = .empty
-        chroma = .silent
         hasAudioFrames = false
         if !keepTuneLatch { wasInTune = false }
         trainer.discardRecentFrames()
@@ -646,15 +655,16 @@ public final class TunerController {
                 } else if elapsed < 0.25 && self.audioDiagnostic != nil {
                     self.audioDiagnostic = nil
                 }
+                // Chords do not inherit the tuner's held-pitch grace period.
+                if let time = self.lastChordTime, now - time > ChordTemporalTracker.maximumGap {
+                    self.invalidateChordEvidence()
+                }
                 guard elapsed > 0.15 else { continue }
                 if now - (self.lastLivePitchTime ?? 0) > PitchStabilizerConfiguration.default.holdDuration {
                     if self.reading != .idle {
                         self.reading = .idle
                         self.detectedStringID = nil
                         self.lastStableTarget = nil
-                        self.chroma = .silent
-                        self.chordDetection = .none
-                        self.chordEvaluation = nil
                         self.spectrum = .empty
                         self.resetBendTrainer()
                     }
@@ -772,6 +782,10 @@ public final class TunerController {
     private func apply(frame: AnalysisPipeline.Frame) {
         guard isRunning, frame.stamp.generation == ringBuffer.currentGeneration,
               frame.stamp.isAfter(lastDelivery) else { return }
+        if let previous = lastDelivery, previous.generation != frame.stamp.generation
+            || previous.droppedBlocks != frame.stamp.droppedBlocks {
+            invalidateChordEvidence()
+        }
         lastDelivery = frame.stamp
         if !frame.reading.isHeld && frame.reading.rawFrequency != nil {
             lastLivePitchTime = frame.stamp.endTime
@@ -780,6 +794,12 @@ public final class TunerController {
         if let chroma = frame.chroma { apply(chroma: chroma, timestamp: frame.stamp.endTime) }
         apply(reading: frame.reading)
         measurementStream.send(Measurement(stamp: frame.stamp, reading: frame.reading, hasChroma: frame.chroma != nil))
+        // Preserve the ordered raw observations for practice even when the main
+        // queue stalls. Do not leave an old capture visible or seed the next vote.
+        if let time = lastChordTime, CaptureClock.now - time > ChordTemporalTracker.maximumGap
+            || (hasCaptureOwner && !captureOwners.values.contains(.chord)) {
+            invalidateChordEvidence()
+        }
     }
 
     private func apply(reading newReading: TunerReading) {
@@ -829,7 +849,9 @@ public final class TunerController {
         guard isRunning else { return }
         chroma = newChroma
         chromaFrame &+= 1
-        chordDetection = newChroma.isSilent ? .none : Self.chordDetector.detect(newChroma)
+        lastChordTime = timestamp
+        rawChordDetection = newChroma.isSilent ? .none : Self.chordDetector.detect(newChroma)
+        chordDetection = chordTracker.update(rawChordDetection, at: timestamp)
         if isProgressionRunning {
             trainer.ingest(chroma: newChroma, at: timestamp)
         }
@@ -844,7 +866,7 @@ public final class TunerController {
         chordEvaluation = Self.chordEvaluator.evaluate(
             chroma: chroma,
             target: target,
-            detection: chordDetection
+            detection: rawChordDetection
         )
     }
 

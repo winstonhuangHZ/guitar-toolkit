@@ -1,0 +1,5466 @@
+[
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 00",
+    "sha256": "eef01985ebe13edb545396acaad984fd1e996b2bfbda115e1ed702d163f82813",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 01",
+    "sha256": "94969ae0d7e901e2062252ce6aa837e0fd9753ad6647a2f876b1d730806147f9",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 02",
+    "sha256": "32e5c01686fa6bb92a8a7ec4109b515cfd5e4d48c5a732a9df89a4abb2aad37f",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 03",
+    "sha256": "402b825305c7ffd85f477438ec8a66401ce4e611b84d5b6e97d50805219ef9ce",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 04",
+    "sha256": "84a8f6260a82291cdc1d05052878f4c2f4bdd9868519ccd89d28f8d215816c2f",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 05",
+    "sha256": "10dfb7062667cb04119a03fa77b18fb8218d17310b964d67b4760338c8f63d68",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 06",
+    "sha256": "f0b55e32e89242492af3bcde8e6f7e5945dce588d8a7a6e7754150b83ed9ebf7",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 07",
+    "sha256": "3874ac7c96eaabfab8badfefd5a69ee48de2f74b6615b9c0834d98e741a88e1e",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 08",
+    "sha256": "d8e7d37202bd57834ff139f618b882190fb27d30a93333423fef027a3692b3ee",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 09",
+    "sha256": "def4793a0dcd7f10874f7dcd76a2168f9a0335a800eedb06735c7eb9e706c40b",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/1-E1-Major 10",
+    "sha256": "32a6014b123cade75f8a320e9183196be0045f22eb088ae2d0f3727b7281af13",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 00",
+    "sha256": "5679e535218750e5da4d389eda909893d7258f984b8b1dc16b699be705321ec3",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 01",
+    "sha256": "0bce460af62d8b869bafac16b5d55f673540ffc4649fd47d9edd633bfb40fc12",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 02",
+    "sha256": "3681b275ff7d42aafccff59ecb9a97915133141b1a3f45f1debee3d680ee4bb6",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 03",
+    "sha256": "0c8c569880e05194b0adbbefa5e82c6f6b4d62f6f2065af62d43649b47b55832",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 04",
+    "sha256": "b742aedf6c3387eeaebcf5872111c9316f471deacd49b3b0f2ef61db09718020",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 05",
+    "sha256": "d4850abf6325b3e2ecbe71f90d879b1b5fc5395ae2ceb19998d8efde52766e84",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 06",
+    "sha256": "749ba7e33fb7c5c66ba5bad68dcbe2425867559c95c62cc50bed766088b0b404",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 07",
+    "sha256": "df78ec2f6db9d11fd7f5dd2e609b454942e9513c779888babe83bf5c94dda89b",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 08",
+    "sha256": "9dfb4611363b2514b5b53900e224603915629cc7cd5df96f941da746093f5c4e",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 09",
+    "sha256": "0d2cb6f0429a8d4df56969759075afc3eaa482aaa9293420eec1e8ef6e2c9bfd",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/2-E1-Minor 10",
+    "sha256": "c3ae46cbb04b1f8450fcaba405e49d8e56f605a8f5df93f420589b53735fbec0",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 00",
+    "sha256": "ca936fdbf86d3bceca4f305d49d91d5139c2cf3192e231f8951aed5bdf0af131",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 01",
+    "sha256": "8498c94d441a7c3d28bbd3741da896b94be3bf7d1484fd89272a7e6a0b51af48",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 02",
+    "sha256": "57cb962fe01d234398f55bdcdf1d80e7cdaf7ffca39ca78fcc0f82f0f8f4c8b9",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 03",
+    "sha256": "ecd1a0fbceac7fc796bb60bdd58f84653a5d3a0fef7dae5237c1f23a982f295c",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 04",
+    "sha256": "7d75ab4efff14bf367a8b8615b8a21f68d91da4d109c75f4d687d6bdd0ed411b",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 05",
+    "sha256": "01a0da9f55d7e936b8cec9fde1fd8fba4d14716344d426c53456b84e8ea2eaa6",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 06",
+    "sha256": "a580dbb4c290c572bd7a61c33dfcdc225d3a1dbb54419a5d6c9374345c0feb3d",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 07",
+    "sha256": "f8ca4ea6227a60e3f6840158be1a377b74a2f8b12c408271c5b99fddc6a8e32c",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 08",
+    "sha256": "3e6acf9e02fddf18de6c4f68988359b7920d02cf37c36c5a01ec6475420a4caf",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 09",
+    "sha256": "5425664c51d12e1764259203aaf3ed9be36bebd455adb3e6ce5c6e0d69e4b5c3",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 6,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 4,
+      "probable": 6,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/3-A2-Major 10",
+    "sha256": "8bfbbe62ed35ac5066077a02b288accb93c53b7d8170bdd7cfe33294721c1fe8",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 00",
+    "sha256": "25e6ce8733e683288a466d3c030d2f49c8d3ff4f643701b153a3dc9b77c47c9c",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 01",
+    "sha256": "eaebaf948cc58f5954f1b0c53d52c1d0b7c7223fede1bbf2ea8484d477587c3b",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 02",
+    "sha256": "f08bbd5049911f9a90d4cda55e9f94ccfb9a4944efc409f2c9cc9594ab7deb4a",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 03",
+    "sha256": "6a245aa479b21ba3cc75900236bc47daff0e4a7c36535633c6361110eb746d8d",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 04",
+    "sha256": "0e679487e462788c4dd3a5d9779c8487c20bb83c4c21b617e26093fa51d77239",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 05",
+    "sha256": "dd5c3718f9149dfc9a9370bf2a80eb5e6f3f97aa4ccd2c5c01e39888473e48fe",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 06",
+    "sha256": "a5ddf1969bcfad786466e8d49cc7ab1fec0e397b70aa974ebb47f152750295df",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 07",
+    "sha256": "03d4e8a5e8466ac4668260fe2388a5919cb7bde11224639c113894843fb10208",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 08",
+    "sha256": "a71444b313df23d006f18a21c542cad1d7b574e3f5e38acd10eb479e435b0775",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 09",
+    "sha256": "58e1ef50b1983ac2013c1b339c9c53fc890ef40d81f27fcfb5c2f60b3658b871",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC Chords/4-A2-Minor 10",
+    "sha256": "a8177ebf959075fa6b02c489823a085f463bff78918292627073d42bd058589e",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-40100-1111-00001",
+    "sha256": "35b6b137b419c66933252b130c6acd679c398e37b828f7e80220464bf473932c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-41101-1111-00002",
+    "sha256": "04b891383f505657a3139f664ed2b288fa983b1bb576ede23cb61b81bba3e0d6",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-42102-1111-00003",
+    "sha256": "93a8442a6c94d9c4818f19079d80d8bd9a52a1e0a24d05a1ea3cab520b54453b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-43103-1111-00004",
+    "sha256": "fe1b663e27d3dfd6efa4b47378ded94fa262bd4b1a2be5493d93eab829a7f5c0",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-44104-1111-00005",
+    "sha256": "3e62486f1e16bd742e8c513566850336e1b4d95620e148afb1f60c447e60386b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-45105-1111-00006",
+    "sha256": "21b90c1568ca26cfcc7289bce44643b4e797393bd5021fc5a5e9312cbc727cc9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-45200-1111-00014",
+    "sha256": "e36920d70b05c8859c0753940acf5431fd271abc7b750e51b65863e6bd72b228",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-46106-1111-00007",
+    "sha256": "42bd45adb01b27db0a50349b7b4bbee4de3ca341142f92ca90ecc68885d738d9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-46201-1111-00015",
+    "sha256": "5c32a9f6da7fb10de5246fcd68af8a31ff89938d401742c280131dcdce34387f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-47107-1111-00008",
+    "sha256": "a5baaf0d8e164754cde61c73d47803008f9446d707d36f7859c8495e4da0c5c8",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-47202-1111-00016",
+    "sha256": "7cb0d70b85883b5d2aec48a6927b8da93cc0450710582fde93f8c52e1067a335",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-48108-1111-00009",
+    "sha256": "05f878b38f428faffa7b371aeaba5de128e51ba332cf4e52e874ea8d8edbb06e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-48203-1111-00017",
+    "sha256": "57b48b24a39d73ec45df2c229d46fb50fb900ae60566ff9423545b2af56659c1",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-49109-1111-00010",
+    "sha256": "5d8ad7cee52403a96ea729197dad9f98aa33fcfdb21a13004c12f57955114b6f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-49204-1111-00018",
+    "sha256": "98d5313341428d1cd4994fd37f6a06d0c10121e288c6350298e47783c98c4efc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-50110-1111-00011",
+    "sha256": "1b16c707059b7dd689dc586a0efcf6feb009eb217ee46443a0c04cb9c0a3f344",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-50205-1111-00019",
+    "sha256": "0ad21513213060ede388a4f406252c63f57e5014444f51a14aa7e6cf6f2dde80",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-50300-1111-00027",
+    "sha256": "82905889a77c0e4a29495ef12127f5949e3613fd65c940a45294cfacdb1eb049",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-51111-1111-00012",
+    "sha256": "cebf02350740302cf556f0b964fb5a7a17e10bea87aa0f7dbee5f2ad9e4644da",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-51206-1111-00020",
+    "sha256": "baa50cddc661cac1fedde35f8519cdaedb5ae4277443e74b6b8434814a90c776",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-51301-1111-00028",
+    "sha256": "99cd01f2dc1defdd41f10fd914199c6e3ec7888e79612feae157a076197a1859",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-52112-1111-00013",
+    "sha256": "7d67f504a080826f4ca07e70fc2f09ca9ec64cc84f11ae08003c6c390af942f9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-52207-1111-00021",
+    "sha256": "9b25fcc20ee42a7355d18c6e82164b8c5d9dd8d8b486a3d4d09828dbe00af615",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-52302-1111-00029",
+    "sha256": "5bcaa6d6006fb1d2a0d5461612b3c31b4079f8fc9b135467f0b06edd462c7abc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-53208-1111-00022",
+    "sha256": "aadeb9c57574cd14ad663f1978614f6bbb55a46f202ab38eeabe9064af9a37be",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-53303-1111-00030",
+    "sha256": "e098e0b1833433f0932e4b2730eeb9173ead0dee6c89874ec1ffc156c37d17ea",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-54209-1111-00023",
+    "sha256": "cf0759a40eb1e3dfe2d9d2a05ce469094f71c594809c18b7329373f1cd1ee469",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-54304-1111-00031",
+    "sha256": "6aa11731ef6a65a2f08dc93c4826b6029ce3221f34051a1bf432339bf2f5c730",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-55210-1111-00024",
+    "sha256": "e88285c0500555c200cdd68f8715711d5946d2915ead7af5d5a930c6dab79094",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-55305-1111-00032",
+    "sha256": "f64b1e2c6541a2b8fb5cb60617baa2b030bfb5475a317eaf98c8ad4c40fdc31f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-55400-1111-00040",
+    "sha256": "277d46f20f068819e9b3531c8359319d6ebbc2ed6aefb4af2c16a3de7ebf7a98",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-56211-1111-00025",
+    "sha256": "b0ae87e7d03a522aae6e16ca41348de56cd9175b440993202ee8d141543bb59a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-56306-1111-00033",
+    "sha256": "86045ff8d1b412518136e73e5f7ffe672d2f1dde326f9564bdb58dc0cf6175c8",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-56401-1111-00041",
+    "sha256": "8327a82e493b5799b5e0b43e9cff4fcc934e03dcf8e9795d52b9fe03921c3d45",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-57212-1111-00026",
+    "sha256": "1c8d9d03870d70afbfe8d4f1c13e0404afbf0bdd3b1b26fefdd5bd6499f4933d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-57307-1111-00034",
+    "sha256": "83355729b49a3fe2fd47a3d9ebc84f094c7220bfe236663dcfdf029f652cfa84",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-57402-1111-00042",
+    "sha256": "eb785bf87d8ab15c6ecfc623750c5b509a79bb61582a98c9304660a7750aa38f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 1,
+      "probable": 1,
+      "reported": 1
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-58308-1111-00035",
+    "sha256": "872b8471ff10df9653db1c3d25b788df1a9928fa469dba2fdcbe1b8aa818e615",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-58403-1111-00043",
+    "sha256": "ea83eccc5a78e8baf232fe5bfd4923726cb98793b4fbc4140a600f04e8fb24e2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 1,
+      "probable": 1,
+      "reported": 1
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-59309-1111-00036",
+    "sha256": "01575955051fc4e3c3dbeb72a15fed79a0d996cfe9b97306fdefd99a0921731e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-59404-1111-00044",
+    "sha256": "6791e61ae7b1b14074d3e7fabcc899e8b4b2953ed4b1170a7ed8fa4602ffdc52",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-59500-1111-00053",
+    "sha256": "ca6743dff64f43461aa21552382a74ce9ab0fd097df9c3ec09750ece0687499a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-60310-1111-00037",
+    "sha256": "20bb50975b9c03670d9ff7fa6577bacfcb670d891771ed208168d81658e109d6",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-60405-1111-00045",
+    "sha256": "a8759b97a8ddfc1a821a35d00598fbba52450cf6b8a1df04a4321683519a51af",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-60501-1111-00054",
+    "sha256": "a32c3fb55722ffd95eebf9c6deb5131d30843cc78c38cf9159e55211d05f87e0",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-61311-1111-00038",
+    "sha256": "c35f4b2f04a4ebd2d097a950bf1f891668ab5d3ee40f71858ba142701f435a4a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-61406-1111-00046",
+    "sha256": "ca3101927044c46b04782f5b07696c68173b42ccc1aeb220800fab623d105c24",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-61502-1111-00055",
+    "sha256": "a98d34b5c6fc9df156bf4277208f6cf7e1280de2c4e97a44fbec755f238c8fac",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-62312-1111-00039",
+    "sha256": "5caba916e73dc5f468129c91d6c10d24d5bfaaf9ad5e907f714def396959ea6b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-62407-1111-00047",
+    "sha256": "1fe5e7dce94bb23845ac7dd2db4e5c6a8933bf587632486017a0b685f9d06f2d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-62503-1111-00056",
+    "sha256": "2836a34cc9c7977764a9c4ef668a2e7bcc801a99d4f27f197605d29b4abaef68",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-63408-1111-00048",
+    "sha256": "10aeba99ee90234db90214c1d967adfa1eb9ea694a390e82b78a237391bcf8cc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-63504-1111-00057",
+    "sha256": "3c710ad1643cf5f21ee1a69ad99b65b1759a5363903b8c0e6653aa59ff75d990",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-64409-1111-00049",
+    "sha256": "421a05ff8a2a22e5fbf5f436708b1526587f6107b3c549c73acc338e260a66ea",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-64505-1111-00058",
+    "sha256": "48f6af57f20a36e1608f43a7f150f2be1625279102a0336b8102926e72f13abc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-64600-1111-00066",
+    "sha256": "21ec3628eb4b9fda18c06f653d902bfd4e6126d6bba546ab18ba7ad9014c39a1",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-65410-1111-00050",
+    "sha256": "5b7accf5374b513f207ee873fb7a329b270bccc9d731fcdb3f39c5338b11fa2a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-65506-1111-00059",
+    "sha256": "d5ad7d81f970675eda3bb183c468e3608d5c1cc3f02c86948d330ac5afd78c0d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-65601-1111-00067",
+    "sha256": "deafb04bac00d09c2178250a479f714f559168f04b5f6a7187f4314678aad1bc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-66411-1111-00051",
+    "sha256": "676d9417a5da794689bdc502c1e1fe095c4c118594310e79ce2286217717fb2c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-66507-1111-00060",
+    "sha256": "5e03c27a54ddb5b846fb723d47ba0d998e291208aefaaa14d5f16f8c41486b19",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-66602-1111-00068",
+    "sha256": "9df06a71ee2af6454e10495b31916b00c12989c5d4083fc675da63b2f097f775",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-67412-1111-00052",
+    "sha256": "f5e628d44fce6f58c10c243e5343bdc294e1fec17d7d7554ff53e92a73a3f9f6",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-67508-1111-00061",
+    "sha256": "2dcd66883f82613a0db925cfd786ae1264c234f7a8e94c677e5d37ce792d58c2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-67603-1111-00069",
+    "sha256": "f976dad417281b0f7a9891079b59e4e6e9a8a2c87c1d7997e1510c5c943581fa",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-68509-1111-00062",
+    "sha256": "802440ac9f85faf985b4a3dbb161a663c4be8e72f5657943fe913c840f19a3ef",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-68604-1111-00070",
+    "sha256": "91a0959b3887c45fe708061cc75ba1a6b913364fb1e4c3724017f7592667c828",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-69510-1111-00063",
+    "sha256": "09224bff551f124fadb88ff4090bc93ce9c38d057457880d960f924db551b8a4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-69605-1111-00071",
+    "sha256": "7c607352df30ad2fed5c7ca36e5c9dc048aab65cc3912aee100b1f4a6f76aca7",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-70511-1111-00064",
+    "sha256": "beeb6248566fdadcc69da827044a01c9d81c72c7d004a6a98d674afa94ca1931",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-70606-1111-00072",
+    "sha256": "c4775ebf1881403f2d71fbc8da81d463c0673e99966fbe309dc70cc2df9e0d63",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-71512-1111-00065",
+    "sha256": "564784fbf735c1ec5e978193b8866a75a3001694f6992753cc3275f2887f229d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-71607-1111-00073",
+    "sha256": "3e9ac04070a5ff93e3c83c7143e15f398ce5562e0b922558084d241259966af3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-72608-1111-00074",
+    "sha256": "8ee726ec449a236b4c97281a1a854f871de777882d5e0e650d1ed6a4cd75629e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-73609-1111-00075",
+    "sha256": "34a97f5c4433b05384facbc668c959cd8b09b1dddec7985b45b0327f82a068f9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-74610-1111-00076",
+    "sha256": "ccaa35b15fc7b2c5aa4c55a963d9024cd27372ef0aecc75ae436d75fbfe40a95",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-75611-1111-00077",
+    "sha256": "a8b98c22d2f8b24a95df3e7d2820c239ba2a4191d570632aa50b438734dd4ef0",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Fender Strat Clean Neck SC/G53-76612-1111-00078",
+    "sha256": "cd76925c605e0ad06b1aefcd333c9b04a30f43cdae75ade03f175a21ce6460ee",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 00",
+    "sha256": "0088f8c6ec0ad4e4bfc6f30672180702231d0fd0c24bedcce56fa9c786f794f4",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 9,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 01",
+    "sha256": "ec699a1fa826c15a8114f0cae0a6040765a0c42059c84c0d4063a0d087b8e558",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 02",
+    "sha256": "886f4a35c2dbff63c07bdb28c4ab2d011029ed4ac0f0ad6a09aac43ce1407053",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 03",
+    "sha256": "1d89d5784c383da31ac65ad5d2a10a490a11582bf267daa4e483ea7d573f0eb8",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 04",
+    "sha256": "813ba5aeb71fbe62b3f58d2d078f83c5a6dc03be7af4c5d967353125b82ce41e",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 05",
+    "sha256": "40ceae6b58f9511f9ada4f266cd43645156d6b9b10233041e6a81c6b296add7d",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 06",
+    "sha256": "8a124e77252433afdd5a96899bad8811dede7e3c4032a50ef596f601f4f87f1d",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 07",
+    "sha256": "5b7ef562b4144181b4ad0b7437b3f48d56a377e3e0ca23a80af46936a84e7408",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 08",
+    "sha256": "c3304bff08a6256e4346174bb5e511d212fc7c612e19bd031d04020774e77af3",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 09",
+    "sha256": "f917ec89a0e225555408b0846812b45944d050297b291c46b20ee1099e6cc9da",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/1-E1-Major 10",
+    "sha256": "55779c30d798b711bcaf80795c007b014e7aa1df36d9d061e430c083b59ddc1b",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 00",
+    "sha256": "38895c4eed5bdf722c2fdd0b7e1615fe9bc1c8d388bf548f80cd3d4f3d7b445f",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 01",
+    "sha256": "42fde4828ccd307a4fdba1bab82ae45b6498017dff91119d9a8deb1d9e550858",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 02",
+    "sha256": "d1d3122ea682d086e6c752d7007658f74bc1b44e71352a314f7fc075964fe4cf",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 03",
+    "sha256": "27ba613fc74b718fcc6368f4007b09a3767b77ef8440ede0f96c2fbfe4a86a74",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 04",
+    "sha256": "7813f82903d77ebd18f2c9478f44bdbdbeaee3d760872c3e80ed6983c5497427",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 05",
+    "sha256": "ad5d0cca4d88358877a4551825e1a389b128b0f1f657df76e111d8e8f5694560",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 06",
+    "sha256": "35959d409f4a6ac75c6c4876cefb055b2c85bc20f2d827c4d118f9b3ba49d109",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 07",
+    "sha256": "0e1586235a1e1ba9a5fa2b198ec01c7ffe840b5cfa4a262184ddc497d2e64b98",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 08",
+    "sha256": "ebf6422249666b5cd2ac8dd1aa1b16acfb42cc352a0e0ace9671957a5374f1de",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 09",
+    "sha256": "c30fc1142c32127e505f25840103758f29c406f7ec08cfe4613ec96cfb04e849",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/2-E1-Minor 10",
+    "sha256": "284206ebff104730d2d1f2647d9eebf48400b83b91d013f1e37a79f66bef4248",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 00",
+    "sha256": "0f3f70c76e221e86411d3e6cca396753e0d1fa9a97bbc952996191d6c3c8ab62",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 8,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 8,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 01",
+    "sha256": "8090a94111f3014038ab891a780de3db37cc67bf4144453bb8c201c88fd0de29",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 02",
+    "sha256": "31e1e925cb7852bff84d464009585096b0a9b25d7b07666744a9852d3482389a",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 03",
+    "sha256": "9f39759540118b9a0f17f9da65a7d070852aad3de5193fa5ac8e3e3e8530ff45",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 04",
+    "sha256": "5a601349d984cb091335629e88507fa08d5cf53146347d1c390932ad2f50bde9",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 05",
+    "sha256": "5f697edbb517e90568565e37e7d2a887b1d5232f2092fd3778e7bd5aa95aba24",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 06",
+    "sha256": "180761fc8d3b8c8011e134a31eef47d5de1524a66d32aeb26bc5513863e2fb85",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 07",
+    "sha256": "244265010e9d740eb35348105e7207d2d95ee374e1ad91efb5bf818654c86fab",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 08",
+    "sha256": "b406abbde43edfe910962ca973dbdb8514fd07a5bd6342633cd0fb1098f698fb",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 09",
+    "sha256": "2fe8ecebc2d3de842c45a73152d6ac7dddac64d76d1af04dab77598a4d5be120",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 8,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 2,
+      "probable": 8,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/3-A2-Major 10",
+    "sha256": "075acb76ecd621e624344cf2ea7ba65b5b80ce1fcc7aa5feac2d731f3beb652d",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "major"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 00",
+    "sha256": "290da75cd4d4135614694a66bde1d49d2cc000039a94e5a296572cefdc2c3a0c",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 01",
+    "sha256": "b34a03a64483289cf860baccd96310452ffa90d15635c2dab0f8224f7559c917",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 02",
+    "sha256": "dec5a7d5080c6a150182f29849dbf9b8b2e0f76d3fa781d42317a9d682f9edc1",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 03",
+    "sha256": "1c0bd5d391df2ab8c0ced64aa87b5300576acd2668e1fa259e0d030b1386a79e",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 04",
+    "sha256": "63de81ee7bdedd272a62769bd9d07b3b765b08062d25e6a16f57763f05bdde90",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 05",
+    "sha256": "ae0847c1b0d8f11fc06c81fe32d32d6876472708bb0b14d9b65788a09e954f50",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 06",
+    "sha256": "e91b2e7f458512ca138ccfea7641bfda9ca05326366ee4eb262efc812c130a6d",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 07",
+    "sha256": "986f7bf7b04f15e7899da11805da77bd421ebb97a86f6d88f2d5d34038c103ac",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 08",
+    "sha256": "5393c8082e6a5f49ebf1523fd8119af295a306d51824af06109076e9671f54ad",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 09",
+    "sha256": "19ce22d8375dd322438fe287297c9bcecf1892025c108e1b1b2f546975848ecd",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU Chords/4-A2-Minor 10",
+    "sha256": "055710ff25e92f5b06036edd1dc7e6a2899b6f036c5a929222793ef0acf7324a",
+    "stats": {
+      "clips": 1,
+      "correct_majority": 1,
+      "exact": 10,
+      "frames": 10,
+      "named_majority": 1,
+      "power": 0,
+      "probable": 10,
+      "reported": 10,
+      "root": 10
+    },
+    "type": "minor"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-40100-1111-235",
+    "sha256": "8c344b2cf18d8443a98d703bf8f7c0e4df751d6c38f9c4d7b14e0a32d9a152f8",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-41101-1111-236",
+    "sha256": "fdce22a732e99dd9e71c7e7e036996d65e888653f1a56f6fb2c4cb1cbcdc0e67",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-42102-1111-237",
+    "sha256": "73b51aab4b0d572574a2ea3825b425f2ef5d9d7ddf4ae01b72fdb2b6ad74930e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-43103-1111-238",
+    "sha256": "f2265bc2714ba32bec641849a57a2d011705fc6f89ae1af6daba4cd8e0c5d99c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-44104-1111-239",
+    "sha256": "cf87031e548077703b7d40bbc032d11fe3d883d1f9699602b23549f9cd1a77e1",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-45105-1111-240",
+    "sha256": "e407da470119ff353abfe25350d9d21551e06a6218acb73ceeecce8de22c6a92",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-45200-1111-248",
+    "sha256": "d1be0d01ac95ad724df9dc877d1b8dc0a86e8d004403c4fcbdd1b3f2ee509213",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-46106-1111-241",
+    "sha256": "0dd87b748fd479c45589db86f6cbd4efc29019a60ebbf8094443987926794ea6",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-46201-1111-249",
+    "sha256": "ef29466ad78e6be76f7e08a88e0ed72fdd97369c03bd11a778882725c6781856",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-47107-1111-242",
+    "sha256": "72296d420adca2fa13db5ad95e0cec7e29baa2be969339ddf47a42018ab38ad3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-47202-1111-250",
+    "sha256": "97e94bbb75636d66190dae087ec30a5c39052ddb4dfc574b9a6489160acc67f3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-48108-1111-243",
+    "sha256": "1c37c29551763a5226f7e6022efb94606c8b511fc566218bd14e029499ecefc0",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-48203-1111-251",
+    "sha256": "5a385cbf29e2cf6f4568e2eb42845e24b1674c61b1f6a7d2c038de9398eb4e0c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-49109-1111-244",
+    "sha256": "584a78e6bb6fa0cc11038a7ddfae95a73af1850f9fbe3622566a501d3f106e97",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-49204-1111-252",
+    "sha256": "a35a9197fd626d2b5c54e3f7c5f4574a71fb42e995739ea1357ad2b042d0adfc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-50110-1111-245",
+    "sha256": "0ba001e6ea87f506d1ca550149d24cf5539b3b5968cd0c2c26a120b5693f5b12",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-50205-1111-253",
+    "sha256": "b6f2d18949bae1f1dd6340ae1f2e2489e889d3dec53c2451fc9c599910b99d4f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-50300-1111-261",
+    "sha256": "30f489f14d9238ddfde24773539fc2d856105de39a135c84acef7f624ad865b4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-51111-1111-246",
+    "sha256": "3bccb7e05a447994fdc1bd40f6605a0147b2ae62b1cb4b9b9cae6e67d5ade81f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-51206-1111-254",
+    "sha256": "441b1060aff343d36fa7c2dca725520a673d902448b5a83b6387b78fa2a17b36",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-51301-1111-262",
+    "sha256": "a1531f310394ea4920ed1a3a7ae3789ce139448a43f2155453e2e4f64a4ccedc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-52112-1111-247",
+    "sha256": "6463be4a36a1ae0b1ab8cc6287d8de2a7beb2331d668ac3404c3dae889174e54",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-52207-1111-255",
+    "sha256": "f7a9aa855a824796dd05d3d3c16327bd562f9b8909c36c9d1c1a7a63ae0b77cc",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-52302-1111-263",
+    "sha256": "d1fb2023fbe284eb6ec63aa491a6ff30029ca39d9a169c47b86b6e79a0a4da8f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-53208-1111-256",
+    "sha256": "be0707f319c801b5be5e68f644985e1b6d980ab9ef5c7727e22b0b4097ac87da",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-53303-1111-264",
+    "sha256": "e8cc0de2ff2768f187e432d8b06d87abcd4636975bf6dfd3d0ef091f20a02795",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-54209-1111-257",
+    "sha256": "688c6182e4e74a24fb7f099425536ee8e720c16558055c1260d98d21f10206db",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-54304-1111-265",
+    "sha256": "dca801da95e384ceaaed6c67f8f1392c3ed33d2d7883a38b569c009eeb4b12f5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-55210-1111-258",
+    "sha256": "84fc31e2050ebe61d14222f98967e065f93d88838e97f3d916b48fd225edd61f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-55305-1111-266",
+    "sha256": "bb3bf4003661609f5346d29b64a29e632f1bb456b209fcb858b81304cc2874d5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-55400-1111-274",
+    "sha256": "a00cea40c08c8cbd7472a5dce1deb96087d798d803c3a0c8a411f8880c5e02f5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-56211-1111-259",
+    "sha256": "3c256c31f9afd570d87ea517541dd3dbca26b62ba28839d2eb42a2bcd99899b3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-56306-1111-267",
+    "sha256": "d10f3de90c0741fe5c9de27795f852e5232b7c73147ac48973e02bcb1667bcdf",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-56401-1111-275",
+    "sha256": "92a270f715a83cf9998e46ff97c691ba6b34877d34e849f06cd6901c77ddf7bb",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-57212-1111-260",
+    "sha256": "428fa831708b49859dcff56b7e0120b3814e12e240b8e92a778eb455bdf08743",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-57307-1111-268",
+    "sha256": "135b61794a809d9c8597eed648cc09dac3dc939d7e5919ed741bf149fba79f70",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-57402-1111-276",
+    "sha256": "128e860542da15e78e441dd0ec254f9e1b8be5d32a727b13a8b1a8f529a68607",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-58308-1111-269",
+    "sha256": "ad38074056067c6e26f0d54d21988a63ecef76860c2665da0f6fa2c53651dc6d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-58403-1111-277",
+    "sha256": "dd9a53c8ea6cbfda0063ab0c3b5d2d066c05e21fb5b4755f8f385c9996a05f76",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-59309-1111-270",
+    "sha256": "18a5cfca1f198f915304b6843aebe2e81aa3b8c876c6011619ba21fea795fa17",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-59404-1111-278",
+    "sha256": "439f5b40047e931679d561621b4fd447d6cc58c60e405dbc7d5e983276515d15",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-59500-1111-287",
+    "sha256": "aa4e3fd7852d057fc97371e6ddf7fa4857ea5d43235d504b91b2e2358f4ccea5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-60310-1111-271",
+    "sha256": "0c5f1b1c8fab67bccba35f2f4a952e8c3cfccba4a88dfc3721b10097c0a0aa5b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-60405-1111-279",
+    "sha256": "a7874adc603cd8a787445477f7350513c6a7694092a697112bb50b2774aed15e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-60501-1111-288",
+    "sha256": "1c61ece3f42081adea7c34a30f237e9be80ed0c364733a31021e788578b04e77",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-61311-1111-272",
+    "sha256": "95c09604130018741d04b827b3a0938c6b9dbb47fb9b56bc517e13afb3c8d765",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-61406-1111-280",
+    "sha256": "d976cd1d97f179beb530c1981d13d966d413bd892b5ed3cb0633c6c94fa5d623",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-61502-1111-289",
+    "sha256": "8ed2a786f039efcc10fb6f520c24221cf5725ac3840a3cc480fef97e5b6c4bbf",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-62312-1111-273",
+    "sha256": "29841a161f555fc9d5040aed02f90b9d82aa0bfd798e09bdd6f4af461d09dc80",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-62407-1111-281",
+    "sha256": "9861067269283fb4f27cffb7ba6246badaaf4888370c07e90af11097b9621382",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-62503-1111-290",
+    "sha256": "af88fde81fd26e17d3cacdd9fa5ece7947f9120ce9737de76d19103e30a66710",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-63408-1111-282",
+    "sha256": "29a78ddb815e3f029ea19945ed564645c3c8642dd5c777bfc39652ff6a5cd091",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-63504-1111-291",
+    "sha256": "795738c4bd8f13c432b472158a22355c61b7e7c863e5c73cbf2b1ab134c23aba",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-64409-1111-283",
+    "sha256": "8a8a02e370e388b02d127ff7f6817258425d99e83b34d5519a92d152937b8458",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-64505-1111-292",
+    "sha256": "5b438dfd9de7bb2460a53f6623fb6d585c7c6ac08e2c96314242878204600bec",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-64600-1111-300",
+    "sha256": "7a9bb62515388832243c07a36146d53fb9b04a70638788e94a35449d12baf9b3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-65410-1111-284",
+    "sha256": "e4b23dae0d65ded973e08275f2c263cdf01753e431b40812ca0568e72d8e470d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-65506-1111-293",
+    "sha256": "e39f4536ebfc4c144066a4dba61a7bc7ff7adf856212c9abe204bb02f5206ed2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-65601-1111-301",
+    "sha256": "d11e11fe533adcec49ce10ff82a0cc9b364dfe481d349046a82bdeed9b40ff9e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-66411-1111-285",
+    "sha256": "f33c873c6e3e9d4977358df9021bfb5526ca2864dd5ad3dde923846f6f860345",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-66507-1111-294",
+    "sha256": "c9cbfd78681a71f4c758381e18bbc253d562a3aaa8e41c335526b86ddb8b6427",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-66602-1111-302",
+    "sha256": "592751a51180b05e3019a4bc7f1750db50317024043798cddbd23143a33f93c7",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-67412-1111-286",
+    "sha256": "21f79a1233f8b992418db972cee57c0964cdab76387c6d87c539d2a86fcaafae",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-67508-1111-295",
+    "sha256": "7b7d7ecb891f4098b56cc1611a363eea32b0fc3618365d83b4bfdec8b2ff1631",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-67603-1111-303",
+    "sha256": "51769ee0d1d7a7d9bcac24c1c081b1beacce4ddc46981b762658dedd0b0394b3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-68509-1111-296",
+    "sha256": "fb4e57c235fe316dd4af4510f40915b97a47330b19a7b4cdbd5f3c2add25112e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-68604-1111-304",
+    "sha256": "09f6085771b9f9bbe9ac1431ceadd317c73fffae66276aa14ef6ae37e9e63d19",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-69510-1111-297",
+    "sha256": "4cddd154847e2e6b7ed8eacc6ebafcdcc80df29c2df909050d3cba3ccabb49cd",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-69605-1111-305",
+    "sha256": "a740687d0b44851b779bee1467a8da414c32c5e16d54453031cd3ad88f734481",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-70511-1111-298",
+    "sha256": "cc7ba39cdbe829aac1bbb9dd40a3a57e055c9a0e1141a1f1a0a1eb267e75547f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-70606-1111-306",
+    "sha256": "fecdf2e1547178be973e1b4abe0dbc9ccc57f09ad71da87ebda85ec3e587ce27",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-71512-1111-299",
+    "sha256": "73c93b2575b93bd723fba8c4177393df190cdb8f45b7999d23a27b6dc3380845",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-71607-1111-307",
+    "sha256": "92fdc06af31eb3c26eeaf23ce5324b05c869273559d6293680b2ecbd673a2634",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-72608-1111-308",
+    "sha256": "322cba97a05a84945e92722f1983bf9070b72a3a4c9a328afbd0b78284ebbfee",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-73609-1111-309",
+    "sha256": "4d269d7b371bce1837b4e50e2d8716d72138f77edf3d12597bdc64a9f7e8ab6c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-74610-1111-310",
+    "sha256": "934c6e338d17c251c4483250f56bcb3e16b8465bdd83ba4783622aeb1d43a40a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-75611-1111-311",
+    "sha256": "4f4ab2812960fa5d91c6ceb6e8a1050c838069aa84fd1d698aba3714a9380fbf",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge HU/G53-76612-1111-312",
+    "sha256": "550810377e07fa9dc7ad1caf6f13c568eb98c35564c202fc2352d318b631951f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-40100-1111-157",
+    "sha256": "db3a5d61a66562cd6f12678e8031dd37dffd35f84b4ab00a0146d346b0ae0262",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-41101-1111-158",
+    "sha256": "69cd6e8e20a6accad6f63bbc38ee1ee2a963311bb7336aea586bbe43067f10f2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-42102-1111-159",
+    "sha256": "aa5fc5f49ce62039f845f7c9a027cfa7221a45f119110490049bc1d011b472df",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-43103-1111-160",
+    "sha256": "18f771449dc7e91ea2b88e0f12feb672da339ef34cd983f529e8c27656c7933b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-44104-1111-161",
+    "sha256": "10aa49bb5c15d973747f165a81c28781b19535fda0e7e2e15fe4a7b26d484249",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-45105-1111-162",
+    "sha256": "10f58ad2ed4642939406b4d681c752637a968d76e1267467961b0d9db24e02d3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-45200-1111-170",
+    "sha256": "2dc79d225aa734530d75f4e6108a34c2b30acd4aceba65ac3d9a0a066fcdd251",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-46106-1111-163",
+    "sha256": "79632943c6b67482da7606c4f83034f35b7f9b0cad823d535290608cb050fe48",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-46201-1111-171",
+    "sha256": "9384f7cbb01e4c82461af502a84620528f78a58ebed7f4700192a96290f7e342",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-47107-1111-164",
+    "sha256": "d6a91651471986bcb2592807d7ffe3d221272dc7822a805f4a27823770d18baa",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-47202-1111-172",
+    "sha256": "60e6a3ab93926f059cff5dbb9bf4640ae22f16b4d604053a4ee2e970f1bd433a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-48108-1111-165",
+    "sha256": "f6e77641cf89e375167a4007cc262db89f53155cb057de9893e8d53c0b1461c0",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-48203-1111-173",
+    "sha256": "1264d3f4d62deeae62074ea13058d13967bb1cfa459804443e80b8403630886f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-49109-1111-166",
+    "sha256": "8fa1b3cfe67d261cde0e7967e801e23dc5c8581f11ead4987c1ea4f168ee35be",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-49204-1111-174",
+    "sha256": "780ca73412c180825f2c14559ad46af6c9c920b996464bd1936860aea46b5a04",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-50110-1111-167",
+    "sha256": "85a7655dd4aa246deedc3b6379ae17252a6a7163ae746c543a930c570d528a5e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-50205-1111-175",
+    "sha256": "9b51d24d97b0134045a805374069a22c082dadcd31038670dd2f16679d39e85f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-50300-1111-183",
+    "sha256": "8bbc999dcbd6374c8e5a814bcad3282ab23a35bf42c1e0f41f3766fd3bc4326b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-51111-1111-168",
+    "sha256": "616dc1532ebe3ad63f3837bb94c43e365292a279fc1064d1b85b99bd44046a79",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-51206-1111-176",
+    "sha256": "35520437161e9204919ea8f0358a630641c4eb7c7b4b934710f1a0c3b382c3ab",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-51301-1111-184",
+    "sha256": "4ad5ccf0d6eea658b7a7f1d44244cecca44649171526231c1e23ae307a78703a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-52112-1111-169",
+    "sha256": "64566bcb656a9056596652737e06dfc5dae7c3c1abd348e6de4179cc0e93162e",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-52207-1111-177",
+    "sha256": "35379f8cf4c567604975a3f7eab14b6ea5bf8a26d3382a2e44d6d660a16c3489",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-52302-1111-185",
+    "sha256": "0b747c62443a33ff08a8874937e7e88ab777ca9f9a9aebba3a9b5d9b248cc954",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-53208-1111-178",
+    "sha256": "b2fcf997c56d05b0151a1f831231f887cc143c3aca73fcbe580849cb2c429250",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-53303-1111-186",
+    "sha256": "3db2e514930ff31eaa985869cad36515420b9499a22679cb1c0f8933801aff71",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-54209-1111-179",
+    "sha256": "2c0efd9eb8420e243494600953116e3072e99438bc64530f1c998c3d870577b1",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-54304-1111-187",
+    "sha256": "a8b8fbc921acceeda6806be046036fe2bb6e69187af7d1a52ad6026f07634e76",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-55210-1111-180",
+    "sha256": "596770dd637ac2a461fda7a64ae5acade7c905c5f4507d2ad6aba2fbc78eac1c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-55305-1111-188",
+    "sha256": "8cec7e792f9507e3cd3d1384d4da30aef1f5c3445daae6521bbb5e7c16829404",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-55400-1111-196",
+    "sha256": "ce9adc8eecbc41163bda47b5959381ac1573fe0d2536b18b14a5214151b30217",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-56211-1111-181",
+    "sha256": "b47256656a2f8e6b4edbf8dfef7582bd6b605d51f50326f0001e31612c7c1e1c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-56306-1111-189",
+    "sha256": "802ef5dc6ce1915d144c644dd5c4ad7d3093e3cab1f2e2294d0f2426dc038172",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-56401-1111-197",
+    "sha256": "d23075acd5b82587e3a26d40090a47f294cf55af56cbde25cf4151cc6880538b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-57212-1111-182",
+    "sha256": "5f2c667ecd2231218ad76af71f0f0a5ea42033ca7d16662c69554bc35e16570c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-57307-1111-190",
+    "sha256": "75a5889e0e8674c4d0cc899181d5845d8a528bdefde7415412e103970ad0916a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-57402-1111-198",
+    "sha256": "3def7bf845a625811ae7555cbcc600a7fbeb3a140dc2a110fe381b5bc41d967a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-58308-1111-191",
+    "sha256": "de55c99fd6baff368da30d04890decdaaa048df9c9bb843594d4705c06dd87f5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-58403-1111-199",
+    "sha256": "2bd9d1a95e2587ab46db8de5a0feb9aaab9d16112f29533dee3e8e2c6fb1708d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-59309-1111-192",
+    "sha256": "fc7b793b6d35d7d32899f9ad237403dfd07b29ac383d1c70d0e66f58dcad74a4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-59404-1111-200",
+    "sha256": "b2ec96487f201f11cd125c06f748f338ba06a4db1c1f5d8ced63067b8e470aaf",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-59500-1111-209",
+    "sha256": "176e5383eded1aeae4f80c1476f777359c5487b7f3b0266b74e1b6b8ca778e89",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-60310-1111-193",
+    "sha256": "7869a8e202277e81d161dcb28dc4d8e2d52fa00aa54f61d9405cb49e3512a5c5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-60405-1111-201",
+    "sha256": "77e871051c61bf04838c9dd2333ae1985718dc8c204198eebdff2de53b7b9b5f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-60501-1111-210",
+    "sha256": "d662cd3793e3c7f5fd453b4dd46bd73a809b423861bf50cff80882a65eabc6d8",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-61311-1111-194",
+    "sha256": "e7cc504dbb54fafd5c7e949fd04d4cc03747c0296d5e36d3ff78966de77a0d2d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-61406-1111-202",
+    "sha256": "0697be76be0763b80979206c42aa0b1a137d6cf3b6f5e2ad0c014133ceda1783",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-61502-1111-211",
+    "sha256": "b78a0e2055a5479045fa5bd0bb65343d121edac14cb55b15b310af482879bdab",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-62312-1111-195",
+    "sha256": "7d337bec0026e7a352f58990173e79307ff99cfe39cb6d24037a9600cc5b65ee",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-62407-1111-203",
+    "sha256": "fdc768e1118d95052c6e9f840760a93b4cd4e453ff84b7d255ba8b8d69c22bb7",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-62503-1111-212",
+    "sha256": "ee47b43931c87714f82f72110b00b949c1b7395ab3c0c17bc63a62b225e7cddb",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-63408-1111-204",
+    "sha256": "4df9554f25d31ff6e01bb4abd21406f4fbfa32bb5e8b9929adcf6f7dd356fca6",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-63504-1111-213",
+    "sha256": "470a5ea0b61dca78f70abcca0bd5e883fd309596529f6e0ea00d8d7f874b684d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-64409-1111-205",
+    "sha256": "c9f94e9c4d6b330d7cee82c0930990489a687c045b42033f6cce2f15a6bc5d9d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-64505-1111-214",
+    "sha256": "66351733726e7a75e8457e3da51fd6269d615d97ca114d328b878edcc26ae081",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-64600-1111-222",
+    "sha256": "518a1541ae9eeb31abb388e38e92115641ec505ce1a96487097bb745a9f41d67",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-65410-1111-206",
+    "sha256": "45f4f281f4e0eaebaac3f79cde5fe993c2793341015920a54258c64f6c46e416",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-65506-1111-215",
+    "sha256": "57a94314ab351034a914c6ddad480157d50a82fb8e2425bdac684c51b41b1d58",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-65601-1111-223",
+    "sha256": "984b1149c042deff583e9c2224de4898b272a3885105c09e5c85496d50387152",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-66411-1111-207",
+    "sha256": "02e280cff33413eecd70a674e091477341ee78555e3f44537d660c240bd02c40",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-66507-1111-216",
+    "sha256": "8a987de9275fbfb9eb808d2680f7c197f54fb73c5b51e414142e49e1d576cd53",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-66602-1111-224",
+    "sha256": "cab0bc4890fa0a43b28aed742595054a9aba9418c861d45bb42a15b3ab399d26",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-67412-1111-208",
+    "sha256": "ee153d656a08e2d6eb6eb1aee4f3f8545ed228f93fd34a0628df11676df0da87",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-67508-1111-217",
+    "sha256": "2bfb7474f4ccce47a5d0cca1da58141ec2b00bbfbcd9818a8b93c9dabdb76f23",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-67603-1111-225",
+    "sha256": "1585c37a0c4a1f233995cb9ab1f0d5040ea5b9405e0949c9bf2722111b442f9b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-68509-1111-218",
+    "sha256": "ecfa86d0f779c8ad28c4dc8ac4fbadd4e1bd97a5e35dbfac91d18861b1cb49e3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-68604-1111-226",
+    "sha256": "da6ba403fd3e46fd4e82f0cd8dce03a27893b9f9946e2cbf9920d241fa0c7025",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-69510-1111-219",
+    "sha256": "4529bc31858386d58ca5957b545186f3cb4c26621d955014581834ed8c390fd4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-69605-1111-227",
+    "sha256": "be13745329fbd6174ec56025bfee8590f6d57d85f27765a6cb7e5d411bc7c018",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-70511-1111-220",
+    "sha256": "09f57c09b85113f5c177890251c7bd9e1c8365ddbaf0d698ba1d7c571d37d4a8",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-70606-1111-228",
+    "sha256": "512b1c2b95eef40a5f8b1c6c77ee5dc4fee98faa5df69adb506f380adb534fe3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-71512-1111-221",
+    "sha256": "50b4e092e56b5879a05f5e9b25a5aebc3ed5165b5f4cc46166a49a6c2c97ab83",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-71607-1111-229",
+    "sha256": "7b4251490d7ce0f3b496a939065d5a67f98d0bf17b1d172e11cdedb1e70495c4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-72608-1111-230",
+    "sha256": "bd2bb10d320a80085b23a37dbeb28888979c9cd047d2b01e910a0d41fe20e4e4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-73609-1111-231",
+    "sha256": "c403673fe4400872726f537dfdfefcce9b8e6acc6f109884ecb57830f4200651",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-74610-1111-232",
+    "sha256": "884def65ecefba0b1def76112961c7f34bf55a16249f8920b259b0e45eb279e9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-75611-1111-233",
+    "sha256": "fabf550befd8e78c49a0f59ca43290998a431d6432b3fb8e032938adee02ce32",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Bridge+Neck SC/G53-76612-1111-234",
+    "sha256": "4d51ce94ac3f4af74e6dc9e0951cb5dbbc9fc63851039a7d76d427d1b2bb57b3",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-40100-1111-00079",
+    "sha256": "a8fc5c21a0f72d1eb0ec72d5b7ef3c898ddd7c1bf7819ddf960c167f14aa3c2a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-41101-1111-00080",
+    "sha256": "2b4d2abbbcff9576925128650eecb1db14d58095f44a3b8bd78dd71b4da89edb",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-42102-1111-00081",
+    "sha256": "eaa1834ed340a1acff53307f17fea2e7209016644414d2f4aefc6fa9eafee309",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-43103-1111-00082",
+    "sha256": "495e587cfb37ff525a47d2efda3442d6d55efe8f6a2a1d62ece8f6e0d788bc42",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-44104-1111-00083",
+    "sha256": "0f24f16b002a916585986c771477f3d29d19f8d1d1e51bc96320066a4b4ecc8a",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-45105-1111-00084",
+    "sha256": "99e04b4bb13bd805e121c6d1dbc67f3009bf4a6b185415076a5bec91abbbee32",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-45200-1111-00092",
+    "sha256": "7969df0088e4e4c282ec8caf41643b183a175d7a00fd679e7de0d233b511af84",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-46106-1111-00085",
+    "sha256": "fc97108b9055781d7ac4e4f54f622188e7872f3409434789fd70a3cea9951a61",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-46201-1111-00093",
+    "sha256": "bb5a7f50292a7d2e4c33b978a382d1becf78ac8f1e8e81ded38697e470f1116d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-47107-1111-00086",
+    "sha256": "d8982ee15971d28aacc11267fddb0e2e8d6b7c2fadec6a46ce1bdd8d9ac4385c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-47202-1111-00094",
+    "sha256": "9452f909b8dcfe7cae92ae28a9b745af2957c600463386408269eb0ee206451f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-48108-1111-00087",
+    "sha256": "bf27770386f2282042e1eac1c6879ccbd96049a77e6214a2257f5043f101e4e1",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-48203-1111-00095",
+    "sha256": "f373ce070ea6a2ef514f9f84f52d28af347c5bba49e167c1028a013298a79ce2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-49109-1111-00088",
+    "sha256": "7049bf759d3f32d1e3b4f82b0e7499908568ac1dd3d8eaefc65670315a2a79d2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-49204-1111-00096",
+    "sha256": "faadf8a8d4e2285ce1a63d6b4f9814d00d00dcb88048de292b1bc473f6edaf6c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-50110-1111-00089",
+    "sha256": "1388f4dd6197655eef92a2f456ee1b58ad3394d381b61c852437d3daa0c18bf9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-50205-1111-00097",
+    "sha256": "fa260325ff27ef0189b86b4cbb475e77369079a3f047ea930978726c3cb64c98",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-50300-1111-00105",
+    "sha256": "34b77232d8ed7705f9f396c99bcdd7ae8a1ea2e15d8af251220ee94b3a481c53",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-51111-1111-00090",
+    "sha256": "fbbd3106981f0ddbf67e138308f0bf6ae7b41b238c3aa9fedd287e0c8a893ef4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-51206-1111-00098",
+    "sha256": "1f8cf77393d0496f65c50e07d377efb2f64e3c0bedc656fdff871d82d2e54da2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-51301-1111-00106",
+    "sha256": "7094d1ea57d1b2db3cb17941d629d0936284183ae15715df3243eaa2ed4d24bd",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-52112-1111-00091",
+    "sha256": "43f3958ada832ee649ec25a4b089d1d6c21de99a01a0b9b06d9e01cf6ec6648f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-52207-1111-00099",
+    "sha256": "4b66bf147afdcfe86f35e668ead334a442fec0d304e3a8774c32bb9025f76b3b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-52302-1111-00107",
+    "sha256": "1f8749f32af8a2ea94fc7e3db27c98de34ca257beac045adc94d72bce200f52d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-53208-1111-00100",
+    "sha256": "0115648afbf2749dcf1041432c77115b1bb120f1eadbc5bf5b71678225bfc5b8",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-53303-1111-00108",
+    "sha256": "3de1b1acd1090458b810e5b2771c700086e7eb64224ce718548b79556f2fbafa",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-54209-1111-00101",
+    "sha256": "e9acdd4fb6337d12663fe0532778d3b0f58e3e4c051e03933de6f3519923eea2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-54304-1111-00109",
+    "sha256": "0251e07c3f62c7a410c54dce41c6f847b22ed4ebc93613b4c309f224f9c3c687",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-55210-1111-00102",
+    "sha256": "b9beeac88ae49082caec85057a2e2d12b09417fcb6615e47677b5b2c615002f9",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-55305-1111-00110",
+    "sha256": "c9424b5c523412ed1d49c07c867cce5d7dc9f08f6a3b12fd2d0546a711d57240",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-55400-1111-00118",
+    "sha256": "2c731d913b6234e85291670d827d361a436fa353256ec1627dc0a06df4cd4475",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-56211-1111-00103",
+    "sha256": "99119467ec7814635b0742588d24c5b9bf7edf01c114ae2a0092036e4532f8aa",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-56306-1111-00111",
+    "sha256": "fea4c37badb7bfae79cca68ba9d70a879897c37cd46d669f073f6698a1ae2690",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-56401-1111-00119",
+    "sha256": "45cd32c81384616f53d89f8266057a1385d5b1b234dc34800f0d7bd4adbf96bb",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-57212-1111-00104",
+    "sha256": "4649155e763551329ec225d024d97ecb07abb01bded83a8722ac0ed43cdb3e9c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-57307-1111-00112",
+    "sha256": "c43aa976898eec0e06e62c48e0a6aad0c12c51437fda2e03a882114271abd90b",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-57402-1111-00120",
+    "sha256": "f2a61983a7f6995f8f6262d373d6a635d5c177667f1345e97dc7780118cfa892",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-58308-1111-00113",
+    "sha256": "d374158d922cd67cc314b0654381251fda7bc069dea2815ca837ae91fe9ada78",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-58403-1111-00121",
+    "sha256": "4c7af623a262d3866430f2d579957bf9c5ca4d0fc4b7dbb3c523127c5807bc89",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-59309-1111-00114",
+    "sha256": "a48dafe0bcf043f1c0f58ad9d37e473fa3ddea167297af9d12f274dcd09100c2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-59404-1111-00122",
+    "sha256": "f315a15dc65c65155bd2225a1064b223037cdc2fcf40743be458771b9d40689f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-59500-1111-00131",
+    "sha256": "a3d80ce66b97a608263b1ba496999c70f83f2b283178da5f8ecd7cec87c4e117",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-60310-1111-00115",
+    "sha256": "fc79b1f0fda3f271bd44836eefa8f7fe2cb712a03d87c6d5b7ace8ebf612f1db",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-60405-1111-00123",
+    "sha256": "ab5bce8fab6ed62e5a3d7f497bf9e531ab4d626438ce102c87e5273033b5a1a7",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-60501-1111-00132",
+    "sha256": "e0d50badf512245467509fb8249210cf4cc7dfba9291d00eacb34559ac8fa3a7",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-61311-1111-00116",
+    "sha256": "2177e2876eac5d03bd4205a9d23b7366ac69b254be7deda93115faee9e4898d7",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-61406-1111-00124",
+    "sha256": "16a14066a91028b49578e46280485ffecabc6271e74ac8ffa1f464a3a0c2bacb",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-61502-1111-00133",
+    "sha256": "93144d3257bd5aa3587b9cf9c39def676c40191060afbaf0ca08f3dc765b7e64",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-62312-1111-00117",
+    "sha256": "27d154eeef58620c81b132a601bbfe46a534fef90192aa9e6caa247aed9881e6",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-62407-1111-00125",
+    "sha256": "05e7560645db4054506b8c0062fbc47ae3b56d6ce26f8136fc3cbff3c7dccfae",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-62503-1111-00134",
+    "sha256": "04920ab9017368600cc9f406ed80b38404dc9b2b97a7b0121d240172aa7ec390",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-63408-1111-00126",
+    "sha256": "e598bd27d8288e00601d3c76cb59704a7cda6f319e4a2410de9616297601afb4",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-63504-1111-00135",
+    "sha256": "ad4d7a5a65f262b43d8d1ebacdf84a73f897cc63d10c0d5bbe01383edbb47bd2",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-64409-1111-00127",
+    "sha256": "73fce663b59f63ceaf6a6f33c12be8021d5b14bdb814eefa3c9b34de7d46567f",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-64505-1111-00136",
+    "sha256": "b002d51df2cfb68e5a64ab7ccd4e6e58c6c1e5ce68368147fe25142fb8447cf5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-64600-1111-00144",
+    "sha256": "1036b51fc1f64b12174a24f72bf533e4f2e85473b4e183561bffa8fa0b3718c5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-65410-1111-00128",
+    "sha256": "f4cdde4c428764db9996d8bdcf077715c628691d3f19a9db936611bf52753fbb",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-65506-1111-00137",
+    "sha256": "467fefc39ee2a8ac81d30109160b85762e113637d131e2e632181d38fa9b6949",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-65601-1111-00145",
+    "sha256": "11a430790050be45a51c1377e55e12692aece728d879cfbde1da01dca82d706c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-66411-1111-00129",
+    "sha256": "179cf90ed3c93f329f1bfeba086551764aea1b13d8acc13a128f3139fefbd251",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-66507-1111-00138",
+    "sha256": "8c9872f40fe1679846c5c7efd1b70a9166bf2edfd12b6584d5ed190691eb7c6d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-66602-1111-00146",
+    "sha256": "23777cb2055ef1a5bc36a61b5704d224d9e89d9a2bf59ec559c337a70d9cb973",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-67412-1111-00130",
+    "sha256": "37770d2992d5a605b508864264b2bd23218b883709d16fac074dab4fea12140c",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-67508-1111-00139",
+    "sha256": "ccdc5d873adfcd3053943e917bba3b4147a178ac9f6baadb2e7b75320093375d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-67603-1111-00147",
+    "sha256": "d89ed99e451484ae991bc5278b7cc52fd87dd7fdc104e1ae9b56d11abb002714",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-68509-1111-00140",
+    "sha256": "205f1dea702ccb5da7b48e4af5a61476aab54596a15b52e978b3765c8c4dc483",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-68604-1111-00148",
+    "sha256": "700784493690d42de5534f10888f1481b691be9b6ffc34ae0cae15b3d86212a0",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-69510-1111-00141",
+    "sha256": "9442dc083661cbf8c8f9f02e758070db4d3510bd87b14a58ec3a9035dc7372d1",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-69605-1111-00149",
+    "sha256": "5e39099c1b2ab01894e32cf42068edeb947eb122a8940f2495a92b3a9dc10583",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-70511-1111-00142",
+    "sha256": "6f50dfce26a40423088f59aec8e09fc17ba28e2ff08222ff002d40d517339d81",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-70606-1111-00150",
+    "sha256": "aba176cbe28083fc26b947f31ec0a5b82b4c3f86c41557636cabe39f2294ca26",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-71512-1111-00143",
+    "sha256": "73ae8d867a623cbbcfa94352f1d80b5f4de9e542bd0769e3aefb280a7caa84dd",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-71607-1111-00151",
+    "sha256": "c5e7de7c316f923d79a6ac3dfef5330f66f24854d55aa5dbd5e132e05d0c7be5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-72608-1111-00152",
+    "sha256": "59a84356d27f28aad8e130984c3994f1cb013b6612f1aa9d8121eba359d78338",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-73609-1111-00153",
+    "sha256": "149aeea80f94ba83085ee8f67f493408e15e339c9b3bbf545b76a307556d87a5",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-74610-1111-00154",
+    "sha256": "903026f20ae4225924c78c6c1f85295287c3ca35e4ae122f85bf86381c21e748",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-75611-1111-00155",
+    "sha256": "d50fe2ef161e97a8aee2b079f549e978aacbb380d131c8906406fc9851a1629d",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  },
+  {
+    "clip": "Ibanez Power Strat Clean Neck HU/G53-76612-1111-00156",
+    "sha256": "ff98809994206d31e099b159d37377511925d7dc149ecebb9755e02e6503e0cf",
+    "stats": {
+      "clips": 1,
+      "frames": 10,
+      "named_majority": 0,
+      "power": 0,
+      "probable": 0,
+      "reported": 0
+    },
+    "type": "single"
+  }
+]

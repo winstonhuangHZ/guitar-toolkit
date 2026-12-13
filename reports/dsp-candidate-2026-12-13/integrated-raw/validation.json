@@ -1,0 +1,60 @@
+{
+  "adjacent": 10185,
+  "adjacent_named": 6833,
+  "adjacent_named_triples": 5753,
+  "all": {
+    "evidence": {
+      "insufficientEvidence": 2030,
+      "noSignal": 368,
+      "probable": 4997,
+      "tentative": 3233
+    },
+    "exact": 4603,
+    "frames": 10628,
+    "probable_exact": 3575,
+    "reported": 8230,
+    "root": 6387,
+    "same_root_power_error": 746,
+    "segments": 443
+  },
+  "blank_switch": 2255,
+  "complete": {
+    "evidence": {
+      "insufficientEvidence": 135,
+      "probable": 2206,
+      "tentative": 751
+    },
+    "exact": 2404,
+    "frames": 3092,
+    "probable_exact": 2024,
+    "reported": 2957,
+    "root": 2750,
+    "same_root_power_error": 136,
+    "segments": 219
+  },
+  "first_hit_by_200ms": 62,
+  "isolated_wrong_name": 1138,
+  "label_switch": 2828,
+  "locked_by_350ms": 48,
+  "locked_by_700ms": 133,
+  "non_power": 10147,
+  "old_label_after_250ms": 1,
+  "power": {
+    "evidence": {
+      "insufficientEvidence": 102,
+      "probable": 259,
+      "tentative": 120
+    },
+    "exact": 236,
+    "frames": 481,
+    "probable_exact": 186,
+    "reported": 379,
+    "root": 282,
+    "same_root_power_error": 0,
+    "segments": 13
+  },
+  "predicted_power": 1062,
+  "transitions": 296,
+  "wrong_power_any_root": 825,
+  "wrong_probable": 1422
+}
