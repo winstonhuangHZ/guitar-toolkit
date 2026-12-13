@@ -25,6 +25,7 @@ private func cents(_ measured: Double?, from target: Double) -> Double {
 func runPitchDetectorChecks(_ runner: CheckRunner) {
     runner.group("Pitch detector")
     checkRingingOctave(runner)
+    checkHarmonicClutter(runner)
 
     // MARK: Tuning accuracy
 
@@ -320,5 +321,47 @@ private func checkRingingOctave(_ runner: CheckRunner) {
         runner.near(third.frequency ?? 0, 110, accuracy: 1, "odd overtone supports a real weak lower string")
         let newNote = tracker.process(frame(0.075, 0.035), sampleRate: rate, time: 0.20, detector: &detector)
         runner.near(newNote.frequency ?? 0, 110, accuracy: 1, "new lower onset accepted immediately")
+    }
+}
+
+/// A near-octave sinusoid can create a stronger NSDF peak at twice the
+/// period. Distinguish an off-grid component from a coherent low root.
+private func checkHarmonicClutter(_ runner: CheckRunner) {
+    let silence = [Float](repeating: 0, count: 4096)
+    for rate in [44_100.0, 48_000.0] {
+        for hz in [196.8, 276.3] {
+            for stiffness in [0.0, 0.00024] {
+                var signal = silence
+                for partial in 1...6 {
+                    let k = Double(partial)
+                    let stretch = sqrt((1 + stiffness * k * k) / (1 + stiffness))
+                    let tone = CheckSignals.sine(
+                        frequency: hz * k * stretch, sampleRate: rate, count: 4096,
+                        amplitude: 0.2 / k, phase: 1.37 * k
+                    )
+                    signal = CheckSignals.mix(signal, tone)
+                }
+                for offset in [-90.0, 0, 90] {
+                    let pedal = CheckSignals.sine(
+                        frequency: 0.5 * hz * CheckSignals.ratio(forCents: offset),
+                        sampleRate: rate, count: 4096, amplitude: 0.094
+                    )
+                    var detector = PitchDetector()
+                    var tracker = CalibratedPitchTracker()
+                    let reading = tracker.process(
+                        CheckSignals.mix(signal, pedal), sampleRate: rate, time: 0, detector: &detector
+                    )
+                    let target = offset == 0 ? hz / 2 : hz
+                    runner.less(abs(cents(reading.frequency, from: target)), 5,
+                                "coherent grid at \(target) Hz, lower component offset \(offset) cents")
+                    runner.expect(!reading.isHeld, "use a measured peak, not an artificial hold")
+                    let held = tracker.process(silence, sampleRate: rate, time: 0.05, detector: &detector)
+                    runner.expect(held.isHeld && held.frequency == reading.frequency, "hold actual displayed note")
+                    tracker.resetPitch()
+                    let reset = tracker.process(silence, sampleRate: rate, time: 0.1, detector: &detector)
+                    runner.isNil(reset.frequency, "reset discards even a corrected hold")
+                }
+            }
+        }
     }
 }

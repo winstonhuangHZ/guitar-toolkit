@@ -111,6 +111,23 @@ public struct PitchDetector: Sendable {
         return (hz, Double(nsdf[i]))
     }
 
+    /// Compare an independently measured half-lag against the current
+    /// candidate, without inventing a peak or relaxing the clarity gate.
+    func harmonicallySupportedUpper(
+        for analysis: PitchAnalysis, sampleRate: Double
+    ) -> (hz: Double, clarity: Double)? {
+        guard let lag = analysis.lag, analysis.clarity < 0.995,
+              let upper = peaks.first(where: {
+                  abs(Double(2 * $0.index) - lag) <= max(3, lag / 35)
+                      && $0.value >= Float(max(0.6, configuration.minimumClarity))
+              }), PitchHarmonicConsistency.favoursUpper(window, lowerLag: lag) else { return nil }
+        let minLag = max(2, Int(sampleRate / configuration.maxFrequency))
+        let period = parabolicLag(around: upper.index, minLag: minLag, maxLag: nsdf.count - 1)
+        let hz = sampleRate / period
+        guard hz >= configuration.minFrequency, hz <= configuration.maxFrequency else { return nil }
+        return (hz, Double(upper.value))
+    }
+
     // MARK: - Window preparation
 
     private mutating func prepareWindow(samples: [Float], start: Int, size: Int) {

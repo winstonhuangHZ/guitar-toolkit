@@ -7,6 +7,7 @@ public struct CalibratedPitchTracker: Sendable {
     public private(set) var inputGain: Double = 1
     public private(set) var stabilizer = PitchStabilizer()
     private var octaveContinuity = PitchOctaveContinuity()
+    private var correctedHold: Double?
     private var quietFrames: [Double] = []
     private var candidate: (hz: Double, first: TimeInterval, last: TimeInterval, count: Int)?
 
@@ -16,6 +17,7 @@ public struct CalibratedPitchTracker: Sendable {
 
     public mutating func reset() {
         stabilizer.reset()
+        correctedHold = nil
         octaveContinuity = PitchOctaveContinuity()
         noiseFloor.reset()
         inputGain = 1
@@ -25,6 +27,7 @@ public struct CalibratedPitchTracker: Sendable {
 
     public mutating func resetPitch() {
         stabilizer.reset()
+        correctedHold = nil
         octaveContinuity = PitchOctaveContinuity()
         candidate = nil
     }
@@ -56,7 +59,22 @@ public struct CalibratedPitchTracker: Sendable {
             candidate = nil
         }
         let stable = stabilizer.process(analysis, at: time)
-        return octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        var pitch = octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        // Resolve ambiguity after tracking so the alternate cannot alter
+        // the raw observation or the gain/retention gates of later frames.
+        if pitch.isHeld, pitch.frequency != nil {
+            if let correctedHold { pitch.frequency = correctedHold }
+            return pitch
+        }
+        correctedHold = nil
+        if let hz = pitch.frequency, let raw = analysis.frequency,
+           abs(NoteMath.cents(from: raw, to: hz)) <= 50,
+           let upper = detector.harmonicallySupportedUpper(for: analysis, sampleRate: sampleRate) {
+            pitch.frequency = upper.hz
+            pitch.clarity = upper.clarity
+            correctedHold = upper.hz
+        }
+        return pitch
     }
 
     private mutating func confirmQuietPitch(_ hz: Double, clarity: Double, at time: TimeInterval) -> Bool {
