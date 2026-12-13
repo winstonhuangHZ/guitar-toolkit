@@ -8,7 +8,7 @@ Bitcoin 地址：`bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs`
 
 [使用 Bitcoin 钱包打赏](bitcoin:bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs)
 
-### Lightning 打赏
+### Lightning
 
 Lightning 地址：`differentash6562@cake.cash`
 
