@@ -152,10 +152,10 @@ public struct MetronomeView: View {
             Slider(
                 value: Binding(
                     get: { controller.metronomeTempo },
-                    set: { controller.setMetronomeTempo($0) }
+                    // Rounding keeps 1 BPM increments without creating a native tick mark per value.
+                    set: { controller.setMetronomeTempo($0.rounded()) }
                 ),
-                in: MetronomePattern.minimumTempo...MetronomePattern.maximumTempo,
-                step: 1
+                in: MetronomePattern.minimumTempo...MetronomePattern.maximumTempo
             )
             .tint(TunerTheme.accent)
             .accessibilityLabel(ToolkitStrings.text("Tempo"))
