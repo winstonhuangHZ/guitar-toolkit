@@ -21,18 +21,34 @@ app="build/Guitar Toolkit.app"
 binary="$app/Contents/MacOS/GuitarTuner"
 plist="$app/Contents/Info.plist"
 res="$app/Contents/Resources"
-test -x "$binary"
-[[ "$(lipo -archs "$binary")" == "$arch" ]]
-test -f "$res/AppIcon.icns"
-test -d "$res/GuitarTuner_GuitarTunerUI.bundle"
+require_file() {
+  [[ -f "$1" ]] || { echo "Missing required package file: $1" >&2; exit 1; }
+}
+require_file "$binary"
+actual_arch="$(lipo -archs "$binary")"
+[[ "$actual_arch" == "$arch" ]] || { echo "Expected $arch, got $actual_arch" >&2; exit 1; }
+require_file "$res/AppIcon.icns"
+ui_bundle="$res/GuitarTuner_GuitarTunerUI.bundle"
+ui_resources=""
+for candidate in "$ui_bundle/Contents/Resources" "$ui_bundle" "$ui_bundle/Resources"; do
+  if [[ -f "$candidate/en.lproj/Localizable.strings" ]]; then
+    ui_resources="$candidate"
+    break
+  fi
+done
+if [[ -z "$ui_resources" ]]; then
+  echo "Cannot locate SwiftPM UI resources in $ui_bundle" >&2
+  find "$res" -maxdepth 5 -print >&2
+  exit 1
+fi
 mkdir -p "$res/Licences"
 cp LICENSE "$res/Licences/Guitar-Toolkit-MIT.txt"
 cp ThirdParty/README.md "$res/Licences/Third-Party-Notices.md"
 cp ThirdParty/chords-db/LICENSE "$res/Licences/chords-db-LICENSE.txt"
 cp ThirdParty/dadabe/LICENSE "$res/Licences/dadabe-LICENSE.txt"
 for language in en zh-Hans; do
-  test -f "$res/$language.lproj/InfoPlist.strings"
-  test -f "$res/GuitarTuner_GuitarTunerUI.bundle/Contents/Resources/$language.lproj/Localizable.strings"
+  require_file "$res/$language.lproj/InfoPlist.strings"
+  require_file "$ui_resources/$language.lproj/Localizable.strings"
 done
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${tag#v}" "$plist"
