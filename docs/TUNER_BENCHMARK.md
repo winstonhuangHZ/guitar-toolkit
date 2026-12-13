@@ -2,6 +2,19 @@
 
 **Tested build:** [v0.9.0](https://github.com/winstonhuangHZ/guitar_tuner/releases/tag/v0.9.0), commit [`9a1c23b`](https://github.com/winstonhuangHZ/guitar_tuner/commit/9a1c23bdf94ab4940780dded6a8f77a468053c66). **Baseline:** September 25, 2026 development snapshot [`255e1a2`](https://github.com/winstonhuangHZ/guitar_tuner/commit/255e1a26846f16a5e9cfaf150d92c0ed575e432e). The baseline is identified by commit, not a release version. The paired comparison covers the tuner only.
 
+## v0.10.1 acoustic octave tracking
+
+![Two acoustic benchmarks: reserved GuitarSet near-octave errors and wrong held octaves in a controlled decay test.](../assets/benchmarks/v0.10.1-acoustic.svg)
+
+| Offline comparison | Reference | Intermediate | Revised |
+| --- | ---: | ---: | ---: |
+| GuitarSet 04–05 near-octave frames, 10,096 eligible | 126 (v0.10.0) | 104 (integration) | **81** (Revised Multi-source, before hold fix) |
+| Wrong held octave frames within 200 ms of a correct reading, 108 generated decay clips | 44 (Revised Multi-source, before hold fix) | — | **0** (v0.10.1 held-output fix) |
+
+- **Recorded acoustic guitar:** The octave criterion is within 50¢ of either one-octave error on a fresh reading. GuitarSet players 04–05 are from the same dataset and have appeared in earlier reports; they are not a fresh external holdout. The 81 count comes from the frozen experiment `94a5041`, not a rerun of every GuitarSet clip on the packaged build. The comparator revisions are v0.10.0 `83f2309` and integration candidate `e01d087`. [Paired counts, stage ledger and exact hashes](https://github.com/winstonhuangHZ/guitar_tuner/tree/b107677be46633a4a04bea6797d2367ecf2248fb/reports/acoustic-six-way).
+- **Held-output fix:** The 44 affected readings came from 12 of 36 upper-note clips. The fix `5540c3a` eliminated those holds and kept all 266 fresh corrections. In a separate 108-clip paired check it corrected 93 held frames without any newly wrong holds, changing no fresh/blank rows. The 240-case switch suite and recorded acoustic-pluck outputs were unchanged. [Raw replays and checks](../reports/acoustic-revised-hold/HOLD-FIX.md).
+- **What remains:** The fresh weak-fundamental stress case still produces false octave readings; the independent percussion sample also produced pitch reports on unpitched hits. None of the plotted results tests the app's live microphone path. [Finalist comparison](https://github.com/winstonhuangHZ/guitar_tuner/tree/f45bc80befaff75d2844dc8f85b161b2bfe7f4e7/reports/acoustic-finalists).
+
 ## v0.10.0 release comparison
 
 v0.10.0 uses the DSP from the refined candidate (`86d0b33b3e0a5ee5cf34a5907716a95d14114d01`). September and v0.9.0 refer to the exact revisions above. This section is separate from the original v0.9.0 report below.

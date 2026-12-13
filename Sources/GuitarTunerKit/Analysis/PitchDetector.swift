@@ -90,6 +90,27 @@ public struct PitchDetector: Sendable {
         return analysis
     }
 
+    /// Read an independently measured shorter period from this frame. This
+    /// does not change the raw detector's chosen lag or its acquisition gate.
+    func upperPeriod(near lag: Double, sampleRate: Double) -> (hz: Double, clarity: Double)? {
+        let minLag = max(2, Int(sampleRate / configuration.maxFrequency))
+        let maxLag = nsdf.count - 1
+        let centre = Int(lag.rounded())
+        let radius = max(2, centre / 40)
+        let start = max(centre - radius, minLag + 1)
+        let end = min(centre + radius, maxLag - 1)
+        guard start <= end else { return nil }
+        var i = start
+        for j in start...end where nsdf[j] > nsdf[i] { i = j }
+        guard nsdf[i] >= Float(max(0.6, configuration.minimumClarity)),
+              nsdf[i] > nsdf[i - 1], nsdf[i] > nsdf[i + 1] else { return nil }
+        let period = parabolicLag(around: i, minLag: minLag, maxLag: maxLag)
+        let hz = sampleRate / period
+        guard hz >= configuration.minFrequency, hz <= configuration.maxFrequency,
+              !PitchOctaveContinuity.hasOddOvertones(window, period: lag * 2) else { return nil }
+        return (hz, Double(nsdf[i]))
+    }
+
     // MARK: - Window preparation
 
     private mutating func prepareWindow(samples: [Float], start: Int, size: Int) {
@@ -250,7 +271,7 @@ public struct PitchDetector: Sendable {
         let tolerance = max(2, twice / 50)
         if twice <= maxLag + tolerance, tallest.value - first.value >= minimumGain,
            let longer = peaks.first(where: {
-               abs($0.index - twice) <= tolerance && $0.value >= strongRepeat
+               abs($0.index - twice) <= tolerance && $0.value >= 0.90
            }), longer.value - first.value >= minimumGain {
             // Integer-lag quantisation can depress a narrow first peak. Compare
             // against its interpolated height, without changing the returned lag.
@@ -258,7 +279,13 @@ public struct PitchDetector: Sendable {
             let slope = nsdf[i + 1] - nsdf[i - 1]
             let curvature = 2 * nsdf[i] - nsdf[i - 1] - nsdf[i + 1]
             if curvature > 0, longer.value - first.value >= minimumGain + slope * slope / (8 * curvature) {
-                return longer
+                // Near-perfect repeats retain their fast path. On acoustic
+                // input a weaker repeat also needs independent spectral support.
+                if longer.value >= strongRepeat || OddPartialEvidence.supports(
+                    window, lag: parabolicLag(around: longer.index, minLag: minLag, maxLag: maxLag)
+                ) {
+                    return longer
+                }
             }
         }
         return first

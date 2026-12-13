@@ -32,6 +32,7 @@ private func unclear(rms: Double = 0.05) -> PitchAnalysis {
 func runPitchStabilizerChecks(_ runner: CheckRunner) {
     runner.group("Pitch stabilizer")
     checkAmbiguousSwitches(runner)
+    checkNearbyTransitions(runner)
 
     // A single wild frame must not move the needle.
     var stabilizer = PitchStabilizer()
@@ -125,5 +126,42 @@ private func checkAmbiguousSwitches(_ runner: CheckRunner) {
         let live = switched.process(change, at: 0.25)
         runner.expect(!live.isHeld, "new noisy string accepted immediately")
         runner.near(live.frequency ?? 0, lower, accuracy: 1, "new string wins over history")
+    }
+}
+
+/// Neighbouring frets fall below the immediate string-switch threshold. Require
+/// a pair of measurements, not a prior held value or two unrelated outliers.
+private func checkNearbyTransitions(_ runner: CheckRunner) {
+    var settled = PitchStabilizer()
+    for i in 0..<5 { _ = settled.process(pitched(220), at: 0.05 * Double(i)) }
+    for semitones in [-2, -1, 1, 2] {
+        let hz = 220 * pow(2, Double(semitones) / 12)
+        var tracker = settled
+        let first = tracker.process(pitched(hz), at: 0.25)
+        runner.equal(first.frequency, 220, "one outlier is not a fret change")
+        runner.equal(first.rawFrequency, hz, "retain first observation")
+        let nextHz = hz * 1.001
+        let second = tracker.process(pitched(nextHz), at: 0.3)
+        runner.near(second.frequency ?? 0, (hz + nextHz) * 0.5, accuracy: 1e-8,
+                    "second agreeing frame confirms a nearby fret")
+        runner.equal(second.rawFrequency, nextHz, "corroboration preserves raw Hz")
+        let held = tracker.process(gatedAnalysis(), at: 0.35)
+        runner.expect(held.isHeld && held.frequency == second.frequency, "hold the confirmed pair")
+    }
+    var candidate = settled
+    _ = candidate.process(pitched(247), at: 0.25)
+    for (analysis, time) in [(pitched(233), 0.30), (pitched(247, clarity: 0.4), 0.30),
+                             (pitched(247), 0.25), (pitched(247), 0.40)] {
+        var isolated = candidate
+        runner.equal(isolated.process(analysis, at: time).frequency, 220,
+                     "no rebase across disagreement, poor clarity, duplicate or gap")
+    }
+    _ = candidate.process(gatedAnalysis(), at: 0.28)
+    runner.equal(candidate.process(pitched(247), at: 0.30).frequency, 220,
+                 "no confirmation across a held observation")
+    for hz in [110.0, 440.0] {
+        var fast = settled
+        runner.equal(fast.process(pitched(hz), at: 0.25).frequency, hz,
+                     "a clear real octave change is immediate")
     }
 }
