@@ -1,0 +1,108 @@
+name: macOS Beta Release
+
+on:
+  push:
+    branches: ['release/v0.*']
+    tags: ['v0.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-beta-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Package macOS (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check toolkit
+        run: |
+          swift --version
+          swift run -c release GuitarTunerChecks
+          python3 Scripts/check-localizations.py
+      - name: Build and verify archive
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          version=${REF_NAME##*/}
+          if [[ ! "$version" =~ ^v0\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_TYPE" == branch ]]; then
+            version=v0.0.0
+          fi
+          bash Scripts/package-macos-release.sh "$version" "$EXPECTED_ARCH"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: guitar-toolkit-macos-${{ matrix.arch }}
+          path: build/release/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish checksummed beta
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: guitar-toolkit-macos-*
+          path: release
+          merge-multiple: true
+      - name: Verify tag and prepare SHA-256 manifest
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v0\.[0-9]+\.[0-9]+$ ]]
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .status)
+          [[ "$status" == ahead || "$status" == identical ]] || { echo "Release commit is not on main" >&2; exit 1; }
+          arm="Guitar-Toolkit-$TAG-macos-arm64.zip"
+          intel="Guitar-Toolkit-$TAG-macos-x86_64.zip"
+          test -s "$arm"
+          test -s "$intel"
+          sha256sum "$arm" "$intel" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish GitHub prerelease
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'NOTES'
+          Guitar Toolkit is a native tuner and practice workbench. This is a beta for macOS 14 and later.
+          It includes chromatic and string tuning, a tuning library, chord and fretboard tools, a metronome, and practice games.
+
+          - Apple Silicon: choose the `macos-arm64.zip` download.
+          - Intel: choose the `macos-x86_64.zip` download.
+          - Verify the download with `shasum -a 256 <downloaded-zip>`; compare with `SHA256SUMS.txt`.
+          - These builds are ad-hoc signed, not Developer ID signed or notarised. macOS may block the downloaded app; building from source is an alternative.
+          - iOS is source-only for this release. Live microphone behaviour depends on the device and input route.
+          NOTES
+          gh release create "$TAG" \
+            "Guitar-Toolkit-$TAG-macos-arm64.zip" \
+            "Guitar-Toolkit-$TAG-macos-x86_64.zip" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
+            --title "Guitar Toolkit $TAG Beta" --notes-file release-notes.md
