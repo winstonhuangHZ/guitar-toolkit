@@ -96,6 +96,20 @@ The interface has system, light and dark appearance options, with English and Si
 
 Microphone input is analysed in memory using AVAudioEngine and an on-device Swift signal-processing pipeline. The app does not save raw audio. Settings, tuning history and practice summaries are stored locally; recording practice summaries is optional. Listening-only exercises can be used without giving the app microphone access.
 
+## Tuner accuracy and chord recognition
+
+**Sub-cent pitch estimation accuracy under controlled signal conditions.** In the v0.9.0 benchmark, every fresh raw estimate on settled, clean generated plucks was within **0.05 cents** of the known frequency (2,184 frames). This is a digital replay result, not a microphone accuracy claim.
+
+With **real acoustic guitar recordings**, replayed offline:
+
+| Test | v0.9.0 result |
+| --- | --- |
+| GuitarSet: sustained single notes | **87.7%** of eligible frames within half a semitone; **46.3%** within 5 cents of the annotated pitch contour |
+| GADA: 8 isolated strums | Correct chord root and quality on **69.6%** of frames; correct on a majority of frames in **6 of 8** clips |
+| GuitarSet: continuous accompaniment | **15.7%** exact chord matches overall; **30.5%** when the complete annotated major or minor triad was sounding |
+
+These tests use different material and scoring rules. Chord recognition is more useful on isolated strums than in continuous playing. See the [technical benchmark](docs/TUNER_BENCHMARK.md) for the September comparison, coverage and outliers.
+
 ## Development
 
 | Area | Where to start |
