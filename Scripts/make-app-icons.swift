@@ -166,15 +166,40 @@ func drawGuitar(in context: CGContext, palette: IconPalette, pixels: Int) {
 }
 
 func drawSignal(in context: CGContext, palette: IconPalette, pixels: Int) {
+    let heights: [CGFloat]
+    let thickness: CGFloat
+    let xRange: ClosedRange<CGFloat>
+    let centerY: CGFloat
+    switch pixels {
+    case ...16:
+        // Align the narrow bars to physical pixel centers at Dock sizes.
+        heights = [97, 186, 117]
+        thickness = 58
+        xRange = 544...800
+        centerY = 480
+    case 17...32:
+        heights = [65, 111, 210, 148, 83]
+        thickness = 32
+        xRange = 560...816
+        centerY = 464
+    default:
+        heights = [46, 89, 156, 214, 119, 151, 66]
+        thickness = 24
+        xRange = 548...826
+        centerY = 449
+    }
+
+    let spacing = (xRange.upperBound - xRange.lowerBound) / CGFloat(heights.count - 1)
     context.saveGState()
     context.setStrokeColor(palette.signal)
-    context.setLineWidth(pixels <= 32 ? 34 : 22)
+    context.setLineWidth(thickness)
     context.setLineCap(.round)
-    context.setLineJoin(.round)
-    context.addLines(between: [
-        CGPoint(x: 524, y: 445), CGPoint(x: 591, y: 445), CGPoint(x: 635, y: 537),
-        CGPoint(x: 689, y: 340), CGPoint(x: 741, y: 463), CGPoint(x: 847, y: 463),
-    ])
+    for (index, height) in heights.enumerated() {
+        let x = xRange.lowerBound + CGFloat(index) * spacing
+        let half = (height - thickness) / 2
+        context.move(to: CGPoint(x: x, y: centerY - half))
+        context.addLine(to: CGPoint(x: x, y: centerY + half))
+    }
     context.strokePath()
     context.restoreGState()
 }

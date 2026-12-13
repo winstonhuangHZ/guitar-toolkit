@@ -104,6 +104,10 @@ func verifyMark(_ bitmap: Bitmap, name: String) {
     expect(signalWidth >= bitmap.width / 4 && signalHeight >= bitmap.height / 10
            && (signal.map(\.x).min() ?? 0) >= bitmap.width / 2 - 1,
            "\(name) keeps a distinct green waveform to the right")
+    let columns = Set(signal.map(\.x))
+    let barCount = columns.filter { !columns.contains($0 - 1) }.count
+    let expectedBars = bitmap.width <= 16 ? 3 : bitmap.width <= 32 ? 5 : 7
+    expect(barCount == expectedBars, "\(name) keeps \(expectedBars) separate audio bars")
     let light = bitmap.pixel(x: bitmap.width / 4, yUp: bitmap.height * 3 / 4)
     expect(light.alpha == 255 && light.red > 235 && light.green > 235 && light.blue > 235,
            "\(name) has a white tile")
