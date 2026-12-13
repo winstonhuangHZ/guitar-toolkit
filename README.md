@@ -21,6 +21,26 @@ Microphone analysis runs on your device. No account required.</p>
   <a href="#development">Development</a>
 </p>
 
+<p align="center">
+  <a href="assets/screenshots/tuner-macos.png"><img src="assets/screenshots/tuner-macos.png" width="880" alt="Guitar Toolkit on macOS tuning the low E string, with pitch deviation in cents and string targets"></a>
+  <br><sub>Real-time chromatic tuning on macOS.</sub>
+</p>
+
+### More than a tuner
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="assets/screenshots/chord-practice-macos.png"><img src="assets/screenshots/chord-practice-macos.png" width="420" alt="Chord Practice showing an F-sharp major barre chord and note-by-note feedback controls"></a>
+      <br><strong>Chord Practice</strong>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="assets/screenshots/fretboard-macos.png"><img src="assets/screenshots/fretboard-macos.png" width="420" alt="Interactive fretboard showing the notes of A minor pentatonic across the first twelve frets"></a>
+      <br><strong>Interactive Fretboard</strong>
+    </td>
+  </tr>
+</table>
+
 ## Quick start
 
 **Build from source.** There’s no published installer yet. Build from the checkout rather than using the older bundle in `dist/`.
