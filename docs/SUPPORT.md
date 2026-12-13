@@ -20,6 +20,6 @@ If Guitar Toolkit is useful to you, you can support its development using either
 
 **Lightning address / 闪电网络地址：** `differentash6562@cake.cash`
 
-![Lightning QR code / 闪电网络收款二维码](../assets/lightning-support.png)
+<img src="../assets/lightning-support.png" width="192" alt="Lightning QR code / 闪电网络收款二维码">
 
 [Open Lightning wallet / 打开闪电网络钱包](lightning:lnurl1dp68gurn8ghj7cmpddjjucmpwd5z7tnhv4kxctttdehhwm30d3h82unvwqhkg6txvejhyetww3shx6pkx5mrysx58r5)
