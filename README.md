@@ -12,7 +12,7 @@ Microphone analysis runs on your device. No account required.</p>
 <p align="center">
   <a href="LICENSE"><img src="assets/badges/mit.svg" width="78" height="20" alt="Licence: MIT"></a>
   <a href="#quick-start"><img src="assets/badges/swift.svg" width="64" height="20" alt="Swift 6 required"></a>
-  <a href="docs/SUPPORT.md#bitcoin"><img src="assets/badges/bitcoin-support.svg" width="108" height="20" alt="Support via on-chain Bitcoin"></a>
+  <a href="docs/SUPPORT.md#bitcoin"><img src="assets/badges/bitcoin-support.svg" width="108" height="20" alt="Support via on-chain Bitcoin / 比特币链上支持"></a>
 </p>
 
 <p align="center">
@@ -103,4 +103,4 @@ Contributions are welcome. See the [product roadmap](docs/PRODUCT_ROADMAP.md) fo
 
 Guitar Toolkit’s original code and documentation are available under the [MIT License](LICENSE). See [third-party notices](ThirdParty/README.md) for community chord data and other acknowledgements. Repository licensing does not change the terms of external datasets.
 
-[Support development](docs/SUPPORT.md) · [![Support via Lightning](assets/badges/lightning.svg)](docs/SUPPORT.md#lightning)
+[Support development / 支持开发](docs/SUPPORT.md) · [![Support via Lightning / 闪电网络支持](assets/badges/lightning.svg)](docs/SUPPORT.md#lightning)

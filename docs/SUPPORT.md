@@ -1,19 +1,25 @@
-# Support Guitar Toolkit
+# Support Guitar Toolkit / 支持 Guitar Toolkit
 
-如果这个项目对您有帮助，欢迎自愿支持我的工作。
+If Guitar Toolkit is useful to you, you can support its development using either option below. Contributions are entirely optional.
 
-### Bitcoin
+如果 Guitar Toolkit 对你有帮助，欢迎通过下方任一方式支持项目开发。打赏完全自愿。
 
-![Bitcoin 打赏二维码](../assets/bitcoin-support.png)
+## Bitcoin
 
-Bitcoin 地址：`bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs`
+**On-chain Bitcoin / 比特币链上转账**
 
-[使用 Bitcoin 钱包打赏](bitcoin:bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs)
+![On-chain Bitcoin QR code / 比特币链上收款二维码](../assets/bitcoin-support.png)
 
-### Lightning
+**Bitcoin address / 比特币链上地址：** `bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs`
 
-Lightning 地址：`differentash6562@cake.cash`
+[Open Bitcoin wallet / 打开比特币钱包](bitcoin:bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs)
 
-![Lightning 打赏二维码](../assets/lightning-support.png)
+## Lightning
 
-[使用 Lightning 钱包打赏](lightning:lnurl1dp68gurn8ghj7cmpddjjucmpwd5z7tnhv4kxctttdehhwm30d3h82unvwqhkg6txvejhyetww3shx6pkx5mrysx58r5)
+**Bitcoin Lightning Network / 比特币闪电网络**
+
+**Lightning address / 闪电网络地址：** `differentash6562@cake.cash`
+
+![Lightning QR code / 闪电网络收款二维码](../assets/lightning-support.png)
+
+[Open Lightning wallet / 打开闪电网络钱包](lightning:lnurl1dp68gurn8ghj7cmpddjjucmpwd5z7tnhv4kxctttdehhwm30d3h82unvwqhkg6txvejhyetww3shx6pkx5mrysx58r5)
