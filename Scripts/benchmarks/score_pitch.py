@@ -24,13 +24,15 @@ import mido
 
 def extract_notes(data):
     midi = mido.MidiFile(file=io.BytesIO(data))
-    tempo_events = [(0, 500000)]
+    tempo_events = []
     for track in midi.tracks:
         tick = 0
         for msg in track:
             tick += msg.time
             if msg.type == 'set_tempo': tempo_events.append((tick, msg.tempo))
-    tempo_events.sort()
+    # Use the MIDI default only until the first event. Stable order matches
+    # mido.merge_tracks: the last event at a given tick wins (track, then message).
+    tempo_events.sort(key=lambda pair: pair[0])
     def to_seconds(tick):
         previous = 0; seconds = 0.0; tempo = 500000
         for at, new in tempo_events:

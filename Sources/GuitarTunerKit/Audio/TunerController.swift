@@ -352,7 +352,8 @@ public final class TunerController {
         let template = settings.progressionID.flatMap { ProgressionTemplate.template(id: $0) } ?? .popFour
         let key = settings.progressionKeyID.isEmpty ? .cMajor : (ProgressionKey.key(id: settings.progressionKeyID) ?? .cMajor)
         self.progressionKey = key
-        self.progression = template.resolve(in: key)
+        self.progression = template.resolve(in: key, tuning: selection.preset)
+        if progression.steps.isEmpty { self.customProgressionError = "No playable shape for this tuning." }
         self.trainer = ProgressionTrainer(progression: progression)
 
         pipeline.onFrame = { [weak self] frame in
@@ -696,7 +697,12 @@ public final class TunerController {
             completedStringIDs.removeAll()
             suggestedString = nil
         }
+        let capoChanged = selection.capoFret != storedSelection.capoFret
         storedSelection = selection
+        if presetChanged || capoChanged {
+            if isProgressionRunning { stopProgression(); stopMetronome() }
+            practiceTarget = nil
+        }
         if presetChanged {
             if let customProgression {
                 stopProgression()
@@ -705,6 +711,9 @@ public final class TunerController {
                 } catch {
                     customProgressionError = error.localizedDescription
                 }
+            } else {
+                let template = ProgressionTemplate.template(id: progression.templateID) ?? .popFour
+                setProgression(template.resolve(in: progressionKey, tuning: selection.preset))
             }
             lastStableTarget = nil
             history.removeAll(keepingCapacity: true)

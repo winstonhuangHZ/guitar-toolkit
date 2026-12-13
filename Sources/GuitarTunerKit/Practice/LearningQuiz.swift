@@ -76,9 +76,10 @@ public struct LearningQuestion: Codable, Equatable, Sendable {
     public var promptArguments: [String]?
 
     public func matchesDetectedChord(_ detection: ChordDetection, capo: Int) -> Bool {
-        guard let diagram, !detection.chroma.isSilent, let detected = detection.best else { return false }
-        return detected.root == InstrumentCalculations.transpose(diagram.root, by: capo)
-            && detected.quality == diagram.quality
+        guard let target = diagram?.sounding(capoFret: capo),
+              detection.isConfident, let detected = detection.best else { return false }
+        return detected.root == target.root && detected.quality == target.quality
+            && ChordEvaluator().judge(chroma: detection.chroma, target: target).outcome == .correct
     }
 
     public static func chordReference(_ notes: [Int]) -> Self {
@@ -89,7 +90,7 @@ public struct LearningQuestion: Codable, Equatable, Sendable {
     }
 
     public static func chordReference(_ voicing: ChordVoicing, capo: Int, duration: Double = 0.8) -> Self {
-        var item = chordReference(voicing.notes.map { $0.midiNumber + capo })
+        var item = chordReference(voicing.sounding(capoFret: capo).notes.map { $0.midiNumber })
         item.beatSeconds = duration
         item.guitarVoicings = [voicing]
         item.guitarCapo = capo

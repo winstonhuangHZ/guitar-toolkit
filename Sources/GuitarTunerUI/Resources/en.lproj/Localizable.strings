@@ -571,3 +571,5 @@
 "Preferred input unavailable" = "Preferred input unavailable";
 "Preferred input unavailable. Using %@." = "Preferred input unavailable. Using %@.";
 "Audio input stopped. Check the input device and microphone access, then restart listening." = "Audio input stopped. Check the input device and microphone access, then restart listening.";
+
+"Judged" = "Judged";

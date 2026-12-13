@@ -46,7 +46,10 @@ struct LearningView: View {
     @State private var captureOwner = UUID()
     @State private var showShape = false
     @State private var feedback = "No signal"
-    @State private var evidenceStart: ContinuousClock.Instant?
+    @State private var evidenceStart: TimeInterval?
+    @State private var promptBoundary: TimeInterval = -.infinity
+    @State private var evidenceGeneration: UInt64?
+    @State private var lastObservation: TimeInterval = -.infinity
     @State private var questionStarted = 0.0
     @State private var confirmationTimes: [Double] = []
     @State private var uncertain = 0
@@ -109,7 +112,7 @@ struct LearningView: View {
         }
         .onReceive(controller.measurements) { frame in
             if selection == .pitchMatch || (selection.usesChordInput && frame.hasChroma) {
-                checkPerformance()
+                checkPerformance(frame)
             }
         }
         .onChange(of: controller.status) { _, status in
@@ -409,7 +412,7 @@ struct LearningView: View {
                         guard feedbackStarted == nil, activeSince != nil,
                               questions.indices.contains(index), questions[index] == item else { return }
                         skipped += 1
-                        recordAttempt(.skipped, item: item)
+                        recordAttempt(selection.usesMicrophone && (feedback == "No signal" || feedback == "Uncertain") ? .inconclusive : .skipped, item: item)
                         review.append(item)
                         advance()
                     }
@@ -492,48 +495,44 @@ struct LearningView: View {
     }
 
     private func resume() {
+        promptBoundary = CaptureClock.now
         let now = ContinuousClock.now
         activeSince = now
         if feedbackStarted != nil { feedbackStarted = now }
         run = UUID()
     }
 
-    private func checkPerformance() {
-        guard activeSince != nil, feedbackStarted == nil, !playingChordReference,
+    private func checkPerformance(_ frame: TunerController.Measurement) {
+        let time = frame.stamp.endTime
+        guard time > promptBoundary, time > lastObservation, activeSince != nil, feedbackStarted == nil, !playingChordReference,
               controller.isRunning, questions.indices.contains(index) else { return }
         let item = questions[index]
+        if evidenceGeneration != frame.stamp.generation || time - lastObservation > 0.25 {
+            evidenceStart = nil
+            evidenceGeneration = frame.stamp.generation
+        }
+        lastObservation = time
         let chord = selection == .play ? item.diagram?.chordPitchClasses : nil
-        let rms = controller.reading.rms
+        let rms = frame.reading.rms
         let canAnswer = chord.map { chordAttackGate.allowsAnswer(for: $0, rms: rms) } ?? true
         let outcome: String
         if selection == .pitchMatch {
             guard pitchReady, let target = item.targetNote else { return }
-            let reading = controller.reading
+            let reading = frame.reading
             if let frequency = reading.rawFrequency, reading.rms >= reading.gate, !reading.isHeld {
                 let expected = NoteMath.frequency(midiNumber: target, referencePitch: controller.referencePitch)
                 outcome = abs(1200 * log2(frequency / expected)) <= Double(pitchTolerance) ? "Correct" : "Different pitch"
             } else {
                 outcome = reading.rms >= reading.gate && reading.rms > 0 ? "Uncertain" : "No signal"
             }
-        } else if selection == .play, item.matchesDetectedChord(controller.chordDetection, capo: controller.capoFret) {
-            outcome = "Correct"
         } else {
-            guard let diagram = item.diagram else { return }
-            let shift = controller.capoFret
-            let tuning = TuningPreset(id: diagram.tuning.id, name: diagram.tuning.name,
-                                      instrument: diagram.tuning.instrument, strings: diagram.tuning.strings(capoFret: shift))
-            let root = NoteName(rawValue: (diagram.root.rawValue + shift) % 12) ?? diagram.root
-            let target = ChordVoicing(id: diagram.id, root: root, quality: diagram.quality,
-                                      tuning: tuning, frets: diagram.frets, baseFret: diagram.baseFret)
-            let chroma = controller.chroma
-            let evaluation = ChordEvaluator().evaluate(chroma: chroma, target: target)
-            if chroma.isSilent { outcome = "No signal" }
-            else if evaluation.isCorrect && evaluation.notes.filter({ $0.verdict == .correct }).count >= target.pitchClasses.count - 1 {
-                outcome = "Correct"
-            } else if chroma.soundingPitchClasses(above: 0.6).count >= target.pitchClasses.count,
-                      !evaluation.unexpectedNoteNames.isEmpty {
-                outcome = "Different chord"
-            } else { outcome = "Uncertain" }
+            guard let target = item.diagram?.sounding(capoFret: controller.capoFret) else { return }
+            switch ChordEvaluator().judge(chroma: controller.chroma, target: target).outcome {
+            case .noSignal: outcome = "No signal"
+            case .correct: outcome = "Correct"
+            case .wrongChord: outcome = "Different chord"
+            case .uncertain: outcome = "Uncertain"
+            }
         }
         if waitingForSilence {
             guard outcome == "No signal" else {
@@ -543,6 +542,7 @@ struct LearningView: View {
             waitingForSilence = false
         }
         if outcome == "Correct", !canAnswer {
+            evidenceStart = nil
             feedback = "Strum the chord again"
             return
         }
@@ -556,10 +556,9 @@ struct LearningView: View {
             hadUncertainty = true
         }
         guard outcome == "Correct" else { evidenceStart = nil; return }
-        if selection != .play {
-            guard let evidenceStart else { self.evidenceStart = .now; return }
-            guard evidenceStart.duration(to: .now) >= .milliseconds(300) else { return }
-        }
+        // Require two distinct captures for Play, not an arbitrary wall-clock delay.
+        guard let evidenceStart else { self.evidenceStart = time; return }
+        if selection != .play && time - evidenceStart < 0.3 { return }
         if selection != .play { feedbackStarted = .now }
         if let chord { chordAttackGate.consume(chord, rms: rms) }
         correct += 1
@@ -622,6 +621,7 @@ struct LearningView: View {
     }
 
     private func advance() {
+        promptBoundary = CaptureClock.now
         stopAudio()
         feedback = "No signal"
         questionStarted = elapsed

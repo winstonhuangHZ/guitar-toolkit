@@ -173,7 +173,40 @@ public struct ChordEvaluator: Sendable {
             score: score,
             // "Correct" needs the shape to be complete and free of notes that do not
             // belong — a C major with a ringing F♯ is a different problem than a quiet one.
-            isCorrect: score >= correctScore && missingCount == 0 && extraCount == 0
+            isCorrect: !chroma.isSilent && target.hasAllDefiningTones
+                && score >= correctScore && missingCount == 0 && extraCount == 0
         )
+    }
+}
+
+/// Naming is a suggestion. Credit is always decided against the sounding shape,
+/// not the best name or a partial score alone. The evaluation retains the reasons.
+public struct ChordJudgement: Sendable, Equatable {
+    public enum Outcome: String, Sendable, Equatable {
+        case correct, wrongChord, noSignal, uncertain
+        public var isJudged: Bool { self == .correct || self == .wrongChord }
+    }
+    public let outcome: Outcome
+    public let evaluation: ChordEvaluation
+}
+
+public extension ChordEvaluator {
+    func judge(chroma: ChromaProfile, target: ChordVoicing,
+               minimumSoundingPitchClasses: Int = 3) -> ChordJudgement {
+        let evaluation = evaluate(chroma: chroma, target: target)
+        let outcome: ChordJudgement.Outcome
+        let requiredCount = min(max(2, minimumSoundingPitchClasses), target.pitchClasses.count)
+        if chroma.isSilent {
+            outcome = .noSignal
+        } else if !target.hasAllDefiningTones || chroma.soundingPitchClasses(above: 0.3).count < requiredCount {
+            outcome = .uncertain
+        } else if !evaluation.unexpectedNoteNames.isEmpty || !evaluation.missingNoteNames.isEmpty {
+            outcome = .wrongChord
+        } else if evaluation.isCorrect && evaluation.weakNoteNames.count <= 1 {
+            outcome = .correct
+        } else {
+            outcome = .uncertain
+        }
+        return ChordJudgement(outcome: outcome, evaluation: evaluation)
     }
 }

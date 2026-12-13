@@ -56,10 +56,21 @@ public struct ChordVoicing: Sendable, Hashable, Identifiable, Codable {
     /// sixth, ninth, sus…? The perfect fifth is allowed to be missing, which is standard
     /// practice for guitar voicings (open C6 and open C7 both omit it).
     public var hasAllDefiningTones: Bool {
-        let defining = quality.intervals
-            .filter { $0 % 12 != 7 }
-            .map { ((root.rawValue + $0) % 12 + 12) % 12 }
-        return Set(defining).isSubset(of: pitchClasses)
+        let pitches = pitchClasses
+        return frets.count == tuning.strings.count
+            && quality.definingPitchClasses(abovePitchClass: root.rawValue).isSubset(of: pitches)
+            && pitches.isSubset(of: chordPitchClasses)
+    }
+
+    /// Convert a written shape to the sounding target exactly once, preserving
+    /// physical string order (also for re-entrant instruments) and muted gaps.
+    public func sounding(capoFret: Int) -> ChordVoicing {
+        let shift = min(12, max(0, capoFret))
+        guard shift != 0 else { return self }
+        let open = TuningPreset(id: tuning.id, name: tuning.name, instrument: tuning.instrument,
+                                strings: tuning.strings(capoFret: shift))
+        return ChordVoicing(id: id, root: InstrumentCalculations.transpose(root, by: shift),
+                            quality: quality, tuning: open, frets: frets, baseFret: baseFret)
     }
 
     /// Highest fret used, for diagram layout.

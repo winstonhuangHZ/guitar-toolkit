@@ -117,7 +117,7 @@ public struct PracticeProgressView: View {
                             let key = template.prefersMinorKey
                                 ? ProgressionKey(tonic: .a, isMinor: true)
                                 : controller.progressionKey
-                            controller.setProgression(template.resolve(in: key))
+                            controller.setProgression(template.resolve(in: key, tuning: controller.preset))
                         }
                     }
                 )
@@ -152,7 +152,7 @@ public struct PracticeProgressView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(Array(controller.progression.steps.enumerated()), id: \.offset) { index, step in
-                        let name = step.voicing.name
+                        let name = step.voicing.sounding(capoFret: controller.capoFret).name
                         let score = controller.progressionScores.first { $0.id == index }
                         let isCurrent = controller.isProgressionRunning
                             && controller.progressionUpdate?.stepIndex == index
@@ -183,7 +183,7 @@ public struct PracticeProgressView: View {
             if controller.progressionIsFinished {
                 Text(finishedSummary)
                     .font(.callout)
-                    .foregroundStyle(controller.progressionAccuracy == 1 ? TunerTheme.inTune : Color.primary)
+                    .foregroundStyle(controller.progressionAccuracy == 1 && controller.progressionJudgedCount == controller.progressionScores.count ? TunerTheme.inTune : Color.primary)
             } else if !controller.isProgressionRunning {
                 Text("Start, and the metronome counts while the tuner scores every chord change.")
                     .font(.caption)
@@ -280,9 +280,9 @@ public struct PracticeProgressView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(ToolkitStrings.text("This run")).tunerSectionTitle()
             ToolkitReadoutPair {
-                ToolkitMetric(title: "Accuracy", value: controller.progressionAccuracy.formatted(.percent.precision(.fractionLength(0))), role: .prominent)
+                ToolkitMetric(title: "Accuracy", value: controller.progressionJudgedCount == 0 ? "—" : controller.progressionAccuracy.formatted(.percent.precision(.fractionLength(0))), role: .prominent)
             } trailing: {
-                ToolkitMetric(title: "Chords", value: "\(controller.progressionScores.filter(\.isCorrect).count)/\(controller.progressionScores.count)", role: .choice)
+                ToolkitMetric(title: "Judged", value: "\(controller.progressionJudgedCount)/\(controller.progressionScores.count)", role: .choice)
             }
             ToolkitMetric(title: "Best streak", value: controller.progressionBestStreak.formatted())
             ToolkitActionRow {

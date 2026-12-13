@@ -14,6 +14,24 @@ sys.path.insert(0, str(ROOT/'data/Guitar-TECHS/_deps'))
 import mido
 
 class ScoringChecks(unittest.TestCase):
+    def test_explicit_tempo_beats_default_and_last_same_tick_wins(self):
+        import io
+        from score_pitch import extract_notes
+        for events in ([], [(0, 90)], [(0, 120)], [(0, 150)], [(0, 180)],
+                       [(0, 90), (0, 180)], [(0, 180), (0, 90)], [(480, 150), (480, 60)]):
+            with self.subTest(events=events):
+                midi = mido.MidiFile(type=1, ticks_per_beat=480)
+                changes = midi.add_track()
+                for delay, bpm in events:
+                    changes.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(bpm), time=delay))
+                notes = midi.add_track()
+                notes.append(mido.Message("note_on", note=60, velocity=90, time=0))
+                notes.append(mido.Message("note_off", note=60, time=1920))
+                stream = io.BytesIO()
+                midi.save(file=stream)
+                parsed, _ = extract_notes(stream.getvalue())
+                self.assertAlmostEqual(parsed[0]["end"], midi.length, places=9)
+
     def test_tempo_edges_and_polyphony(self):
         with tempfile.TemporaryDirectory(prefix='guitar-scorer-test-') as tmp:
             tmp=Path(tmp); midi=mido.MidiFile(type=1,ticks_per_beat=480)

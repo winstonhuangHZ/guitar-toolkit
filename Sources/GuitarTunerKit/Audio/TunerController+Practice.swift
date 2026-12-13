@@ -15,6 +15,7 @@ public extension TunerController {
     var settings: TunerSettings { tunerSettings }
 
     var progressionScores: [ProgressionTrainer.StepScore] { trainer.scores }
+    var progressionJudgedCount: Int { trainer.judgedCount }
     var progressionAccuracy: Double { trainer.accuracy }
     var progressionBestStreak: Int { trainer.bestStreak }
     var progressionCurrentVoicing: ChordVoicing? { trainer.currentVoicing }
@@ -56,9 +57,9 @@ public extension TunerController {
 
     /// Plays the whole practice chord — the fastest way to hear what a shape should sound
     /// like before trying to play it.
-    func playPracticeChord(capoFret: Int? = nil, owner: UUID? = nil) {
+    func playPracticeChord(owner: UUID? = nil) {
         guard let target = practiceTarget else { return }
-        playPracticeReference(.chordReference(target, capo: capoFret ?? selection.capoFret, duration: 2),
+        playPracticeReference(.chordReference(target, capo: 0, duration: 2),
                               owner: owner)
     }
 
@@ -207,7 +208,8 @@ public extension TunerController {
     }
 
     func setProgression(_ newProgression: Progression) {
-        customProgressionError = nil
+        customProgressionError = newProgression.steps.isEmpty ? "No playable shape for this tuning." : nil
+        progressionKey = newProgression.key
         if newProgression.templateID != customProgression?.id.uuidString { customProgression = nil }
         guard newProgression != progression else { return }
         progressionRunToken &+= 1
@@ -227,12 +229,12 @@ public extension TunerController {
         guard customProgression == nil, key != progressionKey else { return }
         progressionKey = key
         let template = ProgressionTemplate.template(id: progression.templateID) ?? .popFour
-        setProgression(template.resolve(in: key))
+        setProgression(template.resolve(in: key, tuning: preset))
     }
 
     /// Starts listening for the progression, with the metronome keeping time.
     func startProgression() {
-        guard isRunning, customProgressionError == nil else { return }
+        guard isRunning, customProgressionError == nil, !progression.steps.isEmpty else { return }
         progressionRunToken &+= 1
         let token = progressionRunToken
         Task {
@@ -240,16 +242,11 @@ public extension TunerController {
             var scoringProgression = progression
             scoringProgression.steps = progression.steps.map { step in
                 var adjusted = step
-                let source = step.voicing
-                let tuning = TuningPreset(id: source.tuning.id, name: source.tuning.name,
-                                          instrument: source.tuning.instrument,
-                                          strings: source.tuning.strings(capoFret: capoFret))
-                adjusted.voicing = ChordVoicing(id: source.id,
-                    root: InstrumentCalculations.transpose(source.root, by: capoFret),
-                    quality: source.quality, tuning: tuning, frets: source.frets, baseFret: source.baseFret)
+                adjusted.voicing = step.voicing.sounding(capoFret: capoFret)
                 return adjusted
             }
             trainer.update(progression: scoringProgression)
+            trainer.minimumConfirmations = 2
             progressionCountInBeats = (customProgression?.countIn ?? 0) * metronomePattern.beats
             progressionAwaitingFirstBeat = true
             progressionUpdate = nil
@@ -283,7 +280,7 @@ public extension TunerController {
         // after the player has had its full allotted duration.
         if progressionAwaitingFirstBeat {
             progressionAwaitingFirstBeat = false
-            trainer.discardRecentFrames()
+            trainer.discardRecentFrames(before: time)
             return
         }
         let update = trainer.onBeat(at: time)

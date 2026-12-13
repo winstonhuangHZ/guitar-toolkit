@@ -246,7 +246,7 @@ public struct ChordPracticeView: View {
             }
             Text("Candidate shapes are based on note and fret limits; check that each one is comfortable to play.")
                 .font(.caption).foregroundStyle(.secondary)
-            Button { controller.playPracticeChord(capoFret: 0, owner: captureOwner) } label: {
+            Button { controller.playPracticeChord(owner: captureOwner) } label: {
                 Label(ToolkitStrings.text("Hear this chord"), systemImage: "speaker.wave.2.fill")
             }.buttonStyle(ToolkitButtonStyle(prominent: true))
         }.tunerCard()

@@ -6,15 +6,17 @@ public enum ChordVoicingSearch {
         let count = tuning.strings.count
         guard (2...8).contains(count), limit > 0 else { return [] }
         let allowed = quality.pitchClasses(abovePitchClass: root.rawValue)
-        let required = Set(quality.intervals.filter { $0 % 12 != 7 }.map { (root.rawValue + $0) % 12 })
+        let required = quality.definingPitchClasses(abovePitchClass: root.rawValue)
         var seen = Set<[Int?]>()
         var result: [ChordVoicing] = []
 
         // Keep known shapes first when their actual open-string pitches match.
         if tuning.strings.map(\.midiNumber) == TuningPreset.standardGuitar.strings.map(\.midiNumber) {
             for known in ChordLibrary.guitar where known.root == root && known.quality == quality {
-                seen.insert(known.frets)
-                result.append(known)
+                guard known.hasAllDefiningTones, seen.insert(known.frets).inserted else { continue }
+                result.append(ChordVoicing(id: known.id, root: root, quality: quality, tuning: tuning,
+                                            frets: known.frets, baseFret: known.baseFret))
+                if result.count == limit { return result }
             }
         }
 
@@ -24,8 +26,10 @@ public enum ChordVoicingSearch {
             let positive = entry.frets.compactMap { $0 }.filter { $0 > 0 }
             guard positive.isEmpty || positive.max()! - positive.min()! <= 3 else { continue }
             let id = "community-\(root.rawValue)-\(quality.rawValue)-" + entry.frets.map { $0.map(String.init) ?? "x" }.joined(separator: "-")
-            result.append(ChordVoicing(id: id, root: root, quality: quality, tuning: tuning,
-                frets: entry.frets, baseFret: max(1, positive.min() ?? 1)))
+            let candidate = ChordVoicing(id: id, root: root, quality: quality, tuning: tuning,
+                frets: entry.frets, baseFret: max(1, positive.min() ?? 1))
+            guard candidate.hasAllDefiningTones else { continue }
+            result.append(candidate)
             if result.count >= limit { return Array(result.prefix(limit)) }
         }
 
