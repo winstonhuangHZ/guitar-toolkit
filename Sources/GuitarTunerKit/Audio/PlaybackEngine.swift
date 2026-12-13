@@ -123,9 +123,13 @@ final class PlaybackEngine {
     /// from a render thread, including after a stop. Never touch the node there.
     private nonisolated static func didPlay(_ engine: PlaybackEngine, id: UUID)
         -> @Sendable (AVAudioPlayerNodeCompletionCallbackType) -> Void {
-        { [weak engine] _ in
-            DispatchQueue.main.async { [weak engine] in engine?.finish(id: id, played: true) }
-        }
+        { [weak engine] _ in engine?.enqueueRenderedCompletion(id: id) }
+    }
+
+    /// Isolate the main-queue hop from the nonisolated AVFAudio callback.
+    /// Only the dispatched block, not the callback, may assert the main actor.
+    private nonisolated func enqueueRenderedCompletion(id: UUID) {
+        DispatchQueue.main.async { [weak self] in self?.finish(id: id, played: true) }
     }
 
     func playTone(_ samples: [Float], id: UUID, sampleRate: Double) async throws {

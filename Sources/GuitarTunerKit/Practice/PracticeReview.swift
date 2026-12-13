@@ -110,9 +110,11 @@ public struct GameHistoryEntry: Codable, Identifiable, Sendable {
     public let total: Int
     public let skipped: Int
     public let metrics: [String: Int]
+    /// Active play only. Missing legacy values are unknown, not zero.
+    public let duration: TimeInterval?
 
     public init(id: UUID = UUID(), date: Date = .now, game: Game, configuration: String,
-                correct: Int, total: Int, skipped: Int = 0, metrics: [String: Int] = [:]) {
+                correct: Int, total: Int, skipped: Int = 0, metrics: [String: Int] = [:], duration: TimeInterval? = nil) {
         self.id = id
         self.date = date
         self.game = game
@@ -121,5 +123,6 @@ public struct GameHistoryEntry: Codable, Identifiable, Sendable {
         self.total = total
         self.skipped = skipped
         self.metrics = metrics
+        self.duration = duration.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
     }
 }

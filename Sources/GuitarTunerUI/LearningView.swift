@@ -851,7 +851,8 @@ struct PracticeJournalView: View {
     // numbers. Keep it untouched in storage and show a readable label here.
     private func gameTitle(_ entry: GameHistoryEntry) -> String {
         guard entry.game == .timeAttack else { return ToolkitStrings.text(entry.configuration) }
-        let fields = entry.configuration.split(separator: "/", omittingEmptySubsequences: false)
+        let display = entry.configuration.components(separatedBy: ";").first ?? entry.configuration
+        let fields = display.split(separator: "/", omittingEmptySubsequences: false)
         guard fields.count > 3, !fields[0].isEmpty,
               let duration = Int(fields[1]), [30, 60, 120].contains(duration),
               let capo = Int(fields[2]), (0...TuningPreset.maximumCapoFret).contains(capo)
@@ -863,7 +864,7 @@ struct PracticeJournalView: View {
         guard notes.count == fields.count - 3 else { return entry.configuration }
         let capoText = capo == 0 ? ToolkitStrings.text("No capo") : ToolkitStrings.format("Capo %@", capo.formatted())
         let time = Duration.seconds(duration).formatted(.units(allowed: [.seconds], width: .abbreviated))
-        let pack = fields[0] == "All playable chords" ? "Library chords" : String(fields[0])
+        let pack = fields[0] == "All playable chords" && !entry.configuration.contains(";v2;") ? "Library chords" : String(fields[0])
         return [ToolkitStrings.text(pack), time, capoText, notes.joined(separator: " ")].joined(separator: " · ")
     }
 

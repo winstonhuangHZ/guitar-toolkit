@@ -573,3 +573,5 @@
 "Audio input stopped. Check the input device and microphone access, then restart listening." = "音频输入已中断。请检查输入设备和麦克风权限，然后重新开始聆听。";
 
 "Judged" = "可判定";
+
+"Completed with help" = "借助提示完成";

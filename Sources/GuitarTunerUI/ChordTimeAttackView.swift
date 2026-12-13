@@ -15,6 +15,9 @@ struct ChordTimeAttackView: View {
     @State private var loadedInput: Input?
     @State private var didQuickPlay = false
     @State private var game: ChordTimeAttack?
+    @State private var sessionPool: [String: [ChordVoicing]] = [:]
+    @State private var bestKey = ""
+    @State private var sessionDuration = 0
     @State private var diagram: ChordVoicing?
     @State private var showsLearning = false
     @State private var showsCustom = false
@@ -63,10 +66,7 @@ struct ChordTimeAttackView: View {
         }
     }
     private var now: Double { ProcessInfo.processInfo.systemUptime }
-    private var bestKey: String {
-        ([pack.rawValue, String(duration), String(input.capo)] +
-         input.tuning.strings.map { String($0.midiNumber) }).joined(separator: "/")
-    }
+    private var hasChoices: Bool { Set(ChordTimeAttack.soundGroups(pool).values).count >= 2 }
 
     var body: some View {
         ToolkitPage(title: "Chord Time Attack") {
@@ -76,7 +76,7 @@ struct ChordTimeAttackView: View {
             let request = input
             game = nil
             loadedInput = nil
-            let task = Task.detached(priority: .userInitiated) { Self.makeCatalog(request) }
+            let task = Task.detached(priority: .userInitiated) { await Self.makeCatalog(request) }
             let result = await withTaskCancellationHandler {
                 await task.value
             } onCancel: {
@@ -87,8 +87,13 @@ struct ChordTimeAttackView: View {
             loadedInput = request
             if quickPlay, !didQuickPlay {
                 didQuickPlay = true
-                if pool.count >= 2 { start() }
+                if hasChoices { start() }
             }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase != .active, game?.running == true else { return }
+            game?.pause(at: now)
+            if game?.finished == true { saveBest() }
         }
         .onDisappear { game = nil }
         .sheet(isPresented: $showsCustom) { customSetup.toggleStyle(ToolkitToggleStyle()) }
@@ -121,7 +126,7 @@ struct ChordTimeAttackView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text(ToolkitStrings.text(option == .all ? "Library chords" : option.rawValue)).font(.headline)
+                                Text(ToolkitStrings.text(option.rawValue)).font(.headline)
                                 Text(names.isEmpty ? ToolkitStrings.text("No playable chords") :
                                      ToolkitStrings.playableChordCount(names.count) + " · " + names.prefix(8).joined(separator: ", "))
                                     .font(.caption)
@@ -136,13 +141,13 @@ struct ChordTimeAttackView: View {
                     .accessibilityAddTraits(pack == option ? .isSelected : [])
                 }
                 ToolkitChoiceGroup(title: "Challenge duration", selection: $duration, values: [30, 60, 120]) { Text(Duration.seconds($0).formatted(.units(allowed: [.seconds], width: .abbreviated))) }
-                if pool.count < 2 {
+                if !hasChoices {
                     Text(ToolkitStrings.text("Choose a pack with at least two playable chords for this tuning."))
                         .foregroundStyle(.secondary)
                 }
                 Button(ToolkitStrings.text("Start")) { start() }
                     .buttonStyle(ToolkitButtonStyle(prominent: true))
-                    .disabled(pool.count < 2)
+                    .disabled(!hasChoices)
             }
         }
     }
@@ -262,12 +267,13 @@ struct ChordTimeAttackView: View {
                 }
             }
         }
-        .task(id: session.showingFeedback && scenePhase != .background ? session.attempt : nil) {
-            guard session.showingFeedback, scenePhase != .background else { return }
+        .task(id: session.showingFeedback && scenePhase == .active ? session.attempt : nil) {
+            guard session.showingFeedback, scenePhase == .active else { return }
             let token = session.attempt
-            do { try await Task.sleep(for: .seconds(1)) } catch { return }
+            let delay = session.lastFeedback == .correct ? 200 : 500
+            do { try await Task.sleep(for: .milliseconds(delay)) } catch { return }
             guard !Task.isCancelled, game?.attempt == token, game?.showingFeedback == true,
-                  scenePhase != .background else { return }
+                  scenePhase == .active else { return }
             game?.advanceAfterFeedback(for: token, now: now)
             updateDiagram()
         }
@@ -307,17 +313,24 @@ struct ChordTimeAttackView: View {
     }
 
     private func start() {
-        game = ChordTimeAttack(targets: Array(pool.keys), duration: duration, now: now)
+        guard loadedInput == input, scenePhase == .active else { return }
+        sessionPool = pool
+        sessionDuration = duration
+        bestKey = ChordTimeAttack.comparisonKey(pack: pack.rawValue, duration: duration, capo: input.capo,
+            tuning: input.tuning, position: pack == .custom ? customPosition : 0, pool: sessionPool)
+        game = ChordTimeAttack(targets: Array(sessionPool.keys), duration: duration, now: now,
+                               soundGroups: ChordTimeAttack.soundGroups(sessionPool))
         updateDiagram()
     }
 
     private func submit(_ answer: String?, for attempt: ChordTimeAttack.Attempt) {
+        guard scenePhase == .active else { return }
         game?.submit(answer, for: attempt, now: now)
         if game?.finished == true { saveBest() }
     }
 
     private func updateDiagram() {
-        diagram = game.flatMap { pool[$0.target]?.randomElement() }
+        diagram = game.flatMap { sessionPool[$0.target]?.randomElement() }
     }
 
     private func saveBest() {
@@ -325,28 +338,21 @@ struct ChordTimeAttackView: View {
         PracticeJournal.shared.record(GameHistoryEntry(
             id: game.id, game: .timeAttack, configuration: bestKey,
             correct: game.score / 10, total: game.answered, skipped: game.skipped,
-            metrics: ["score": game.score, "longestStreak": game.longestStreak]
+            metrics: ["score": game.score, "longestStreak": game.longestStreak],
+            duration: Double(sessionDuration) - game.remaining
         ))
     }
 
-    private nonisolated static func makeCatalog(_ input: Input) -> [Pack: [String: [ChordVoicing]]] {
+    private nonisolated static func makeCatalog(_ input: Input) async -> [Pack: [String: [ChordVoicing]]] {
         let openNames = ["C", "G", "D", "A", "E", "Am", "Em", "Dm"]
         let extended: Set<ChordQuality> = [.dominantSeventh, .majorSeventh, .minorSeventh, .sus2, .sus4]
         let favorites = Set(input.favorites)
-        let library = ChordLibrary.guitar
-        let choices = Set(library.map { ChordChoice(root: $0.root, quality: $0.quality) })
-            .union(favorites.map {
-                ChordChoice(root: InstrumentCalculations.transpose($0.root, by: -input.capo), quality: $0.quality)
-            })
+        let choices = await PlayableChordCatalogue.shared.shapes(for: input.tuning)
         var result: [Pack: [String: [ChordVoicing]]] = [:]
-        for choice in choices {
+        for (choice, shapes) in choices {
             if Task.isCancelled { return [:] }
             let sounding = ChordChoice(root: InstrumentCalculations.transpose(choice.root, by: input.capo),
                                        quality: choice.quality)
-            let shapes = ChordVoicingSearch.find(root: choice.root, quality: choice.quality,
-                                                tuning: input.tuning, limit: 8)
-                .filter { $0.pitchClasses == $0.chordPitchClasses }
-            guard !shapes.isEmpty else { continue }
             result[.all, default: [:]][sounding.name] = shapes
             if extended.contains(choice.quality) { result[.extended, default: [:]][sounding.name] = shapes }
             if favorites.contains(sounding) { result[.favorites, default: [:]][sounding.name] = shapes }
