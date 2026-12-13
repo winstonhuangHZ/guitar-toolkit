@@ -82,42 +82,19 @@ struct FretboardHuntView: View {
                         ToolkitMetric(title: "Mistakes", value: round.mistakes.formatted())
                     }
                 }
-                ScrollView(.horizontal) {
-                    Grid(alignment: .leading, horizontalSpacing: 4, verticalSpacing: 4) {
-                        let frets = leftHanded ? Array((lowerFret...upperFret).reversed()) : Array(lowerFret...upperFret)
-                        GridRow {
-                            Text(ToolkitStrings.text("String"))
-                            ForEach(frets, id: \.self) { Text(showMarkers ? String($0) : "").frame(minWidth: 44) }
-                        }
-                        ForEach(visibleStrings, id: \.self) { string in
-                            GridRow {
-                                Text(showMarkers ? strings[string].noteName : String(string + 1))
-                                ForEach(frets, id: \.self) { fret in
-                                    let position = HuntRound.Position(string: string, fret: fret)
-                                    let found = round.found.contains(position)
-                                    let wrong = round.lastMistake == position
-                                    let marked = promptedPosition == position
-                                    Button {
-                                        select(position)
-                                    } label: {
-                                        Text(found ? "\(note) ✓" : marked ? "◆" : wrong ? "×" : "·")
-                                            .frame(minWidth: 44, minHeight: 44)
-                                            .background(found || marked ? TunerTheme.track : TunerTheme.subtleFill,
-                                                        in: RoundedRectangle(cornerRadius: 6))
-                                            .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(TunerTheme.hairline) }
-                                            .contentShape(Rectangle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(ToolkitStrings.format("String %@, fret %@", (string + 1).formatted(), fret.formatted()))
-                                    .accessibilityValue(found ? ToolkitStrings.format("Found %@", note) : marked ? ToolkitStrings.text("Target position") : wrong ? ToolkitStrings.text("Incorrect") : "")
-                                    .disabled(mode == .namePosition || outcome != nil)
-                                }
-                            }
-                        }
-                    }
-                    .padding(8)
-                }
-                .tunerInset()
+                HuntFretboard(
+                    strings: strings,
+                    visibleStrings: visibleStrings,
+                    frets: lowerFret...upperFret,
+                    leftHanded: leftHanded,
+                    showMarkers: showMarkers,
+                    note: note,
+                    found: round.found,
+                    wrong: round.lastMistake,
+                    marked: promptedPosition,
+                    interactive: mode != .namePosition && outcome == nil,
+                    onSelect: select
+                )
                 if mode == .namePosition {
                     let notes = pitchClasses.sorted()
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 60))]) {
