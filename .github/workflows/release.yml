@@ -2,7 +2,11 @@ name: macOS Beta Release
 
 on:
   push:
-    branches: ['release/v0.*']
+    branches: [main, 'release/v0.*']
+    paths:
+      - .github/workflows/release.yml
+      - Scripts/package-macos-release.sh
+      - Release/beta-version.txt
     tags: ['v0.*']
   workflow_dispatch:
 
@@ -14,7 +18,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  select-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.select.outputs.version }}
+      publish: ${{ steps.select.outputs.publish }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: select
+        name: Select version and publication mode
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=${REF_NAME##*/}
+          publish=false
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
+            publish=true
+          elif [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            # The version file is an explicit release request. Ordinary main pushes
+            # or edits to the workflow must not publish a previous version again.
+            if [[ ! -f Release/beta-version.txt ]]; then
+              exit 0
+            fi
+            [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]
+            git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
+            if git diff --quiet "$BEFORE_SHA" "$GITHUB_SHA" -- Release/beta-version.txt; then
+              exit 0
+            fi
+            version=$(cat Release/beta-version.txt)
+            publish=true
+          elif [[ ! "$version" =~ ^v0\.[0-9]+\.[0-9]+$ ]]; then
+            version=v0.0.0
+          fi
+          [[ "$version" =~ ^v0\.[0-9]+\.[0-9]+$ ]]
+          printf 'version=%s\npublish=%s\n' "$version" "$publish" >> "$GITHUB_OUTPUT"
+
   package:
+    needs: select-version
+    if: needs.select-version.outputs.version != ''
     name: Package macOS (${{ matrix.arch }})
     strategy:
       fail-fast: false
@@ -37,14 +83,9 @@ jobs:
           python3 Scripts/check-localizations.py
       - name: Build and verify archive
         env:
-          REF_NAME: ${{ github.ref_name }}
+          VERSION: ${{ needs.select-version.outputs.version }}
           EXPECTED_ARCH: ${{ matrix.arch }}
-        run: |
-          version=${REF_NAME##*/}
-          if [[ ! "$version" =~ ^v0\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_TYPE" == branch ]]; then
-            version=v0.0.0
-          fi
-          bash Scripts/package-macos-release.sh "$version" "$EXPECTED_ARCH"
+        run: bash Scripts/package-macos-release.sh "$VERSION" "$EXPECTED_ARCH"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: guitar-toolkit-macos-${{ matrix.arch }}
@@ -54,8 +95,8 @@ jobs:
 
   publish:
     name: Publish checksummed beta
-    if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: package
+    if: needs.select-version.outputs.publish == 'true'
+    needs: [select-version, package]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -70,7 +111,7 @@ jobs:
         working-directory: release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.select-version.outputs.version }}
         shell: bash
         run: |
           set -euo pipefail
@@ -83,11 +124,20 @@ jobs:
           test -s "$intel"
           sha256sum "$arm" "$intel" > SHA256SUMS.txt
           sha256sum --check SHA256SUMS.txt
+          # A main-branch release request creates its tag only after both builds
+          # and their checksums are ready. Never move an existing tag.
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"; then
+              existing=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
+              [[ "$existing" == "$GITHUB_SHA" ]]
+            fi
+          fi
       - name: Publish GitHub prerelease
         working-directory: release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.select-version.outputs.version }}
         shell: bash
         run: |
           set -euo pipefail
