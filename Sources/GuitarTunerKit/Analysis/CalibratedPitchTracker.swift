@@ -6,6 +6,7 @@ public struct CalibratedPitchTracker: Sendable {
     public private(set) var noiseFloor: NoiseFloorEstimator
     public private(set) var inputGain: Double = 1
     public private(set) var stabilizer = PitchStabilizer()
+    private var attackResolver = PitchAttackResolver()
     private var octaveContinuity = PitchOctaveContinuity()
     private var quietFrames: [Double] = []
     private var candidate: (hz: Double, first: TimeInterval, last: TimeInterval, count: Int)?
@@ -17,6 +18,7 @@ public struct CalibratedPitchTracker: Sendable {
     public mutating func reset() {
         stabilizer.reset()
         octaveContinuity = PitchOctaveContinuity()
+        attackResolver = PitchAttackResolver()
         noiseFloor.reset()
         inputGain = 1
         quietFrames.removeAll(keepingCapacity: true)
@@ -26,6 +28,7 @@ public struct CalibratedPitchTracker: Sendable {
     public mutating func resetPitch() {
         stabilizer.reset()
         octaveContinuity = PitchOctaveContinuity()
+        attackResolver = PitchAttackResolver()
         candidate = nil
     }
 
@@ -56,7 +59,8 @@ public struct CalibratedPitchTracker: Sendable {
             candidate = nil
         }
         let stable = stabilizer.process(analysis, at: time)
-        return octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        let resolved = octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        return attackResolver.resolve(resolved, samples: samples, sampleRate: sampleRate)
     }
 
     private mutating func confirmQuietPitch(_ hz: Double, clarity: Double, at time: TimeInterval) -> Bool {
