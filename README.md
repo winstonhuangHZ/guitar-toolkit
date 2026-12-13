@@ -43,7 +43,7 @@ Microphone analysis runs on your device. No account required.</p>
 
 ## Quick start
 
-**Build from source.** There’s no published installer yet. Build from the checkout rather than using the older bundle in `dist/`.
+**macOS downloads:** Check [GitHub Releases](https://github.com/winstonhuangHZ/guitar_tuner/releases) for builds for Apple Silicon (`arm64`) and Intel (`x86_64`). Compare `shasum -a 256 <downloaded-zip>` with the accompanying `SHA256SUMS.txt`. Beta builds are ad-hoc signed and not notarised. If macOS blocks the download or a build is not yet available, build from source rather than using the older bundle in `dist/`.
 
 ### macOS
 

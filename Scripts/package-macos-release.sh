@@ -52,7 +52,15 @@ for language in en zh-Hans; do
 done
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${tag#v}" "$plist"
-/usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${tag#v}" "$plist"
+build_number="${GITHUB_RUN_NUMBER:-1}"
+[[ "$build_number" =~ ^[1-9][0-9]*$ ]]
+revision="$(git rev-parse HEAD)"
+if [[ -n "${GITHUB_SHA:-}" && "$revision" != "$GITHUB_SHA" ]]; then
+  echo "Package checkout does not match the GitHub Actions commit" >&2
+  exit 1
+fi
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $build_number" "$plist"
+/usr/libexec/PlistBuddy -c "Add :GuitarToolkitGitCommit string $revision" "$plist"
 plutil -lint "$plist"
 codesign --force --sign - "$app"
 codesign --verify --strict --deep "$app"
@@ -67,5 +75,6 @@ ditto -x -k "$archive" "$tmp"
 extracted="$tmp/Guitar Toolkit.app"
 codesign --verify --strict --deep "$extracted"
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$extracted/Contents/Info.plist")" == "${tag#v}" ]]
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :GuitarToolkitGitCommit' "$extracted/Contents/Info.plist")" == "$revision" ]]
 [[ "$(lipo -archs "$extracted/Contents/MacOS/GuitarTuner")" == "$arch" ]]
 printf 'Packaged %s\n' "$archive"
