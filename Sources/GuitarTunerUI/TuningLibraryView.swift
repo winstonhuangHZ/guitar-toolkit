@@ -245,6 +245,8 @@ struct TuningLibraryView: View {
                     }
                 }
             }
+            // A shorter category must start with a fresh scroll position.
+            .id(searching ? nil : category)
             if let selected { detail(selected) }
         }
     }
