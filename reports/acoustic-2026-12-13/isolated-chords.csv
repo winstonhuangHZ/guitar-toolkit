@@ -1,0 +1,9 @@
+name,model,expected,onset,frames,voiced,exact,majority,predictions,evidence
+TBJ0BS_Am_open_1_ID4_4.wav,TBJ0BS,Am,1.53,10,10,4,False,"{""9:power"": 5, ""9:minor"": 4, ""9:minorMajorSeventh"": 1}","{""tentative"": 5, ""probable"": 5}"
+TBJ0BS_C_open_1_ID4_3.wav,TBJ0BS,C,0.57,10,10,8,True,"{""0:major"": 8, ""9:minorSeventh"": 1, ""0:power"": 1}","{""tentative"": 2, ""probable"": 8}"
+TBJ0BS_Dm_open_1_ID4_4.wav,TBJ0BS,Dm,0.46,10,10,10,True,"{""2:minor"": 10}","{""probable"": 10}"
+TBJ0BS_F_open_1_ID1_3.wav,TBJ0BS,F,0.86,10,10,6,True,"{""5:major"": 6, ""0:sus4"": 3, ""5:power"": 1}","{""tentative"": 4, ""probable"": 6}"
+VintageV300VSB_Am_open_1_ID1_3.wav,VintageV300VSB,Am,0.54,10,10,9,True,"{""9:minor"": 9, ""9:minorMajorSeventh"": 1}","{""probable"": 5, ""tentative"": 5}"
+VintageV300VSB_C_open_1_ID1_7.wav,VintageV300VSB,C,1.14,10,10,6,True,"{""0:major"": 6, ""0:power"": 4}","{""tentative"": 5, ""probable"": 5}"
+VintageV300VSB_Dm_open_1_ID1_7.wav,VintageV300VSB,Dm,0.89,10,10,9,True,"{""2:minor"": 9, ""10:majorSeventh"": 1}","{""tentative"": 1, ""probable"": 9}"
+VintageV300VSB_F_open_1_ID4_3.wav,VintageV300VSB,F,0.9,9,9,3,False,"{""5:power"": 6, ""5:major"": 3}","{""tentative"": 2, ""probable"": 7}"
