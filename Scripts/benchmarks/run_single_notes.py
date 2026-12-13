@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+import replay_cache
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data/Guitar-TECHS'
@@ -32,8 +33,10 @@ for player in ('P1', 'P2'):
                         stem = f'{player}_{source}_{mode}_{preset}'
                         frames = RESULTS / (stem + '.csv')
                         scored = RESULTS / (stem + '.json')
-                        if frames.exists() and scored.exists():
+                        cache_key = replay_cache.fingerprint(BINARY, audio, z.read(mids[0]), [mode, preset])
+                        if replay_cache.valid(frames, scored, cache_key):
                             print('already complete', stem, flush=True); continue
                         subprocess.run([str(BINARY), str(audio), str(frames), mode, preset], check=True)
                         subprocess.run(['python3', str(ROOT/'Scripts/benchmarks/score_pitch.py'), str(archive), mids[0], str(frames), str(scored)], check=True, stdout=subprocess.DEVNULL)
+                        replay_cache.certify(frames, scored, cache_key)
                         print('complete', stem, flush=True)

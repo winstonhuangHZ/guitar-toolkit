@@ -110,7 +110,9 @@ def main():
                 stat['chord_frames'] += 1
                 stat['chord_detected'] += int(bool(row['chord_root']))
                 stat['chord_under_threshold'] += int(bool(row.get('chord_candidate_score')) and float(row['chord_candidate_score']) < 0.6)
-                stat['chord_confident'] += int(bool(row['chord_root']) and float(row['chord_confidence']) >= 0.5)
+                probable = (row['chord_evidence'] == 'probable' if row.get('chord_evidence')
+                            else float(row['chord_confidence'] or 0) >= 0.4)
+                stat['chord_confident'] += int(bool(row['chord_root']) and probable)
             if row['raw_hz']:
                 error = 1200 * math.log2(float(row['raw_hz']) / hz)
                 stat['octaves'] += int(abs(abs(error) - 1200) <= 50)

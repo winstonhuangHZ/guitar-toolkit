@@ -196,7 +196,7 @@ public struct ChordDetector: Sendable {
         let decisiveness = margin / max(decisiveMargin, 1e-6)
         let confidence = min(max(fit, 0), 1) * min(max(decisiveness, 0), 1)
         // Clean full chords can have a close differently-shaped rival when several
-        // extensions share the same sounding notes. Below 0.5 still means "possible",
+        // extensions share the same sounding notes. Below 0.4 still means "possible",
         // but the absolute score threshold above prevents 0%-grade matches from
         // acquiring a definitive name.
         let evidence: ChordDetection.Evidence = confidence >= 0.4 ? .probable : .tentative

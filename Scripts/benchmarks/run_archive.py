@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+import replay_cache
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT/'data/Guitar-TECHS'
@@ -58,13 +59,16 @@ with zipfile.ZipFile(args.archive) as z:
                 for preset in args.presets:
                     stem = f'{stem_base}_{mode}_{preset}'
                     frames = results/(stem+'.csv'); scored = results/(stem+'.json')
-                    if frames.exists() and scored.exists(): continue
-                    run = subprocess.run([str(ROOT/'.build/release/GuitarTunerBenchmark'),str(audio),str(frames),mode,preset])
+                    binary = ROOT / '.build/release/GuitarTunerBenchmark'
+                    cache_key = replay_cache.fingerprint(binary, audio, z.read(match[0]), [mode, preset])
+                    if replay_cache.valid(frames, scored, cache_key): continue
+                    run = subprocess.run([str(binary),str(audio),str(frames),mode,preset])
                     if run.returncode:
                         failures.append((member, f'replay {mode}/{preset} exit {run.returncode}'))
                         continue
                     run = subprocess.run(['python3',str(ROOT/'Scripts/benchmarks/score_pitch.py'),str(args.archive),match[0],str(frames),str(scored)], stdout=subprocess.DEVNULL)
                     if run.returncode: failures.append((member, f'score {mode}/{preset} exit {run.returncode}'))
+                    else: replay_cache.certify(frames, scored, cache_key)
         print(f'[{idx}/{len(sounds)}] {member}', flush=True)
     print('Unmatched or failed:', failures, flush=True)
     if failures: raise SystemExit(1)

@@ -120,6 +120,10 @@ def run_probes(args, work):
         "-I", work / "kit", "-L", work / "kit", "-lGuitarTunerKit",
     ]
     results = {}
+    # Retain reproducibility on the historical pinned candidate while reporting
+    # the actual live catalogue and assisted counts on repaired revisions.
+    if (kit / "Practice/OutputOwnership.swift").exists() and "independentlyFound" in (kit / "Practice/HuntRound.swift").read_text():
+        link += ["-D", "REVIEW_DISTINCT_CREDIT"]
     for name in ("ReviewProbes", "PitchAndCatalog", "Reattack"):
         executable = work / "bin" / name
         run(link + ["-O", HERE / (name + ".swift"), "-o", executable])

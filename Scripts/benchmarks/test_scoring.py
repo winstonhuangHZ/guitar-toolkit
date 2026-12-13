@@ -32,6 +32,59 @@ class ScoringChecks(unittest.TestCase):
                 parsed, _ = extract_notes(stream.getvalue())
                 self.assertAlmostEqual(parsed[0]["end"], midi.length, places=9)
 
+    def test_cache_matches_source_revision_flags_and_output(self):
+        import replay_cache as cache
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            audio, frames, score = (path / name for name in ("sample.wav", "signal.csv", "score.json"))
+            audio.write_bytes(b"abc")
+            frames.write_text("time\n1")
+            score.write_text("{}")
+            key = cache.fingerprint(Path(sys.executable), audio, b"midi", ["pickup", "standard"])
+            self.assertFalse(cache.valid(frames, score, key))
+            cache.certify(frames, score, key)
+            self.assertTrue(cache.valid(frames, score, key))
+            for field in ("flags", "commit", "audio", "scorer", "binary", "midi", "baseline"):
+                self.assertFalse(cache.valid(frames, score, {**key, field: "different"}))
+            frames.write_text("truncated")
+            self.assertFalse(cache.valid(frames, score, key))
+
+    def test_quiet_input_rejects_wrong_notes(self):
+        from quiet_guitar_input import LEAD, measure, passed
+        clean = [dict(time=LEAD+n/20, stable_hz=110, held="0") for n in range(4)]
+        old = measure(clean, 110, 1)
+        self.assertTrue(passed(old, old))
+        trial = measure(clean + [dict(time=LEAD+0.3, stable_hz=220, held="0")] * 12, 110, 1)
+        self.assertEqual((trial["eligible"], trial["correct"], trial["wrong"]), (16, 4, 12))
+        self.assertFalse(passed(old, trial))
+
+    def test_power_chord_and_abstention_denominators(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            midi = mido.MidiFile(type=1, ticks_per_beat=480)
+            for note in (60, 67):
+                track = midi.add_track()
+                track.append(mido.Message("note_on", note=note, velocity=80, time=0))
+                track.append(mido.Message("note_off", note=note, time=1920))
+            midi.save(tmp / "power.mid")
+            with zipfile.ZipFile(tmp / "power.zip", "w") as output:
+                output.write(tmp / "power.mid", "power.mid")
+            (tmp / "frames.csv").write_text(
+                "time,chord_analyzed,chord_root,chord_quality,chord_confidence,chord_evidence,chord_ranked\n"
+                "0.3,1,0,power,0.4,,0:power:0.82\n"
+                "0.4,1,0,power,0.39,tentative,0:power:0.8\n"
+                "0.5,1,,,0,insufficientEvidence,0:power:0.42\n"
+                "0.6,1,1,power,0.7,probable,1:power:0.83;0:power:0.6\n")
+            out = tmp / "result.json"
+            subprocess.run([sys.executable, str(ROOT / "Scripts/benchmarks/score_chords.py"),
+                            tmp / "power.zip", "power.mid", tmp / "frames.csv", out], check=True, stdout=subprocess.DEVNULL)
+            report = json.loads(out.read_text())
+            self.assertEqual(report["counts"]["power_frames"], 4)
+            self.assertEqual(report["counts"]["raw_top_five_exact"], 4)
+            self.assertEqual(report["counts"]["abstained"], 2)
+            self.assertEqual(report["judged_accuracy"], 0.5)
+            self.assertEqual(report["coverage"], 0.5)
+
     def test_tempo_edges_and_polyphony(self):
         with tempfile.TemporaryDirectory(prefix='guitar-scorer-test-') as tmp:
             tmp=Path(tmp); midi=mido.MidiFile(type=1,ticks_per_beat=480)
