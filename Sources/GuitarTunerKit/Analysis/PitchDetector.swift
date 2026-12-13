@@ -178,9 +178,20 @@ public struct PitchDetector: Sendable {
         // NSDF is conceptually 1 at lag 0; enforce it even for a silent-ish window.
         nsdf[0] = 1
 
-        guard let peak = selectPeak(minLag: minLag, maxLag: maxLag) else { return nil }
+        guard var peak = selectPeak(minLag: minLag, maxLag: maxLag) else { return nil }
         guard peak.value >= Float(minimumClarity) else { return nil }
 
+        // Inspect independent subwindows only if the normal search found two
+        // plausible periods an octave apart. Never create an unmeasured pitch.
+        if peak.value >= 0.70, peak.value < 0.995, peak.index >= 2 * minLag,
+           let upper = peaks.first(where: {
+               abs(2 * $0.index - peak.index) <= max(2, peak.index / 40)
+                   && $0.value >= Float(max(0.5, minimumClarity))
+           }), PitchSplitWindow.prefersUpper(
+               window, period: parabolicLag(around: peak.index, minLag: minLag, maxLag: maxLag)
+           ) {
+            peak = upper
+        }
         let refinedLag = parabolicLag(around: peak.index, minLag: minLag, maxLag: maxLag)
         guard refinedLag > 0 else { return nil }
 
