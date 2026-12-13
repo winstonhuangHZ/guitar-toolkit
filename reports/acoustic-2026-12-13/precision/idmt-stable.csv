@@ -1,0 +1,673 @@
+case,release,preset,stage,phase,eligible,fresh,held,matched,octave,acquisition_ms,jitter
+Fender Strat Clean Neck SC/G53-40100-1111-00001,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.409749338620045
+Fender Strat Clean Neck SC/G53-40100-1111-00001,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.409749338620045
+Fender Strat Clean Neck SC/G53-40100-1111-00001,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,2.409749338620045
+Fender Strat Clean Neck SC/G53-40100-1111-00001,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,2.409749338620045
+Fender Strat Clean Neck SC/G53-41101-1111-00002,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,3.0935527375777894
+Fender Strat Clean Neck SC/G53-41101-1111-00002,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,3.0935527375777894
+Fender Strat Clean Neck SC/G53-42102-1111-00003,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.242080683820639
+Fender Strat Clean Neck SC/G53-42102-1111-00003,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.242080683820639
+Fender Strat Clean Neck SC/G53-43103-1111-00004,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.461128591235709
+Fender Strat Clean Neck SC/G53-43103-1111-00004,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.461128591235709
+Fender Strat Clean Neck SC/G53-44104-1111-00005,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.927070413295847
+Fender Strat Clean Neck SC/G53-44104-1111-00005,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.927070413295847
+Fender Strat Clean Neck SC/G53-45105-1111-00006,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.9735564595576514
+Fender Strat Clean Neck SC/G53-45105-1111-00006,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.9735564595576514
+Fender Strat Clean Neck SC/G53-45200-1111-00014,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.2402100704270884
+Fender Strat Clean Neck SC/G53-45200-1111-00014,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.2402100704270884
+Fender Strat Clean Neck SC/G53-45200-1111-00014,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,1.2402100704270884
+Fender Strat Clean Neck SC/G53-45200-1111-00014,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,1.2402100704270884
+Fender Strat Clean Neck SC/G53-46106-1111-00007,v0.9.0,chromatic,stable,steady,13,13,0,12,1,100.0,1.8754330428480812
+Fender Strat Clean Neck SC/G53-46106-1111-00007,255e1a2,chromatic,stable,steady,13,13,0,12,1,100.0,1.8754330428480812
+Fender Strat Clean Neck SC/G53-46201-1111-00015,v0.9.0,chromatic,stable,steady,13,13,0,13,0,150.0,2.1255268944404806
+Fender Strat Clean Neck SC/G53-46201-1111-00015,255e1a2,chromatic,stable,steady,13,13,0,13,0,150.0,2.1255268944404806
+Fender Strat Clean Neck SC/G53-47107-1111-00008,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.175054391379056
+Fender Strat Clean Neck SC/G53-47107-1111-00008,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.175054391379056
+Fender Strat Clean Neck SC/G53-47202-1111-00016,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.319016977018654
+Fender Strat Clean Neck SC/G53-47202-1111-00016,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.319016977018654
+Fender Strat Clean Neck SC/G53-48108-1111-00009,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.272102823693586
+Fender Strat Clean Neck SC/G53-48108-1111-00009,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.272102823693586
+Fender Strat Clean Neck SC/G53-48203-1111-00017,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.609585908920643
+Fender Strat Clean Neck SC/G53-48203-1111-00017,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.609585908920643
+Fender Strat Clean Neck SC/G53-49109-1111-00010,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.6264891889301896
+Fender Strat Clean Neck SC/G53-49109-1111-00010,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.6264891889301896
+Fender Strat Clean Neck SC/G53-49204-1111-00018,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.449101632988931
+Fender Strat Clean Neck SC/G53-49204-1111-00018,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.449101632988931
+Fender Strat Clean Neck SC/G53-50110-1111-00011,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.0770106125602616
+Fender Strat Clean Neck SC/G53-50110-1111-00011,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.0770106125602616
+Fender Strat Clean Neck SC/G53-50205-1111-00019,v0.9.0,chromatic,stable,steady,13,13,0,13,0,150.0,1.759030493937779
+Fender Strat Clean Neck SC/G53-50205-1111-00019,255e1a2,chromatic,stable,steady,13,13,0,13,0,150.0,1.759030493937779
+Fender Strat Clean Neck SC/G53-50300-1111-00027,v0.9.0,chromatic,stable,steady,12,12,0,12,0,110.0,0.7641700564745836
+Fender Strat Clean Neck SC/G53-50300-1111-00027,255e1a2,chromatic,stable,steady,12,12,0,12,0,110.0,0.7641700564745836
+Fender Strat Clean Neck SC/G53-50300-1111-00027,v0.9.0,standard,stable,steady,12,12,0,12,0,110.0,0.7641700564745836
+Fender Strat Clean Neck SC/G53-50300-1111-00027,255e1a2,standard,stable,steady,12,12,0,12,0,110.0,0.7641700564745836
+Fender Strat Clean Neck SC/G53-51111-1111-00012,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.7193048153389199
+Fender Strat Clean Neck SC/G53-51111-1111-00012,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.7193048153389199
+Fender Strat Clean Neck SC/G53-51206-1111-00020,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.9696832859355735
+Fender Strat Clean Neck SC/G53-51206-1111-00020,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.9696832859355735
+Fender Strat Clean Neck SC/G53-51301-1111-00028,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.3041412124180805
+Fender Strat Clean Neck SC/G53-51301-1111-00028,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.3041412124180805
+Fender Strat Clean Neck SC/G53-52112-1111-00013,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0365887324891776
+Fender Strat Clean Neck SC/G53-52112-1111-00013,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0365887324891776
+Fender Strat Clean Neck SC/G53-52207-1111-00021,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.7005202097151875
+Fender Strat Clean Neck SC/G53-52207-1111-00021,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.7005202097151875
+Fender Strat Clean Neck SC/G53-52302-1111-00029,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6405674088554386
+Fender Strat Clean Neck SC/G53-52302-1111-00029,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6405674088554386
+Fender Strat Clean Neck SC/G53-53208-1111-00022,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.612187704203801
+Fender Strat Clean Neck SC/G53-53208-1111-00022,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.612187704203801
+Fender Strat Clean Neck SC/G53-53303-1111-00030,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7258331116875609
+Fender Strat Clean Neck SC/G53-53303-1111-00030,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7258331116875609
+Fender Strat Clean Neck SC/G53-54209-1111-00023,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0453298826116375
+Fender Strat Clean Neck SC/G53-54209-1111-00023,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0453298826116375
+Fender Strat Clean Neck SC/G53-54304-1111-00031,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9732449037454851
+Fender Strat Clean Neck SC/G53-54304-1111-00031,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9732449037454851
+Fender Strat Clean Neck SC/G53-55210-1111-00024,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.5773076584709902
+Fender Strat Clean Neck SC/G53-55210-1111-00024,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.5773076584709902
+Fender Strat Clean Neck SC/G53-55305-1111-00032,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8670428238898522
+Fender Strat Clean Neck SC/G53-55305-1111-00032,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8670428238898522
+Fender Strat Clean Neck SC/G53-55400-1111-00040,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.2415224055344773
+Fender Strat Clean Neck SC/G53-55400-1111-00040,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.2415224055344773
+Fender Strat Clean Neck SC/G53-55400-1111-00040,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,1.2415224055344773
+Fender Strat Clean Neck SC/G53-55400-1111-00040,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,1.2415224055344773
+Fender Strat Clean Neck SC/G53-56211-1111-00025,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.651105853829976
+Fender Strat Clean Neck SC/G53-56211-1111-00025,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.651105853829976
+Fender Strat Clean Neck SC/G53-56306-1111-00033,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7375919442155175
+Fender Strat Clean Neck SC/G53-56306-1111-00033,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7375919442155175
+Fender Strat Clean Neck SC/G53-56401-1111-00041,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.7956567153579206
+Fender Strat Clean Neck SC/G53-56401-1111-00041,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.7956567153579206
+Fender Strat Clean Neck SC/G53-57212-1111-00026,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.4589825375298107
+Fender Strat Clean Neck SC/G53-57212-1111-00026,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.4589825375298107
+Fender Strat Clean Neck SC/G53-57307-1111-00034,v0.9.0,chromatic,stable,steady,13,13,0,10,3,100.0,0.3467580071994582
+Fender Strat Clean Neck SC/G53-57307-1111-00034,255e1a2,chromatic,stable,steady,13,13,0,10,3,100.0,0.3467580071994582
+Fender Strat Clean Neck SC/G53-57402-1111-00042,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.2548568816537755
+Fender Strat Clean Neck SC/G53-57402-1111-00042,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.2548568816537755
+Fender Strat Clean Neck SC/G53-58308-1111-00035,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.3507381416405288
+Fender Strat Clean Neck SC/G53-58308-1111-00035,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.3507381416405288
+Fender Strat Clean Neck SC/G53-58403-1111-00043,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.5864608604541504
+Fender Strat Clean Neck SC/G53-58403-1111-00043,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.5864608604541504
+Fender Strat Clean Neck SC/G53-59309-1111-00036,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5345700710223853
+Fender Strat Clean Neck SC/G53-59309-1111-00036,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5345700710223853
+Fender Strat Clean Neck SC/G53-59404-1111-00044,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.566800900220294
+Fender Strat Clean Neck SC/G53-59404-1111-00044,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.566800900220294
+Fender Strat Clean Neck SC/G53-59500-1111-00053,v0.9.0,chromatic,stable,steady,12,12,0,12,0,110.0,0.6719544902817078
+Fender Strat Clean Neck SC/G53-59500-1111-00053,255e1a2,chromatic,stable,steady,12,12,0,12,0,110.0,0.6719544902817078
+Fender Strat Clean Neck SC/G53-59500-1111-00053,v0.9.0,standard,stable,steady,12,12,0,12,0,110.0,0.6719544902817078
+Fender Strat Clean Neck SC/G53-59500-1111-00053,255e1a2,standard,stable,steady,12,12,0,12,0,110.0,0.6719544902817078
+Fender Strat Clean Neck SC/G53-60310-1111-00037,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6196874496891426
+Fender Strat Clean Neck SC/G53-60310-1111-00037,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6196874496891426
+Fender Strat Clean Neck SC/G53-60405-1111-00045,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.011455409586228
+Fender Strat Clean Neck SC/G53-60405-1111-00045,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.011455409586228
+Fender Strat Clean Neck SC/G53-60501-1111-00054,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.5353848710362012
+Fender Strat Clean Neck SC/G53-60501-1111-00054,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.5353848710362012
+Fender Strat Clean Neck SC/G53-61311-1111-00038,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.37466981570569025
+Fender Strat Clean Neck SC/G53-61311-1111-00038,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.37466981570569025
+Fender Strat Clean Neck SC/G53-61406-1111-00046,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.400949880718119
+Fender Strat Clean Neck SC/G53-61406-1111-00046,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.400949880718119
+Fender Strat Clean Neck SC/G53-61502-1111-00055,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6853861422967074
+Fender Strat Clean Neck SC/G53-61502-1111-00055,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6853861422967074
+Fender Strat Clean Neck SC/G53-62312-1111-00039,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.40493681997621933
+Fender Strat Clean Neck SC/G53-62312-1111-00039,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.40493681997621933
+Fender Strat Clean Neck SC/G53-62407-1111-00047,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.512368534532098
+Fender Strat Clean Neck SC/G53-62407-1111-00047,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.512368534532098
+Fender Strat Clean Neck SC/G53-62503-1111-00056,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0357444616458273
+Fender Strat Clean Neck SC/G53-62503-1111-00056,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0357444616458273
+Fender Strat Clean Neck SC/G53-63408-1111-00048,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.65190959178374
+Fender Strat Clean Neck SC/G53-63408-1111-00048,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.65190959178374
+Fender Strat Clean Neck SC/G53-63504-1111-00057,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5298121479139029
+Fender Strat Clean Neck SC/G53-63504-1111-00057,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5298121479139029
+Fender Strat Clean Neck SC/G53-64409-1111-00049,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.7910932512396576
+Fender Strat Clean Neck SC/G53-64409-1111-00049,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.7910932512396576
+Fender Strat Clean Neck SC/G53-64505-1111-00058,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6777919235870264
+Fender Strat Clean Neck SC/G53-64505-1111-00058,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6777919235870264
+Fender Strat Clean Neck SC/G53-64600-1111-00066,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.08398894895138125
+Fender Strat Clean Neck SC/G53-64600-1111-00066,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.08398894895138125
+Fender Strat Clean Neck SC/G53-64600-1111-00066,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.08398894895138125
+Fender Strat Clean Neck SC/G53-64600-1111-00066,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.08398894895138125
+Fender Strat Clean Neck SC/G53-65410-1111-00050,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.74082375888351
+Fender Strat Clean Neck SC/G53-65410-1111-00050,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.74082375888351
+Fender Strat Clean Neck SC/G53-65506-1111-00059,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7622828817164206
+Fender Strat Clean Neck SC/G53-65506-1111-00059,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7622828817164206
+Fender Strat Clean Neck SC/G53-65601-1111-00067,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8540691783409846
+Fender Strat Clean Neck SC/G53-65601-1111-00067,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8540691783409846
+Fender Strat Clean Neck SC/G53-66411-1111-00051,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,3.1206326846449124
+Fender Strat Clean Neck SC/G53-66411-1111-00051,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,3.1206326846449124
+Fender Strat Clean Neck SC/G53-66507-1111-00060,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9228525028663946
+Fender Strat Clean Neck SC/G53-66507-1111-00060,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9228525028663946
+Fender Strat Clean Neck SC/G53-66602-1111-00068,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.35099226288691143
+Fender Strat Clean Neck SC/G53-66602-1111-00068,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.35099226288691143
+Fender Strat Clean Neck SC/G53-67412-1111-00052,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,2.6497941330913526
+Fender Strat Clean Neck SC/G53-67412-1111-00052,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,2.6497941330913526
+Fender Strat Clean Neck SC/G53-67508-1111-00061,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7470871420999536
+Fender Strat Clean Neck SC/G53-67508-1111-00061,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7470871420999536
+Fender Strat Clean Neck SC/G53-67603-1111-00069,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.2693202960260291
+Fender Strat Clean Neck SC/G53-67603-1111-00069,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.2693202960260291
+Fender Strat Clean Neck SC/G53-68509-1111-00062,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5247475561992041
+Fender Strat Clean Neck SC/G53-68509-1111-00062,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5247475561992041
+Fender Strat Clean Neck SC/G53-68604-1111-00070,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.18613110894339932
+Fender Strat Clean Neck SC/G53-68604-1111-00070,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.18613110894339932
+Fender Strat Clean Neck SC/G53-69510-1111-00063,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.201465139224994
+Fender Strat Clean Neck SC/G53-69510-1111-00063,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.201465139224994
+Fender Strat Clean Neck SC/G53-69605-1111-00071,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.30218929646971066
+Fender Strat Clean Neck SC/G53-69605-1111-00071,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.30218929646971066
+Fender Strat Clean Neck SC/G53-70511-1111-00064,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9685695178971571
+Fender Strat Clean Neck SC/G53-70511-1111-00064,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9685695178971571
+Fender Strat Clean Neck SC/G53-70606-1111-00072,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.2669520188469421
+Fender Strat Clean Neck SC/G53-70606-1111-00072,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.2669520188469421
+Fender Strat Clean Neck SC/G53-71512-1111-00065,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7773774681368163
+Fender Strat Clean Neck SC/G53-71512-1111-00065,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7773774681368163
+Fender Strat Clean Neck SC/G53-71607-1111-00073,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.491129386434477
+Fender Strat Clean Neck SC/G53-71607-1111-00073,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.491129386434477
+Fender Strat Clean Neck SC/G53-72608-1111-00074,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.36339036952490433
+Fender Strat Clean Neck SC/G53-72608-1111-00074,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.36339036952490433
+Fender Strat Clean Neck SC/G53-73609-1111-00075,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4676724151851528
+Fender Strat Clean Neck SC/G53-73609-1111-00075,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4676724151851528
+Fender Strat Clean Neck SC/G53-74610-1111-00076,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.48802333042140283
+Fender Strat Clean Neck SC/G53-74610-1111-00076,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.48802333042140283
+Fender Strat Clean Neck SC/G53-75611-1111-00077,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.26087271237498344
+Fender Strat Clean Neck SC/G53-75611-1111-00077,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.26087271237498344
+Fender Strat Clean Neck SC/G53-76612-1111-00078,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4972063319091905
+Fender Strat Clean Neck SC/G53-76612-1111-00078,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4972063319091905
+Ibanez Power Strat Clean Bridge HU/G53-40100-1111-235,v0.9.0,chromatic,stable,steady,12,12,0,12,0,123.0,0.898955981521666
+Ibanez Power Strat Clean Bridge HU/G53-40100-1111-235,255e1a2,chromatic,stable,steady,12,12,0,12,0,123.0,0.898955981521666
+Ibanez Power Strat Clean Bridge HU/G53-40100-1111-235,v0.9.0,standard,stable,steady,12,12,0,12,0,123.0,0.898955981521666
+Ibanez Power Strat Clean Bridge HU/G53-40100-1111-235,255e1a2,standard,stable,steady,12,12,0,12,0,123.0,0.898955981521666
+Ibanez Power Strat Clean Bridge HU/G53-41101-1111-236,v0.9.0,chromatic,stable,steady,12,12,0,12,0,85.0,0.6720586664851275
+Ibanez Power Strat Clean Bridge HU/G53-41101-1111-236,255e1a2,chromatic,stable,steady,12,12,0,12,0,85.0,0.6720586664851275
+Ibanez Power Strat Clean Bridge HU/G53-42102-1111-237,v0.9.0,chromatic,stable,steady,12,12,0,12,0,77.0,0.7135364135062273
+Ibanez Power Strat Clean Bridge HU/G53-42102-1111-237,255e1a2,chromatic,stable,steady,12,12,0,12,0,77.0,0.7135364135062273
+Ibanez Power Strat Clean Bridge HU/G53-43103-1111-238,v0.9.0,chromatic,stable,steady,12,12,0,12,0,123.0,0.9235325513779745
+Ibanez Power Strat Clean Bridge HU/G53-43103-1111-238,255e1a2,chromatic,stable,steady,12,12,0,12,0,123.0,0.9235325513779745
+Ibanez Power Strat Clean Bridge HU/G53-44104-1111-239,v0.9.0,chromatic,stable,steady,12,12,0,12,0,77.0,1.7587597909475716
+Ibanez Power Strat Clean Bridge HU/G53-44104-1111-239,255e1a2,chromatic,stable,steady,12,12,0,12,0,77.0,1.7587597909475716
+Ibanez Power Strat Clean Bridge HU/G53-45105-1111-240,v0.9.0,chromatic,stable,steady,12,12,0,12,0,77.0,0.5196936207344399
+Ibanez Power Strat Clean Bridge HU/G53-45105-1111-240,255e1a2,chromatic,stable,steady,12,12,0,12,0,77.0,0.5196936207344399
+Ibanez Power Strat Clean Bridge HU/G53-45200-1111-248,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0646610283986957
+Ibanez Power Strat Clean Bridge HU/G53-45200-1111-248,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0646610283986957
+Ibanez Power Strat Clean Bridge HU/G53-45200-1111-248,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,1.0646610283986957
+Ibanez Power Strat Clean Bridge HU/G53-45200-1111-248,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,1.0646610283986957
+Ibanez Power Strat Clean Bridge HU/G53-46106-1111-241,v0.9.0,chromatic,stable,steady,12,12,0,12,0,85.0,0.8319665204695803
+Ibanez Power Strat Clean Bridge HU/G53-46106-1111-241,255e1a2,chromatic,stable,steady,12,12,0,12,0,85.0,0.8319665204695803
+Ibanez Power Strat Clean Bridge HU/G53-46201-1111-249,v0.9.0,chromatic,stable,steady,12,12,0,12,0,96.0,1.05516813917392
+Ibanez Power Strat Clean Bridge HU/G53-46201-1111-249,255e1a2,chromatic,stable,steady,12,12,0,12,0,96.0,1.05516813917392
+Ibanez Power Strat Clean Bridge HU/G53-47107-1111-242,v0.9.0,chromatic,stable,steady,12,12,0,12,0,85.0,1.2880124315632735
+Ibanez Power Strat Clean Bridge HU/G53-47107-1111-242,255e1a2,chromatic,stable,steady,12,12,0,12,0,85.0,1.2880124315632735
+Ibanez Power Strat Clean Bridge HU/G53-47202-1111-250,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7797340523209172
+Ibanez Power Strat Clean Bridge HU/G53-47202-1111-250,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7797340523209172
+Ibanez Power Strat Clean Bridge HU/G53-48108-1111-243,v0.9.0,chromatic,stable,steady,12,12,0,12,0,123.0,2.4851341618786313
+Ibanez Power Strat Clean Bridge HU/G53-48108-1111-243,255e1a2,chromatic,stable,steady,12,12,0,12,0,123.0,2.4851341618786313
+Ibanez Power Strat Clean Bridge HU/G53-48203-1111-251,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9232415696974534
+Ibanez Power Strat Clean Bridge HU/G53-48203-1111-251,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9232415696974534
+Ibanez Power Strat Clean Bridge HU/G53-49109-1111-244,v0.9.0,chromatic,stable,steady,12,12,0,12,0,77.0,2.0897633346713533
+Ibanez Power Strat Clean Bridge HU/G53-49109-1111-244,255e1a2,chromatic,stable,steady,12,12,0,12,0,77.0,2.0897633346713533
+Ibanez Power Strat Clean Bridge HU/G53-49204-1111-252,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,0.9822832831513404
+Ibanez Power Strat Clean Bridge HU/G53-49204-1111-252,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,0.9822832831513404
+Ibanez Power Strat Clean Bridge HU/G53-50110-1111-245,v0.9.0,chromatic,stable,steady,12,12,0,12,0,74.0,0.7630646935067292
+Ibanez Power Strat Clean Bridge HU/G53-50110-1111-245,255e1a2,chromatic,stable,steady,12,12,0,12,0,74.0,0.7630646935067292
+Ibanez Power Strat Clean Bridge HU/G53-50205-1111-253,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5623265961430801
+Ibanez Power Strat Clean Bridge HU/G53-50205-1111-253,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5623265961430801
+Ibanez Power Strat Clean Bridge HU/G53-50300-1111-261,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6207748051974916
+Ibanez Power Strat Clean Bridge HU/G53-50300-1111-261,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6207748051974916
+Ibanez Power Strat Clean Bridge HU/G53-50300-1111-261,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.6207748051974916
+Ibanez Power Strat Clean Bridge HU/G53-50300-1111-261,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.6207748051974916
+Ibanez Power Strat Clean Bridge HU/G53-51111-1111-246,v0.9.0,chromatic,stable,steady,12,12,0,12,0,177.0,1.3374355790451395
+Ibanez Power Strat Clean Bridge HU/G53-51111-1111-246,255e1a2,chromatic,stable,steady,12,12,0,12,0,177.0,1.3374355790451395
+Ibanez Power Strat Clean Bridge HU/G53-51206-1111-254,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9237016560973669
+Ibanez Power Strat Clean Bridge HU/G53-51206-1111-254,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9237016560973669
+Ibanez Power Strat Clean Bridge HU/G53-51301-1111-262,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8572052951494956
+Ibanez Power Strat Clean Bridge HU/G53-51301-1111-262,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8572052951494956
+Ibanez Power Strat Clean Bridge HU/G53-52112-1111-247,v0.9.0,chromatic,stable,steady,12,12,0,12,0,117.0,1.7284130841055076
+Ibanez Power Strat Clean Bridge HU/G53-52112-1111-247,255e1a2,chromatic,stable,steady,12,12,0,12,0,117.0,1.7284130841055076
+Ibanez Power Strat Clean Bridge HU/G53-52207-1111-255,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.443138624611957
+Ibanez Power Strat Clean Bridge HU/G53-52207-1111-255,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.443138624611957
+Ibanez Power Strat Clean Bridge HU/G53-52302-1111-263,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5567939537652153
+Ibanez Power Strat Clean Bridge HU/G53-52302-1111-263,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5567939537652153
+Ibanez Power Strat Clean Bridge HU/G53-53208-1111-256,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0596358913241168
+Ibanez Power Strat Clean Bridge HU/G53-53208-1111-256,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0596358913241168
+Ibanez Power Strat Clean Bridge HU/G53-53303-1111-264,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4929212272185791
+Ibanez Power Strat Clean Bridge HU/G53-53303-1111-264,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4929212272185791
+Ibanez Power Strat Clean Bridge HU/G53-54209-1111-257,v0.9.0,chromatic,stable,steady,12,12,0,12,0,87.0,1.5404696407961163
+Ibanez Power Strat Clean Bridge HU/G53-54209-1111-257,255e1a2,chromatic,stable,steady,12,12,0,12,0,87.0,1.5404696407961163
+Ibanez Power Strat Clean Bridge HU/G53-54304-1111-265,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.36717728181263354
+Ibanez Power Strat Clean Bridge HU/G53-54304-1111-265,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.36717728181263354
+Ibanez Power Strat Clean Bridge HU/G53-55210-1111-258,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.470676623289449
+Ibanez Power Strat Clean Bridge HU/G53-55210-1111-258,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.470676623289449
+Ibanez Power Strat Clean Bridge HU/G53-55305-1111-266,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7624997409760758
+Ibanez Power Strat Clean Bridge HU/G53-55305-1111-266,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7624997409760758
+Ibanez Power Strat Clean Bridge HU/G53-55400-1111-274,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.20986216030722918
+Ibanez Power Strat Clean Bridge HU/G53-55400-1111-274,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.20986216030722918
+Ibanez Power Strat Clean Bridge HU/G53-55400-1111-274,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.20986216030722918
+Ibanez Power Strat Clean Bridge HU/G53-55400-1111-274,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.20986216030722918
+Ibanez Power Strat Clean Bridge HU/G53-56211-1111-259,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,1.199359871872272
+Ibanez Power Strat Clean Bridge HU/G53-56211-1111-259,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,1.199359871872272
+Ibanez Power Strat Clean Bridge HU/G53-56306-1111-267,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7341752372980317
+Ibanez Power Strat Clean Bridge HU/G53-56306-1111-267,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7341752372980317
+Ibanez Power Strat Clean Bridge HU/G53-56401-1111-275,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.191407453251464
+Ibanez Power Strat Clean Bridge HU/G53-56401-1111-275,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.191407453251464
+Ibanez Power Strat Clean Bridge HU/G53-57212-1111-260,v0.9.0,chromatic,stable,steady,12,12,0,12,0,92.0,1.2162021517475794
+Ibanez Power Strat Clean Bridge HU/G53-57212-1111-260,255e1a2,chromatic,stable,steady,12,12,0,12,0,92.0,1.2162021517475794
+Ibanez Power Strat Clean Bridge HU/G53-57307-1111-268,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9124998703129266
+Ibanez Power Strat Clean Bridge HU/G53-57307-1111-268,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9124998703129266
+Ibanez Power Strat Clean Bridge HU/G53-57402-1111-276,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,0.6179840232352458
+Ibanez Power Strat Clean Bridge HU/G53-57402-1111-276,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,0.6179840232352458
+Ibanez Power Strat Clean Bridge HU/G53-58308-1111-269,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.447868042958417
+Ibanez Power Strat Clean Bridge HU/G53-58308-1111-269,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.447868042958417
+Ibanez Power Strat Clean Bridge HU/G53-58403-1111-277,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,1.2696682644866844
+Ibanez Power Strat Clean Bridge HU/G53-58403-1111-277,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,1.2696682644866844
+Ibanez Power Strat Clean Bridge HU/G53-59309-1111-270,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.1158250333395878
+Ibanez Power Strat Clean Bridge HU/G53-59309-1111-270,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.1158250333395878
+Ibanez Power Strat Clean Bridge HU/G53-59404-1111-278,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,1.096648908122424
+Ibanez Power Strat Clean Bridge HU/G53-59404-1111-278,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,1.096648908122424
+Ibanez Power Strat Clean Bridge HU/G53-59500-1111-287,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5894985203538197
+Ibanez Power Strat Clean Bridge HU/G53-59500-1111-287,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5894985203538197
+Ibanez Power Strat Clean Bridge HU/G53-59500-1111-287,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.5894985203538197
+Ibanez Power Strat Clean Bridge HU/G53-59500-1111-287,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.5894985203538197
+Ibanez Power Strat Clean Bridge HU/G53-60310-1111-271,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.1517887536178406
+Ibanez Power Strat Clean Bridge HU/G53-60310-1111-271,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.1517887536178406
+Ibanez Power Strat Clean Bridge HU/G53-60405-1111-279,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.1958677268157816
+Ibanez Power Strat Clean Bridge HU/G53-60405-1111-279,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.1958677268157816
+Ibanez Power Strat Clean Bridge HU/G53-60501-1111-288,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.2601227930879665
+Ibanez Power Strat Clean Bridge HU/G53-60501-1111-288,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.2601227930879665
+Ibanez Power Strat Clean Bridge HU/G53-61311-1111-272,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7338528942822653
+Ibanez Power Strat Clean Bridge HU/G53-61311-1111-272,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7338528942822653
+Ibanez Power Strat Clean Bridge HU/G53-61406-1111-280,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9113053789683186
+Ibanez Power Strat Clean Bridge HU/G53-61406-1111-280,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9113053789683186
+Ibanez Power Strat Clean Bridge HU/G53-61502-1111-289,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.28370047433099277
+Ibanez Power Strat Clean Bridge HU/G53-61502-1111-289,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.28370047433099277
+Ibanez Power Strat Clean Bridge HU/G53-62312-1111-273,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.3885232722528096
+Ibanez Power Strat Clean Bridge HU/G53-62312-1111-273,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.3885232722528096
+Ibanez Power Strat Clean Bridge HU/G53-62407-1111-281,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.3507036079427193
+Ibanez Power Strat Clean Bridge HU/G53-62407-1111-281,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.3507036079427193
+Ibanez Power Strat Clean Bridge HU/G53-62503-1111-290,v0.9.0,chromatic,stable,steady,12,12,0,12,0,76.0,0.5406863293090766
+Ibanez Power Strat Clean Bridge HU/G53-62503-1111-290,255e1a2,chromatic,stable,steady,12,12,0,12,0,76.0,0.5406863293090766
+Ibanez Power Strat Clean Bridge HU/G53-63408-1111-282,v0.9.0,chromatic,stable,steady,12,12,0,12,0,91.0,1.0852602145822863
+Ibanez Power Strat Clean Bridge HU/G53-63408-1111-282,255e1a2,chromatic,stable,steady,12,12,0,12,0,91.0,1.0852602145822863
+Ibanez Power Strat Clean Bridge HU/G53-63504-1111-291,v0.9.0,chromatic,stable,steady,12,12,0,12,0,85.0,0.3527580207539612
+Ibanez Power Strat Clean Bridge HU/G53-63504-1111-291,255e1a2,chromatic,stable,steady,12,12,0,12,0,85.0,0.3527580207539612
+Ibanez Power Strat Clean Bridge HU/G53-64409-1111-283,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.30842703992799625
+Ibanez Power Strat Clean Bridge HU/G53-64409-1111-283,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.30842703992799625
+Ibanez Power Strat Clean Bridge HU/G53-64505-1111-292,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.1900950118050222
+Ibanez Power Strat Clean Bridge HU/G53-64505-1111-292,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.1900950118050222
+Ibanez Power Strat Clean Bridge HU/G53-64600-1111-300,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.3141512302027838
+Ibanez Power Strat Clean Bridge HU/G53-64600-1111-300,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.3141512302027838
+Ibanez Power Strat Clean Bridge HU/G53-64600-1111-300,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.3141512302027838
+Ibanez Power Strat Clean Bridge HU/G53-64600-1111-300,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.3141512302027838
+Ibanez Power Strat Clean Bridge HU/G53-65410-1111-284,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0187920694347428
+Ibanez Power Strat Clean Bridge HU/G53-65410-1111-284,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0187920694347428
+Ibanez Power Strat Clean Bridge HU/G53-65506-1111-293,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,0.28049805449173093
+Ibanez Power Strat Clean Bridge HU/G53-65506-1111-293,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,0.28049805449173093
+Ibanez Power Strat Clean Bridge HU/G53-65601-1111-301,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.3238441051582349
+Ibanez Power Strat Clean Bridge HU/G53-65601-1111-301,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.3238441051582349
+Ibanez Power Strat Clean Bridge HU/G53-66411-1111-285,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,0.5338509698231775
+Ibanez Power Strat Clean Bridge HU/G53-66411-1111-285,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,0.5338509698231775
+Ibanez Power Strat Clean Bridge HU/G53-66507-1111-294,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5104839251266279
+Ibanez Power Strat Clean Bridge HU/G53-66507-1111-294,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5104839251266279
+Ibanez Power Strat Clean Bridge HU/G53-66602-1111-302,v0.9.0,chromatic,stable,steady,12,12,0,12,0,93.0,0.31270263588597
+Ibanez Power Strat Clean Bridge HU/G53-66602-1111-302,255e1a2,chromatic,stable,steady,12,12,0,12,0,93.0,0.31270263588597
+Ibanez Power Strat Clean Bridge HU/G53-67412-1111-286,v0.9.0,chromatic,stable,steady,12,12,0,12,0,90.0,0.6986481072305479
+Ibanez Power Strat Clean Bridge HU/G53-67412-1111-286,255e1a2,chromatic,stable,steady,12,12,0,12,0,90.0,0.6986481072305479
+Ibanez Power Strat Clean Bridge HU/G53-67508-1111-295,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4435048489008932
+Ibanez Power Strat Clean Bridge HU/G53-67508-1111-295,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4435048489008932
+Ibanez Power Strat Clean Bridge HU/G53-67603-1111-303,v0.9.0,chromatic,stable,steady,12,12,0,12,0,76.0,0.4204792806631388
+Ibanez Power Strat Clean Bridge HU/G53-67603-1111-303,255e1a2,chromatic,stable,steady,12,12,0,12,0,76.0,0.4204792806631388
+Ibanez Power Strat Clean Bridge HU/G53-68509-1111-296,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0902886991865222
+Ibanez Power Strat Clean Bridge HU/G53-68509-1111-296,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0902886991865222
+Ibanez Power Strat Clean Bridge HU/G53-68604-1111-304,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.44559612385740116
+Ibanez Power Strat Clean Bridge HU/G53-68604-1111-304,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.44559612385740116
+Ibanez Power Strat Clean Bridge HU/G53-69510-1111-297,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,0.21548226306023902
+Ibanez Power Strat Clean Bridge HU/G53-69510-1111-297,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,0.21548226306023902
+Ibanez Power Strat Clean Bridge HU/G53-69605-1111-305,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.46268478670661495
+Ibanez Power Strat Clean Bridge HU/G53-69605-1111-305,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.46268478670661495
+Ibanez Power Strat Clean Bridge HU/G53-70511-1111-298,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,0.45578508009615326
+Ibanez Power Strat Clean Bridge HU/G53-70511-1111-298,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,0.45578508009615326
+Ibanez Power Strat Clean Bridge HU/G53-70606-1111-306,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.34188731219664376
+Ibanez Power Strat Clean Bridge HU/G53-70606-1111-306,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.34188731219664376
+Ibanez Power Strat Clean Bridge HU/G53-71512-1111-299,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.10928532800901491
+Ibanez Power Strat Clean Bridge HU/G53-71512-1111-299,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.10928532800901491
+Ibanez Power Strat Clean Bridge HU/G53-71607-1111-307,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.440757765874104
+Ibanez Power Strat Clean Bridge HU/G53-71607-1111-307,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.440757765874104
+Ibanez Power Strat Clean Bridge HU/G53-72608-1111-308,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8844689069943665
+Ibanez Power Strat Clean Bridge HU/G53-72608-1111-308,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8844689069943665
+Ibanez Power Strat Clean Bridge HU/G53-73609-1111-309,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.36881551920696876
+Ibanez Power Strat Clean Bridge HU/G53-73609-1111-309,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.36881551920696876
+Ibanez Power Strat Clean Bridge HU/G53-74610-1111-310,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,0.45782224915006486
+Ibanez Power Strat Clean Bridge HU/G53-74610-1111-310,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,0.45782224915006486
+Ibanez Power Strat Clean Bridge HU/G53-75611-1111-311,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.2331543825934932
+Ibanez Power Strat Clean Bridge HU/G53-75611-1111-311,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.2331543825934932
+Ibanez Power Strat Clean Bridge HU/G53-76612-1111-312,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.42698182895657055
+Ibanez Power Strat Clean Bridge HU/G53-76612-1111-312,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.42698182895657055
+Ibanez Power Strat Clean Bridge+Neck SC/G53-40100-1111-157,v0.9.0,chromatic,stable,steady,12,12,0,12,0,73.0,1.3658720925635912
+Ibanez Power Strat Clean Bridge+Neck SC/G53-40100-1111-157,255e1a2,chromatic,stable,steady,12,12,0,12,0,73.0,1.3658720925635912
+Ibanez Power Strat Clean Bridge+Neck SC/G53-40100-1111-157,v0.9.0,standard,stable,steady,12,12,0,12,0,73.0,1.3658720925635912
+Ibanez Power Strat Clean Bridge+Neck SC/G53-40100-1111-157,255e1a2,standard,stable,steady,12,12,0,12,0,73.0,1.3658720925635912
+Ibanez Power Strat Clean Bridge+Neck SC/G53-41101-1111-158,v0.9.0,chromatic,stable,steady,12,12,0,12,0,124.0,1.601731825231929
+Ibanez Power Strat Clean Bridge+Neck SC/G53-41101-1111-158,255e1a2,chromatic,stable,steady,12,12,0,12,0,124.0,1.601731825231929
+Ibanez Power Strat Clean Bridge+Neck SC/G53-42102-1111-159,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.1203061015719427
+Ibanez Power Strat Clean Bridge+Neck SC/G53-42102-1111-159,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.1203061015719427
+Ibanez Power Strat Clean Bridge+Neck SC/G53-43103-1111-160,v0.9.0,chromatic,stable,steady,12,12,0,12,0,129.0,1.3115258628257518
+Ibanez Power Strat Clean Bridge+Neck SC/G53-43103-1111-160,255e1a2,chromatic,stable,steady,12,12,0,12,0,129.0,1.3115258628257518
+Ibanez Power Strat Clean Bridge+Neck SC/G53-44104-1111-161,v0.9.0,chromatic,stable,steady,12,12,0,12,0,113.0,1.2962462336250686
+Ibanez Power Strat Clean Bridge+Neck SC/G53-44104-1111-161,255e1a2,chromatic,stable,steady,12,12,0,12,0,113.0,1.2962462336250686
+Ibanez Power Strat Clean Bridge+Neck SC/G53-45105-1111-162,v0.9.0,chromatic,stable,steady,13,13,0,13,0,250.0,0.8009827478171188
+Ibanez Power Strat Clean Bridge+Neck SC/G53-45105-1111-162,255e1a2,chromatic,stable,steady,13,13,0,13,0,250.0,0.8009827478171188
+Ibanez Power Strat Clean Bridge+Neck SC/G53-45200-1111-170,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8646077083852772
+Ibanez Power Strat Clean Bridge+Neck SC/G53-45200-1111-170,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8646077083852772
+Ibanez Power Strat Clean Bridge+Neck SC/G53-45200-1111-170,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.8646077083852772
+Ibanez Power Strat Clean Bridge+Neck SC/G53-45200-1111-170,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.8646077083852772
+Ibanez Power Strat Clean Bridge+Neck SC/G53-46106-1111-163,v0.9.0,chromatic,stable,steady,12,12,0,12,0,96.0,1.1393706065922613
+Ibanez Power Strat Clean Bridge+Neck SC/G53-46106-1111-163,255e1a2,chromatic,stable,steady,12,12,0,12,0,96.0,1.1393706065922613
+Ibanez Power Strat Clean Bridge+Neck SC/G53-46201-1111-171,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6393607542989336
+Ibanez Power Strat Clean Bridge+Neck SC/G53-46201-1111-171,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6393607542989336
+Ibanez Power Strat Clean Bridge+Neck SC/G53-47107-1111-164,v0.9.0,chromatic,stable,steady,12,12,0,12,0,86.0,1.427054123702736
+Ibanez Power Strat Clean Bridge+Neck SC/G53-47107-1111-164,255e1a2,chromatic,stable,steady,12,12,0,12,0,86.0,1.427054123702736
+Ibanez Power Strat Clean Bridge+Neck SC/G53-47202-1111-172,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5576852941831636
+Ibanez Power Strat Clean Bridge+Neck SC/G53-47202-1111-172,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5576852941831636
+Ibanez Power Strat Clean Bridge+Neck SC/G53-48108-1111-165,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.6362381636090884
+Ibanez Power Strat Clean Bridge+Neck SC/G53-48108-1111-165,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.6362381636090884
+Ibanez Power Strat Clean Bridge+Neck SC/G53-48203-1111-173,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6755787632189213
+Ibanez Power Strat Clean Bridge+Neck SC/G53-48203-1111-173,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6755787632189213
+Ibanez Power Strat Clean Bridge+Neck SC/G53-49109-1111-166,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.1568767041420966
+Ibanez Power Strat Clean Bridge+Neck SC/G53-49109-1111-166,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.1568767041420966
+Ibanez Power Strat Clean Bridge+Neck SC/G53-49204-1111-174,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6248333124017365
+Ibanez Power Strat Clean Bridge+Neck SC/G53-49204-1111-174,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6248333124017365
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50110-1111-167,v0.9.0,chromatic,stable,steady,12,12,0,12,0,84.0,0.6238418877702976
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50110-1111-167,255e1a2,chromatic,stable,steady,12,12,0,12,0,84.0,0.6238418877702976
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50205-1111-175,v0.9.0,chromatic,stable,steady,13,13,0,8,5,100.0,0.08671465242901025
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50205-1111-175,255e1a2,chromatic,stable,steady,13,13,0,8,5,100.0,0.08671465242901025
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50300-1111-183,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6510980786858686
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50300-1111-183,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6510980786858686
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50300-1111-183,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.6510980786858686
+Ibanez Power Strat Clean Bridge+Neck SC/G53-50300-1111-183,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.6510980786858686
+Ibanez Power Strat Clean Bridge+Neck SC/G53-51111-1111-168,v0.9.0,chromatic,stable,steady,12,12,0,12,0,86.0,0.49072578691134944
+Ibanez Power Strat Clean Bridge+Neck SC/G53-51111-1111-168,255e1a2,chromatic,stable,steady,12,12,0,12,0,86.0,0.49072578691134944
+Ibanez Power Strat Clean Bridge+Neck SC/G53-51206-1111-176,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.2752976875332777
+Ibanez Power Strat Clean Bridge+Neck SC/G53-51206-1111-176,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.2752976875332777
+Ibanez Power Strat Clean Bridge+Neck SC/G53-51301-1111-184,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8407097448873594
+Ibanez Power Strat Clean Bridge+Neck SC/G53-51301-1111-184,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8407097448873594
+Ibanez Power Strat Clean Bridge+Neck SC/G53-52112-1111-169,v0.9.0,chromatic,stable,steady,13,13,0,13,0,200.0,1.2969198617684028
+Ibanez Power Strat Clean Bridge+Neck SC/G53-52112-1111-169,255e1a2,chromatic,stable,steady,13,13,0,13,0,200.0,1.2969198617684028
+Ibanez Power Strat Clean Bridge+Neck SC/G53-52207-1111-177,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6607624271626555
+Ibanez Power Strat Clean Bridge+Neck SC/G53-52207-1111-177,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6607624271626555
+Ibanez Power Strat Clean Bridge+Neck SC/G53-52302-1111-185,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4566868440349094
+Ibanez Power Strat Clean Bridge+Neck SC/G53-52302-1111-185,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4566868440349094
+Ibanez Power Strat Clean Bridge+Neck SC/G53-53208-1111-178,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.34616085217184345
+Ibanez Power Strat Clean Bridge+Neck SC/G53-53208-1111-178,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.34616085217184345
+Ibanez Power Strat Clean Bridge+Neck SC/G53-53303-1111-186,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.3486105648411081
+Ibanez Power Strat Clean Bridge+Neck SC/G53-53303-1111-186,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.3486105648411081
+Ibanez Power Strat Clean Bridge+Neck SC/G53-54209-1111-179,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6196631731337292
+Ibanez Power Strat Clean Bridge+Neck SC/G53-54209-1111-179,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6196631731337292
+Ibanez Power Strat Clean Bridge+Neck SC/G53-54304-1111-187,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6288880969780165
+Ibanez Power Strat Clean Bridge+Neck SC/G53-54304-1111-187,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6288880969780165
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55210-1111-180,v0.9.0,chromatic,stable,steady,13,13,0,13,0,150.0,0.7699408094392431
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55210-1111-180,255e1a2,chromatic,stable,steady,13,13,0,13,0,150.0,0.7699408094392431
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55305-1111-188,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.34901905639904984
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55305-1111-188,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.34901905639904984
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55400-1111-196,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9733969989626778
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55400-1111-196,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9733969989626778
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55400-1111-196,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.9733969989626778
+Ibanez Power Strat Clean Bridge+Neck SC/G53-55400-1111-196,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.9733969989626778
+Ibanez Power Strat Clean Bridge+Neck SC/G53-56211-1111-181,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.40824626382385854
+Ibanez Power Strat Clean Bridge+Neck SC/G53-56211-1111-181,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.40824626382385854
+Ibanez Power Strat Clean Bridge+Neck SC/G53-56306-1111-189,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6737683526257926
+Ibanez Power Strat Clean Bridge+Neck SC/G53-56306-1111-189,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6737683526257926
+Ibanez Power Strat Clean Bridge+Neck SC/G53-56401-1111-197,v0.9.0,chromatic,stable,steady,12,12,0,12,0,93.0,1.162563841761296
+Ibanez Power Strat Clean Bridge+Neck SC/G53-56401-1111-197,255e1a2,chromatic,stable,steady,12,12,0,12,0,93.0,1.162563841761296
+Ibanez Power Strat Clean Bridge+Neck SC/G53-57212-1111-182,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.31040394018152934
+Ibanez Power Strat Clean Bridge+Neck SC/G53-57212-1111-182,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.31040394018152934
+Ibanez Power Strat Clean Bridge+Neck SC/G53-57307-1111-190,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9103674718572646
+Ibanez Power Strat Clean Bridge+Neck SC/G53-57307-1111-190,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9103674718572646
+Ibanez Power Strat Clean Bridge+Neck SC/G53-57402-1111-198,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9165881977947945
+Ibanez Power Strat Clean Bridge+Neck SC/G53-57402-1111-198,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9165881977947945
+Ibanez Power Strat Clean Bridge+Neck SC/G53-58308-1111-191,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9006505475348809
+Ibanez Power Strat Clean Bridge+Neck SC/G53-58308-1111-191,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9006505475348809
+Ibanez Power Strat Clean Bridge+Neck SC/G53-58403-1111-199,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9484855563424788
+Ibanez Power Strat Clean Bridge+Neck SC/G53-58403-1111-199,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9484855563424788
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59309-1111-192,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0881413899036307
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59309-1111-192,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0881413899036307
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59404-1111-200,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.2485257211314391
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59404-1111-200,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.2485257211314391
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59500-1111-209,v0.9.0,chromatic,stable,steady,12,12,0,12,0,94.0,0.5039357834746393
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59500-1111-209,255e1a2,chromatic,stable,steady,12,12,0,12,0,94.0,0.5039357834746393
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59500-1111-209,v0.9.0,standard,stable,steady,12,12,0,12,0,94.0,0.5039357834746393
+Ibanez Power Strat Clean Bridge+Neck SC/G53-59500-1111-209,255e1a2,standard,stable,steady,12,12,0,12,0,94.0,0.5039357834746393
+Ibanez Power Strat Clean Bridge+Neck SC/G53-60310-1111-193,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4407270723171728
+Ibanez Power Strat Clean Bridge+Neck SC/G53-60310-1111-193,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4407270723171728
+Ibanez Power Strat Clean Bridge+Neck SC/G53-60405-1111-201,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8990387627091752
+Ibanez Power Strat Clean Bridge+Neck SC/G53-60405-1111-201,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8990387627091752
+Ibanez Power Strat Clean Bridge+Neck SC/G53-60501-1111-210,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7145095045127483
+Ibanez Power Strat Clean Bridge+Neck SC/G53-60501-1111-210,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7145095045127483
+Ibanez Power Strat Clean Bridge+Neck SC/G53-61311-1111-194,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4749748847588348
+Ibanez Power Strat Clean Bridge+Neck SC/G53-61311-1111-194,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4749748847588348
+Ibanez Power Strat Clean Bridge+Neck SC/G53-61406-1111-202,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.154406545555723
+Ibanez Power Strat Clean Bridge+Neck SC/G53-61406-1111-202,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.154406545555723
+Ibanez Power Strat Clean Bridge+Neck SC/G53-61502-1111-211,v0.9.0,chromatic,stable,steady,12,12,0,12,0,96.0,0.5862300304854401
+Ibanez Power Strat Clean Bridge+Neck SC/G53-61502-1111-211,255e1a2,chromatic,stable,steady,12,12,0,12,0,96.0,0.5862300304854401
+Ibanez Power Strat Clean Bridge+Neck SC/G53-62312-1111-195,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.0372885502002838
+Ibanez Power Strat Clean Bridge+Neck SC/G53-62312-1111-195,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.0372885502002838
+Ibanez Power Strat Clean Bridge+Neck SC/G53-62407-1111-203,v0.9.0,chromatic,stable,steady,12,12,0,12,0,93.0,0.7567161577055412
+Ibanez Power Strat Clean Bridge+Neck SC/G53-62407-1111-203,255e1a2,chromatic,stable,steady,12,12,0,12,0,93.0,0.7567161577055412
+Ibanez Power Strat Clean Bridge+Neck SC/G53-62503-1111-212,v0.9.0,chromatic,stable,steady,12,12,0,12,0,83.0,0.8900520740339909
+Ibanez Power Strat Clean Bridge+Neck SC/G53-62503-1111-212,255e1a2,chromatic,stable,steady,12,12,0,12,0,83.0,0.8900520740339909
+Ibanez Power Strat Clean Bridge+Neck SC/G53-63408-1111-204,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.6043202095214646
+Ibanez Power Strat Clean Bridge+Neck SC/G53-63408-1111-204,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.6043202095214646
+Ibanez Power Strat Clean Bridge+Neck SC/G53-63504-1111-213,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,0.5098195399291615
+Ibanez Power Strat Clean Bridge+Neck SC/G53-63504-1111-213,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,0.5098195399291615
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64409-1111-205,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6721736379516965
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64409-1111-205,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6721736379516965
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64505-1111-214,v0.9.0,chromatic,stable,steady,12,12,0,12,0,93.0,0.6862105174735308
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64505-1111-214,255e1a2,chromatic,stable,steady,12,12,0,12,0,93.0,0.6862105174735308
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64600-1111-222,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.30673664827632585
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64600-1111-222,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.30673664827632585
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64600-1111-222,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.30673664827632585
+Ibanez Power Strat Clean Bridge+Neck SC/G53-64600-1111-222,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.30673664827632585
+Ibanez Power Strat Clean Bridge+Neck SC/G53-65410-1111-206,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9837570905944993
+Ibanez Power Strat Clean Bridge+Neck SC/G53-65410-1111-206,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9837570905944993
+Ibanez Power Strat Clean Bridge+Neck SC/G53-65506-1111-215,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.2193222932150147
+Ibanez Power Strat Clean Bridge+Neck SC/G53-65506-1111-215,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.2193222932150147
+Ibanez Power Strat Clean Bridge+Neck SC/G53-65601-1111-223,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,0.39636172506970413
+Ibanez Power Strat Clean Bridge+Neck SC/G53-65601-1111-223,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,0.39636172506970413
+Ibanez Power Strat Clean Bridge+Neck SC/G53-66411-1111-207,v0.9.0,chromatic,stable,steady,12,12,0,12,0,81.0,1.2557470739416778
+Ibanez Power Strat Clean Bridge+Neck SC/G53-66411-1111-207,255e1a2,chromatic,stable,steady,12,12,0,12,0,81.0,1.2557470739416778
+Ibanez Power Strat Clean Bridge+Neck SC/G53-66507-1111-216,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5167883205935876
+Ibanez Power Strat Clean Bridge+Neck SC/G53-66507-1111-216,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5167883205935876
+Ibanez Power Strat Clean Bridge+Neck SC/G53-66602-1111-224,v0.9.0,chromatic,stable,steady,12,12,0,12,0,92.0,0.7272898496663506
+Ibanez Power Strat Clean Bridge+Neck SC/G53-66602-1111-224,255e1a2,chromatic,stable,steady,12,12,0,12,0,92.0,0.7272898496663506
+Ibanez Power Strat Clean Bridge+Neck SC/G53-67412-1111-208,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.9993001885343097
+Ibanez Power Strat Clean Bridge+Neck SC/G53-67412-1111-208,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.9993001885343097
+Ibanez Power Strat Clean Bridge+Neck SC/G53-67508-1111-217,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7103768340971838
+Ibanez Power Strat Clean Bridge+Neck SC/G53-67508-1111-217,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7103768340971838
+Ibanez Power Strat Clean Bridge+Neck SC/G53-67603-1111-225,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7881529680199163
+Ibanez Power Strat Clean Bridge+Neck SC/G53-67603-1111-225,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7881529680199163
+Ibanez Power Strat Clean Bridge+Neck SC/G53-68509-1111-218,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.4650139041047618
+Ibanez Power Strat Clean Bridge+Neck SC/G53-68509-1111-218,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.4650139041047618
+Ibanez Power Strat Clean Bridge+Neck SC/G53-68604-1111-226,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7531174151760487
+Ibanez Power Strat Clean Bridge+Neck SC/G53-68604-1111-226,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7531174151760487
+Ibanez Power Strat Clean Bridge+Neck SC/G53-69510-1111-219,v0.9.0,chromatic,stable,steady,12,12,0,12,0,93.0,0.335787430079638
+Ibanez Power Strat Clean Bridge+Neck SC/G53-69510-1111-219,255e1a2,chromatic,stable,steady,12,12,0,12,0,93.0,0.335787430079638
+Ibanez Power Strat Clean Bridge+Neck SC/G53-69605-1111-227,v0.9.0,chromatic,stable,steady,12,12,0,12,0,94.0,0.4157992969160045
+Ibanez Power Strat Clean Bridge+Neck SC/G53-69605-1111-227,255e1a2,chromatic,stable,steady,12,12,0,12,0,94.0,0.4157992969160045
+Ibanez Power Strat Clean Bridge+Neck SC/G53-70511-1111-220,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7680883749271009
+Ibanez Power Strat Clean Bridge+Neck SC/G53-70511-1111-220,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7680883749271009
+Ibanez Power Strat Clean Bridge+Neck SC/G53-70606-1111-228,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6829890801823512
+Ibanez Power Strat Clean Bridge+Neck SC/G53-70606-1111-228,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6829890801823512
+Ibanez Power Strat Clean Bridge+Neck SC/G53-71512-1111-221,v0.9.0,chromatic,stable,steady,12,12,0,12,0,89.0,1.4762500499437285
+Ibanez Power Strat Clean Bridge+Neck SC/G53-71512-1111-221,255e1a2,chromatic,stable,steady,12,12,0,12,0,89.0,1.4762500499437285
+Ibanez Power Strat Clean Bridge+Neck SC/G53-71607-1111-229,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.563991571662989
+Ibanez Power Strat Clean Bridge+Neck SC/G53-71607-1111-229,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.563991571662989
+Ibanez Power Strat Clean Bridge+Neck SC/G53-72608-1111-230,v0.9.0,chromatic,stable,steady,12,12,0,12,0,78.0,0.7005255860915102
+Ibanez Power Strat Clean Bridge+Neck SC/G53-72608-1111-230,255e1a2,chromatic,stable,steady,12,12,0,12,0,78.0,0.7005255860915102
+Ibanez Power Strat Clean Bridge+Neck SC/G53-73609-1111-231,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5457006234366238
+Ibanez Power Strat Clean Bridge+Neck SC/G53-73609-1111-231,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5457006234366238
+Ibanez Power Strat Clean Bridge+Neck SC/G53-74610-1111-232,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6940664977155313
+Ibanez Power Strat Clean Bridge+Neck SC/G53-74610-1111-232,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6940664977155313
+Ibanez Power Strat Clean Bridge+Neck SC/G53-75611-1111-233,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,0.6553830857019368
+Ibanez Power Strat Clean Bridge+Neck SC/G53-75611-1111-233,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,0.6553830857019368
+Ibanez Power Strat Clean Bridge+Neck SC/G53-76612-1111-234,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.44574768772388174
+Ibanez Power Strat Clean Bridge+Neck SC/G53-76612-1111-234,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.44574768772388174
+Ibanez Power Strat Clean Neck HU/G53-40100-1111-00079,v0.9.0,chromatic,stable,steady,12,12,0,12,0,123.0,1.6868758262473642
+Ibanez Power Strat Clean Neck HU/G53-40100-1111-00079,255e1a2,chromatic,stable,steady,12,12,0,12,0,123.0,1.6868758262473642
+Ibanez Power Strat Clean Neck HU/G53-40100-1111-00079,v0.9.0,standard,stable,steady,12,12,0,12,0,123.0,1.6868758262473642
+Ibanez Power Strat Clean Neck HU/G53-40100-1111-00079,255e1a2,standard,stable,steady,12,12,0,12,0,123.0,1.6868758262473642
+Ibanez Power Strat Clean Neck HU/G53-41101-1111-00080,v0.9.0,chromatic,stable,steady,12,12,0,12,0,114.0,0.6686267821811394
+Ibanez Power Strat Clean Neck HU/G53-41101-1111-00080,255e1a2,chromatic,stable,steady,12,12,0,12,0,114.0,0.6686267821811394
+Ibanez Power Strat Clean Neck HU/G53-42102-1111-00081,v0.9.0,chromatic,stable,steady,12,12,0,12,0,125.0,1.1939157036728656
+Ibanez Power Strat Clean Neck HU/G53-42102-1111-00081,255e1a2,chromatic,stable,steady,12,12,0,12,0,125.0,1.1939157036728656
+Ibanez Power Strat Clean Neck HU/G53-43103-1111-00082,v0.9.0,chromatic,stable,steady,12,12,0,12,0,81.0,0.9111290101772092
+Ibanez Power Strat Clean Neck HU/G53-43103-1111-00082,255e1a2,chromatic,stable,steady,12,12,0,12,0,81.0,0.9111290101772092
+Ibanez Power Strat Clean Neck HU/G53-44104-1111-00083,v0.9.0,chromatic,stable,steady,12,12,0,12,0,81.0,0.5384471300253708
+Ibanez Power Strat Clean Neck HU/G53-44104-1111-00083,255e1a2,chromatic,stable,steady,12,12,0,12,0,81.0,0.5384471300253708
+Ibanez Power Strat Clean Neck HU/G53-45105-1111-00084,v0.9.0,chromatic,stable,steady,12,12,0,12,0,125.0,1.0769742236915807
+Ibanez Power Strat Clean Neck HU/G53-45105-1111-00084,255e1a2,chromatic,stable,steady,12,12,0,12,0,125.0,1.0769742236915807
+Ibanez Power Strat Clean Neck HU/G53-45200-1111-00092,v0.9.0,chromatic,stable,steady,12,12,0,12,0,90.0,0.7581160938525005
+Ibanez Power Strat Clean Neck HU/G53-45200-1111-00092,255e1a2,chromatic,stable,steady,12,12,0,12,0,90.0,0.7581160938525005
+Ibanez Power Strat Clean Neck HU/G53-45200-1111-00092,v0.9.0,standard,stable,steady,12,12,0,12,0,90.0,0.7581160938525005
+Ibanez Power Strat Clean Neck HU/G53-45200-1111-00092,255e1a2,standard,stable,steady,12,12,0,12,0,90.0,0.7581160938525005
+Ibanez Power Strat Clean Neck HU/G53-46106-1111-00085,v0.9.0,chromatic,stable,steady,12,12,0,12,0,125.0,0.8322611757731453
+Ibanez Power Strat Clean Neck HU/G53-46106-1111-00085,255e1a2,chromatic,stable,steady,12,12,0,12,0,125.0,0.8322611757731453
+Ibanez Power Strat Clean Neck HU/G53-46201-1111-00093,v0.9.0,chromatic,stable,steady,12,12,0,12,0,112.0,0.8146570205700064
+Ibanez Power Strat Clean Neck HU/G53-46201-1111-00093,255e1a2,chromatic,stable,steady,12,12,0,12,0,112.0,0.8146570205700064
+Ibanez Power Strat Clean Neck HU/G53-47107-1111-00086,v0.9.0,chromatic,stable,steady,12,12,0,12,0,118.0,1.2251023804625985
+Ibanez Power Strat Clean Neck HU/G53-47107-1111-00086,255e1a2,chromatic,stable,steady,12,12,0,12,0,118.0,1.2251023804625985
+Ibanez Power Strat Clean Neck HU/G53-47202-1111-00094,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7286549408920687
+Ibanez Power Strat Clean Neck HU/G53-47202-1111-00094,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7286549408920687
+Ibanez Power Strat Clean Neck HU/G53-48108-1111-00087,v0.9.0,chromatic,stable,steady,12,12,0,12,0,114.0,0.9396498070641379
+Ibanez Power Strat Clean Neck HU/G53-48108-1111-00087,255e1a2,chromatic,stable,steady,12,12,0,12,0,114.0,0.9396498070641379
+Ibanez Power Strat Clean Neck HU/G53-48203-1111-00095,v0.9.0,chromatic,stable,steady,13,13,0,13,0,150.0,0.7443655531371829
+Ibanez Power Strat Clean Neck HU/G53-48203-1111-00095,255e1a2,chromatic,stable,steady,13,13,0,13,0,150.0,0.7443655531371829
+Ibanez Power Strat Clean Neck HU/G53-49109-1111-00088,v0.9.0,chromatic,stable,steady,12,12,0,12,0,118.0,1.2917705394427637
+Ibanez Power Strat Clean Neck HU/G53-49109-1111-00088,255e1a2,chromatic,stable,steady,12,12,0,12,0,118.0,1.2917705394427637
+Ibanez Power Strat Clean Neck HU/G53-49204-1111-00096,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.7160030013635718
+Ibanez Power Strat Clean Neck HU/G53-49204-1111-00096,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.7160030013635718
+Ibanez Power Strat Clean Neck HU/G53-50110-1111-00089,v0.9.0,chromatic,stable,steady,12,12,0,12,0,81.0,0.8130894510029197
+Ibanez Power Strat Clean Neck HU/G53-50110-1111-00089,255e1a2,chromatic,stable,steady,12,12,0,12,0,81.0,0.8130894510029197
+Ibanez Power Strat Clean Neck HU/G53-50205-1111-00097,v0.9.0,chromatic,stable,steady,13,13,0,7,6,100.0,0.31175423490796283
+Ibanez Power Strat Clean Neck HU/G53-50205-1111-00097,255e1a2,chromatic,stable,steady,13,13,0,7,6,100.0,0.31175423490796283
+Ibanez Power Strat Clean Neck HU/G53-50300-1111-00105,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.650107764665578
+Ibanez Power Strat Clean Neck HU/G53-50300-1111-00105,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.650107764665578
+Ibanez Power Strat Clean Neck HU/G53-50300-1111-00105,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.650107764665578
+Ibanez Power Strat Clean Neck HU/G53-50300-1111-00105,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.650107764665578
+Ibanez Power Strat Clean Neck HU/G53-51111-1111-00090,v0.9.0,chromatic,stable,steady,12,12,0,12,0,76.0,0.7155327715971548
+Ibanez Power Strat Clean Neck HU/G53-51111-1111-00090,255e1a2,chromatic,stable,steady,12,12,0,12,0,76.0,0.7155327715971548
+Ibanez Power Strat Clean Neck HU/G53-51206-1111-00098,v0.9.0,chromatic,stable,steady,12,12,0,12,0,124.0,0.4996172257005548
+Ibanez Power Strat Clean Neck HU/G53-51206-1111-00098,255e1a2,chromatic,stable,steady,12,12,0,12,0,124.0,0.4996172257005548
+Ibanez Power Strat Clean Neck HU/G53-51301-1111-00106,v0.9.0,chromatic,stable,steady,12,12,0,12,0,113.0,0.7717514570865481
+Ibanez Power Strat Clean Neck HU/G53-51301-1111-00106,255e1a2,chromatic,stable,steady,12,12,0,12,0,113.0,0.7717514570865481
+Ibanez Power Strat Clean Neck HU/G53-52112-1111-00091,v0.9.0,chromatic,stable,steady,12,12,0,12,0,83.0,0.6778347088255814
+Ibanez Power Strat Clean Neck HU/G53-52112-1111-00091,255e1a2,chromatic,stable,steady,12,12,0,12,0,83.0,0.6778347088255814
+Ibanez Power Strat Clean Neck HU/G53-52207-1111-00099,v0.9.0,chromatic,stable,steady,12,12,0,12,0,122.0,0.7573088063423884
+Ibanez Power Strat Clean Neck HU/G53-52207-1111-00099,255e1a2,chromatic,stable,steady,12,12,0,12,0,122.0,0.7573088063423884
+Ibanez Power Strat Clean Neck HU/G53-52302-1111-00107,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6228041248083893
+Ibanez Power Strat Clean Neck HU/G53-52302-1111-00107,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6228041248083893
+Ibanez Power Strat Clean Neck HU/G53-53208-1111-00100,v0.9.0,chromatic,stable,steady,12,12,0,12,0,112.0,0.9361246488214278
+Ibanez Power Strat Clean Neck HU/G53-53208-1111-00100,255e1a2,chromatic,stable,steady,12,12,0,12,0,112.0,0.9361246488214278
+Ibanez Power Strat Clean Neck HU/G53-53303-1111-00108,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6181820547861118
+Ibanez Power Strat Clean Neck HU/G53-53303-1111-00108,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6181820547861118
+Ibanez Power Strat Clean Neck HU/G53-54209-1111-00101,v0.9.0,chromatic,stable,steady,12,12,0,12,0,79.0,0.9530061994471056
+Ibanez Power Strat Clean Neck HU/G53-54209-1111-00101,255e1a2,chromatic,stable,steady,12,12,0,12,0,79.0,0.9530061994471056
+Ibanez Power Strat Clean Neck HU/G53-54304-1111-00109,v0.9.0,chromatic,stable,steady,12,12,0,12,0,96.0,0.5524705307543348
+Ibanez Power Strat Clean Neck HU/G53-54304-1111-00109,255e1a2,chromatic,stable,steady,12,12,0,12,0,96.0,0.5524705307543348
+Ibanez Power Strat Clean Neck HU/G53-55210-1111-00102,v0.9.0,chromatic,stable,steady,12,12,0,12,0,124.0,1.5416928457076047
+Ibanez Power Strat Clean Neck HU/G53-55210-1111-00102,255e1a2,chromatic,stable,steady,12,12,0,12,0,124.0,1.5416928457076047
+Ibanez Power Strat Clean Neck HU/G53-55305-1111-00110,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4486414817609589
+Ibanez Power Strat Clean Neck HU/G53-55305-1111-00110,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4486414817609589
+Ibanez Power Strat Clean Neck HU/G53-55400-1111-00118,v0.9.0,chromatic,stable,steady,12,12,0,12,0,86.0,0.3180992173648191
+Ibanez Power Strat Clean Neck HU/G53-55400-1111-00118,255e1a2,chromatic,stable,steady,12,12,0,12,0,86.0,0.3180992173648191
+Ibanez Power Strat Clean Neck HU/G53-55400-1111-00118,v0.9.0,standard,stable,steady,12,12,0,12,0,86.0,0.3180992173648191
+Ibanez Power Strat Clean Neck HU/G53-55400-1111-00118,255e1a2,standard,stable,steady,12,12,0,12,0,86.0,0.3180992173648191
+Ibanez Power Strat Clean Neck HU/G53-56211-1111-00103,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,1.1747539087776495
+Ibanez Power Strat Clean Neck HU/G53-56211-1111-00103,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,1.1747539087776495
+Ibanez Power Strat Clean Neck HU/G53-56306-1111-00111,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6005542271590522
+Ibanez Power Strat Clean Neck HU/G53-56306-1111-00111,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6005542271590522
+Ibanez Power Strat Clean Neck HU/G53-56401-1111-00119,v0.9.0,chromatic,stable,steady,12,12,0,12,0,90.0,1.9078770892942936
+Ibanez Power Strat Clean Neck HU/G53-56401-1111-00119,255e1a2,chromatic,stable,steady,12,12,0,12,0,90.0,1.9078770892942936
+Ibanez Power Strat Clean Neck HU/G53-57212-1111-00104,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,0.5553467210043642
+Ibanez Power Strat Clean Neck HU/G53-57212-1111-00104,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,0.5553467210043642
+Ibanez Power Strat Clean Neck HU/G53-57307-1111-00112,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.1014915916550663
+Ibanez Power Strat Clean Neck HU/G53-57307-1111-00112,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.1014915916550663
+Ibanez Power Strat Clean Neck HU/G53-57402-1111-00120,v0.9.0,chromatic,stable,steady,12,12,0,12,0,110.0,1.522811921809243
+Ibanez Power Strat Clean Neck HU/G53-57402-1111-00120,255e1a2,chromatic,stable,steady,12,12,0,12,0,110.0,1.522811921809243
+Ibanez Power Strat Clean Neck HU/G53-58308-1111-00113,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.854025810593623
+Ibanez Power Strat Clean Neck HU/G53-58308-1111-00113,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.854025810593623
+Ibanez Power Strat Clean Neck HU/G53-58403-1111-00121,v0.9.0,chromatic,stable,steady,12,12,0,12,0,86.0,1.1168445949907986
+Ibanez Power Strat Clean Neck HU/G53-58403-1111-00121,255e1a2,chromatic,stable,steady,12,12,0,12,0,86.0,1.1168445949907986
+Ibanez Power Strat Clean Neck HU/G53-59309-1111-00114,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,0.5690536248164753
+Ibanez Power Strat Clean Neck HU/G53-59309-1111-00114,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,0.5690536248164753
+Ibanez Power Strat Clean Neck HU/G53-59404-1111-00122,v0.9.0,chromatic,stable,steady,12,12,0,12,0,96.0,1.1146753236506572
+Ibanez Power Strat Clean Neck HU/G53-59404-1111-00122,255e1a2,chromatic,stable,steady,12,12,0,12,0,96.0,1.1146753236506572
+Ibanez Power Strat Clean Neck HU/G53-59500-1111-00131,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.48973694033680853
+Ibanez Power Strat Clean Neck HU/G53-59500-1111-00131,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.48973694033680853
+Ibanez Power Strat Clean Neck HU/G53-59500-1111-00131,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.48973694033680853
+Ibanez Power Strat Clean Neck HU/G53-59500-1111-00131,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.48973694033680853
+Ibanez Power Strat Clean Neck HU/G53-60310-1111-00115,v0.9.0,chromatic,stable,steady,12,12,0,12,0,94.0,0.6105567948952829
+Ibanez Power Strat Clean Neck HU/G53-60310-1111-00115,255e1a2,chromatic,stable,steady,12,12,0,12,0,94.0,0.6105567948952829
+Ibanez Power Strat Clean Neck HU/G53-60405-1111-00123,v0.9.0,chromatic,stable,steady,12,12,0,12,0,82.0,1.0056667246035986
+Ibanez Power Strat Clean Neck HU/G53-60405-1111-00123,255e1a2,chromatic,stable,steady,12,12,0,12,0,82.0,1.0056667246035986
+Ibanez Power Strat Clean Neck HU/G53-60501-1111-00132,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.8077951825047746
+Ibanez Power Strat Clean Neck HU/G53-60501-1111-00132,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.8077951825047746
+Ibanez Power Strat Clean Neck HU/G53-61311-1111-00116,v0.9.0,chromatic,stable,steady,12,12,0,12,0,91.0,0.5406855762687235
+Ibanez Power Strat Clean Neck HU/G53-61311-1111-00116,255e1a2,chromatic,stable,steady,12,12,0,12,0,91.0,0.5406855762687235
+Ibanez Power Strat Clean Neck HU/G53-61406-1111-00124,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,1.5302913687178843
+Ibanez Power Strat Clean Neck HU/G53-61406-1111-00124,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,1.5302913687178843
+Ibanez Power Strat Clean Neck HU/G53-61502-1111-00133,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.364427857279522
+Ibanez Power Strat Clean Neck HU/G53-61502-1111-00133,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.364427857279522
+Ibanez Power Strat Clean Neck HU/G53-62312-1111-00117,v0.9.0,chromatic,stable,steady,12,12,0,12,0,94.0,0.4592555246560842
+Ibanez Power Strat Clean Neck HU/G53-62312-1111-00117,255e1a2,chromatic,stable,steady,12,12,0,12,0,94.0,0.4592555246560842
+Ibanez Power Strat Clean Neck HU/G53-62407-1111-00125,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,1.7278410243532076
+Ibanez Power Strat Clean Neck HU/G53-62407-1111-00125,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,1.7278410243532076
+Ibanez Power Strat Clean Neck HU/G53-62503-1111-00134,v0.9.0,chromatic,stable,steady,12,12,0,12,0,87.0,0.0454132977914099
+Ibanez Power Strat Clean Neck HU/G53-62503-1111-00134,255e1a2,chromatic,stable,steady,12,12,0,12,0,87.0,0.0454132977914099
+Ibanez Power Strat Clean Neck HU/G53-63408-1111-00126,v0.9.0,chromatic,stable,steady,12,12,0,12,0,89.0,1.0648859292199413
+Ibanez Power Strat Clean Neck HU/G53-63408-1111-00126,255e1a2,chromatic,stable,steady,12,12,0,12,0,89.0,1.0648859292199413
+Ibanez Power Strat Clean Neck HU/G53-63504-1111-00135,v0.9.0,chromatic,stable,steady,12,12,0,12,0,92.0,0.5999977520514621
+Ibanez Power Strat Clean Neck HU/G53-63504-1111-00135,255e1a2,chromatic,stable,steady,12,12,0,12,0,92.0,0.5999977520514621
+Ibanez Power Strat Clean Neck HU/G53-64409-1111-00127,v0.9.0,chromatic,stable,steady,12,12,0,12,0,95.0,1.0512101917625185
+Ibanez Power Strat Clean Neck HU/G53-64409-1111-00127,255e1a2,chromatic,stable,steady,12,12,0,12,0,95.0,1.0512101917625185
+Ibanez Power Strat Clean Neck HU/G53-64505-1111-00136,v0.9.0,chromatic,stable,steady,12,12,0,12,0,82.0,0.47803085897377207
+Ibanez Power Strat Clean Neck HU/G53-64505-1111-00136,255e1a2,chromatic,stable,steady,12,12,0,12,0,82.0,0.47803085897377207
+Ibanez Power Strat Clean Neck HU/G53-64600-1111-00144,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.5706580803995243
+Ibanez Power Strat Clean Neck HU/G53-64600-1111-00144,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.5706580803995243
+Ibanez Power Strat Clean Neck HU/G53-64600-1111-00144,v0.9.0,standard,stable,steady,13,13,0,13,0,100.0,0.5706580803995243
+Ibanez Power Strat Clean Neck HU/G53-64600-1111-00144,255e1a2,standard,stable,steady,13,13,0,13,0,100.0,0.5706580803995243
+Ibanez Power Strat Clean Neck HU/G53-65410-1111-00128,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,0.9088623197208543
+Ibanez Power Strat Clean Neck HU/G53-65410-1111-00128,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,0.9088623197208543
+Ibanez Power Strat Clean Neck HU/G53-65506-1111-00137,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.3019812143650673
+Ibanez Power Strat Clean Neck HU/G53-65506-1111-00137,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.3019812143650673
+Ibanez Power Strat Clean Neck HU/G53-65601-1111-00145,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.44251799438987216
+Ibanez Power Strat Clean Neck HU/G53-65601-1111-00145,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.44251799438987216
+Ibanez Power Strat Clean Neck HU/G53-66411-1111-00129,v0.9.0,chromatic,stable,steady,12,12,0,12,0,117.0,1.2197957308349832
+Ibanez Power Strat Clean Neck HU/G53-66411-1111-00129,255e1a2,chromatic,stable,steady,12,12,0,12,0,117.0,1.2197957308349832
+Ibanez Power Strat Clean Neck HU/G53-66507-1111-00138,v0.9.0,chromatic,stable,steady,12,12,0,12,0,97.0,0.25560267686181165
+Ibanez Power Strat Clean Neck HU/G53-66507-1111-00138,255e1a2,chromatic,stable,steady,12,12,0,12,0,97.0,0.25560267686181165
+Ibanez Power Strat Clean Neck HU/G53-66602-1111-00146,v0.9.0,chromatic,stable,steady,12,12,0,12,0,85.0,0.38972850526538183
+Ibanez Power Strat Clean Neck HU/G53-66602-1111-00146,255e1a2,chromatic,stable,steady,12,12,0,12,0,85.0,0.38972850526538183
+Ibanez Power Strat Clean Neck HU/G53-67412-1111-00130,v0.9.0,chromatic,stable,steady,12,12,0,12,0,85.0,1.2678627560791051
+Ibanez Power Strat Clean Neck HU/G53-67412-1111-00130,255e1a2,chromatic,stable,steady,12,12,0,12,0,85.0,1.2678627560791051
+Ibanez Power Strat Clean Neck HU/G53-67508-1111-00139,v0.9.0,chromatic,stable,steady,12,12,0,12,0,91.0,0.3645935687405219
+Ibanez Power Strat Clean Neck HU/G53-67508-1111-00139,255e1a2,chromatic,stable,steady,12,12,0,12,0,91.0,0.3645935687405219
+Ibanez Power Strat Clean Neck HU/G53-67603-1111-00147,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,0.08803154330488895
+Ibanez Power Strat Clean Neck HU/G53-67603-1111-00147,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,0.08803154330488895
+Ibanez Power Strat Clean Neck HU/G53-68509-1111-00140,v0.9.0,chromatic,stable,steady,12,12,0,12,0,109.0,1.6447951061660122
+Ibanez Power Strat Clean Neck HU/G53-68509-1111-00140,255e1a2,chromatic,stable,steady,12,12,0,12,0,109.0,1.6447951061660122
+Ibanez Power Strat Clean Neck HU/G53-68604-1111-00148,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4770966415612201
+Ibanez Power Strat Clean Neck HU/G53-68604-1111-00148,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4770966415612201
+Ibanez Power Strat Clean Neck HU/G53-69510-1111-00141,v0.9.0,chromatic,stable,steady,12,12,0,12,0,93.0,0.6488467562952497
+Ibanez Power Strat Clean Neck HU/G53-69510-1111-00141,255e1a2,chromatic,stable,steady,12,12,0,12,0,93.0,0.6488467562952497
+Ibanez Power Strat Clean Neck HU/G53-69605-1111-00149,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.48325932064952665
+Ibanez Power Strat Clean Neck HU/G53-69605-1111-00149,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.48325932064952665
+Ibanez Power Strat Clean Neck HU/G53-70511-1111-00142,v0.9.0,chromatic,stable,steady,12,12,0,12,0,96.0,1.0031751744521158
+Ibanez Power Strat Clean Neck HU/G53-70511-1111-00142,255e1a2,chromatic,stable,steady,12,12,0,12,0,96.0,1.0031751744521158
+Ibanez Power Strat Clean Neck HU/G53-70606-1111-00150,v0.9.0,chromatic,stable,steady,12,12,0,12,0,87.0,0.4563939472551229
+Ibanez Power Strat Clean Neck HU/G53-70606-1111-00150,255e1a2,chromatic,stable,steady,12,12,0,12,0,87.0,0.4563939472551229
+Ibanez Power Strat Clean Neck HU/G53-71512-1111-00143,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,1.2675125715116993
+Ibanez Power Strat Clean Neck HU/G53-71512-1111-00143,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,1.2675125715116993
+Ibanez Power Strat Clean Neck HU/G53-71607-1111-00151,v0.9.0,chromatic,stable,steady,12,12,0,12,0,83.0,0.3502639396424313
+Ibanez Power Strat Clean Neck HU/G53-71607-1111-00151,255e1a2,chromatic,stable,steady,12,12,0,12,0,83.0,0.3502639396424313
+Ibanez Power Strat Clean Neck HU/G53-72608-1111-00152,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.6395315124111713
+Ibanez Power Strat Clean Neck HU/G53-72608-1111-00152,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.6395315124111713
+Ibanez Power Strat Clean Neck HU/G53-73609-1111-00153,v0.9.0,chromatic,stable,steady,12,12,0,12,0,97.0,0.30501716452918004
+Ibanez Power Strat Clean Neck HU/G53-73609-1111-00153,255e1a2,chromatic,stable,steady,12,12,0,12,0,97.0,0.30501716452918004
+Ibanez Power Strat Clean Neck HU/G53-74610-1111-00154,v0.9.0,chromatic,stable,steady,12,12,0,12,0,88.0,0.06180958544674794
+Ibanez Power Strat Clean Neck HU/G53-74610-1111-00154,255e1a2,chromatic,stable,steady,12,12,0,12,0,88.0,0.06180958544674794
+Ibanez Power Strat Clean Neck HU/G53-75611-1111-00155,v0.9.0,chromatic,stable,steady,12,12,0,12,0,98.0,0.5509512566465112
+Ibanez Power Strat Clean Neck HU/G53-75611-1111-00155,255e1a2,chromatic,stable,steady,12,12,0,12,0,98.0,0.5509512566465112
+Ibanez Power Strat Clean Neck HU/G53-76612-1111-00156,v0.9.0,chromatic,stable,steady,13,13,0,13,0,100.0,0.4437521501260081
+Ibanez Power Strat Clean Neck HU/G53-76612-1111-00156,255e1a2,chromatic,stable,steady,13,13,0,13,0,100.0,0.4437521501260081

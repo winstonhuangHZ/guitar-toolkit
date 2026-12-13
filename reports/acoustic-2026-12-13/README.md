@@ -2,6 +2,8 @@
 
 **Tested revision:** [`9a1c23b`](https://github.com/winstonhuangHZ/guitar_tuner/commit/9a1c23bdf94ab4940780dded6a8f77a468053c66), the published v0.9.0 beta. **13 December 2026.** GPT-6.3 Astra ran the GuitarSet benchmark; the isolated-note and strum tests are independent checks on the same detector code.
 
+**Follow-up:** [Tuner precision and September comparison](precision/README.md) measures frequency errors against a known reference, rather than scoring the note name alone. The original acoustic and chord results below are unchanged.
+
 **Verdict:** The tuner usually found the right note in sustained single-note passages but was less reliable at tuning-grade precision and around the start of isolated plucks. The chord detector was useful as a hint on isolated strums, but did not reliably identify chords in continuous acoustic playing. Those are different tests, not conflicting estimates of one accuracy number.
 
 | Evaluation (real recorded audio) | Main result |
