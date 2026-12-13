@@ -7,6 +7,15 @@ public struct CalibratedPitchTracker: Sendable {
     public private(set) var inputGain: Double = 1
     public private(set) var stabilizer = PitchStabilizer()
     private var octaveContinuity = PitchOctaveContinuity()
+    // Presentation only: the stabilizer continues to own acquisition and hold expiry.
+    private struct MultiSourceHold: Sendable {
+        var anchor: Double
+        var displayed: Double
+        var rms: Double
+        var time: TimeInterval
+        var count: Int
+    }
+    private var multiSourceHold: MultiSourceHold?
     private var quietFrames: [Double] = []
     private var candidate: (hz: Double, first: TimeInterval, last: TimeInterval, count: Int)?
 
@@ -20,12 +29,14 @@ public struct CalibratedPitchTracker: Sendable {
         noiseFloor.reset()
         inputGain = 1
         quietFrames.removeAll(keepingCapacity: true)
+        multiSourceHold = nil
         candidate = nil
     }
 
     public mutating func resetPitch() {
         stabilizer.reset()
         octaveContinuity = PitchOctaveContinuity()
+        multiSourceHold = nil
         candidate = nil
     }
 
@@ -57,13 +68,48 @@ public struct CalibratedPitchTracker: Sendable {
         }
         let stable = stabilizer.process(analysis, at: time)
         var result = octaveContinuity.resolve(stable, at: time, sampleRate: sampleRate, detector: detector)
+        if stable.isHeld {
+            // Use only a confirmed correction tied to this exact held value.
+            // The stabilizer still controls duration, blanking and resets.
+            if let hold = multiSourceHold, hold.count >= 2, stable.frequency == hold.anchor {
+                result.frequency = hold.displayed
+            } else {
+                multiSourceHold = nil
+            }
+            return result
+        }
+
+        let priorHold = multiSourceHold
+        multiSourceHold = nil
         if let hz = MultiSourceProbe.proposal(result, samples: samples, rate: sampleRate) {
             #if MULTI_SOURCE_ABSTAIN
             result.frequency = nil
             result.clarity = 0
             #else
+            if let anchor = stable.frequency {
+                let confirms = priorHold.map {
+                    time > $0.time && time - $0.time <= 1.5 * PitchDetectionConfiguration.liveUpdateInterval
+                        && abs(NoteMath.cents(from: hz, to: $0.displayed)) <= 35
+                        && abs(NoteMath.cents(from: anchor, to: $0.anchor)) <= 35
+                } ?? false
+                multiSourceHold = MultiSourceHold(
+                    anchor: anchor, displayed: hz, rms: analysis.rms, time: time,
+                    count: confirms ? 2 : 1
+                )
+            }
             result.frequency = hz
             #endif
+        } else if let priorHold, priorHold.count >= 2, let anchor = stable.frequency,
+                  time > priorHold.time,
+                  time - priorHold.time <= 1.5 * PitchDetectionConfiguration.liveUpdateInterval,
+                  abs(NoteMath.cents(from: anchor, to: priorHold.anchor)) <= 35,
+                  analysis.rms < priorHold.rms * 0.75 {
+            // A sharply fading window can lose its spectral proposal just
+            // before the gate closes. Keep only the hold presentation eligible
+            // across one such window; never override this fresh observation.
+            // Keep the old timestamp so a second unsupported window clears it.
+            multiSourceHold = priorHold
+            multiSourceHold?.anchor = anchor
         }
         return result
     }
