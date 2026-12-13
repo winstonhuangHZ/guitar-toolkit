@@ -1,17 +1,10 @@
 #!/usr/bin/env swift
 //
-// Generates the app icon for both platforms from the tuner's own design language:
-// blue body, gauge arc, needle, green in-tune window.
-//
+// Draws the single-cut electric guitar mark for macOS and iOS.
 //   swift Scripts/make-app-icons.swift
+//   swift Scripts/make-app-icons.swift --preview /path/to/output
 //
-// Outputs:
-//   Resources/AppIcon.iconset/*.png   (intermediates)
-//   Resources/AppIcon.icns            (macOS, copied into the .app by make-macos-app.sh)
-//   Platforms/iOS/Assets.xcassets/AppIcon.appiconset/*.png + Contents.json
-//
-// Drawing it in code (instead of shipping one static PNG) keeps the icon consistent with
-// the gauge in the app and makes it trivial to change colours later.
+// The production run writes the macOS iconset and ICNS, plus the iOS asset catalog.
 
 import AppKit
 import CoreGraphics
@@ -40,214 +33,129 @@ let contentRect = CGRect(
 )
 let squircleRadius = contentRect.width * 0.2237
 
-/// Gauge centre / radius inside the content square.
-let gaugeCentre = CGPoint(x: canvasSize / 2, y: 470)
-let gaugeRadius: CGFloat = 250
+enum IconPalette: String, CaseIterable {
+    case paper, ink
 
-// MARK: - Palette
-
-func rgba(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat, _ alpha: CGFloat = 1) -> CGColor {
-    CGColor(srgbRed: red, green: green, blue: blue, alpha: alpha)
+    var background: CGColor { gray(self == .paper ? 0.985 : 0.085) }
+    var foreground: CGColor { gray(self == .paper ? 0.075 : 0.99) }
 }
 
-let bodyTop = rgba(0.20, 0.49, 1.00)
-let bodyBottom = rgba(0.03, 0.21, 0.72)
-let bodyFlat = rgba(0.06, 0.28, 0.85)
-let inTuneGreen = rgba(0.18, 0.84, 0.47)
-
-// MARK: - Drawing
-
-func radians(_ degrees: CGFloat) -> CGFloat {
-    degrees * .pi / 180
+func gray(_ value: CGFloat, alpha: CGFloat = 1) -> CGColor {
+    CGColor(srgbRed: value, green: value, blue: value, alpha: alpha)
 }
 
-/// Cents -> angle on the dial. 0 cents points straight up, ±50 cents is ±118°.
-///
-/// The result decreases as cents increase (208° → 90° → -28°), which is why every arc
-/// below is stroked `clockwise: true`: in CoreGraphics user space (y up) that is the
-/// decreasing-angle direction.
-func angle(forCents cents: CGFloat) -> CGFloat {
-    90 - cents / 50 * 118
-}
-
-func point(from centre: CGPoint, angle degrees: CGFloat, distance: CGFloat) -> CGPoint {
-    let radians = radians(degrees)
-    return CGPoint(
-        x: centre.x + distance * cos(radians),
-        y: centre.y + distance * sin(radians)
-    )
-}
-
-func drawBody(in context: CGContext, style: IconStyle) {
-    let path: CGPath
-    switch style {
-    case .macOS:
-        path = CGPath(
-            roundedRect: contentRect,
-            cornerWidth: squircleRadius,
-            cornerHeight: squircleRadius,
-            transform: nil
-        )
-    case .iOS:
-        path = CGPath(rect: CGRect(x: 0, y: 0, width: canvasSize, height: canvasSize), transform: nil)
-    }
-
-    // Drop shadow (macOS only — iOS masks the icon itself).
-    if style == .macOS {
+func drawTile(in context: CGContext, style: IconStyle, palette: IconPalette) {
+    context.setFillColor(palette.background)
+    if style == .iOS {
+        context.fill(CGRect(x: 0, y: 0, width: canvasSize, height: canvasSize))
+    } else {
+        let tile = CGPath(roundedRect: contentRect, cornerWidth: squircleRadius,
+                          cornerHeight: squircleRadius, transform: nil)
         context.saveGState()
-        context.setShadow(offset: CGSize(width: 0, height: -14), blur: 38, color: rgba(0, 0, 0, 0.30))
-        context.addPath(path)
-        context.setFillColor(bodyFlat)
+        context.setShadow(offset: CGSize(width: 0, height: -12), blur: 30, color: gray(0, alpha: 0.20))
+        context.addPath(tile)
         context.fillPath()
         context.restoreGState()
+        context.setStrokeColor(gray(0, alpha: 0.10))
+        context.setLineWidth(2)
+        context.addPath(tile)
+        context.strokePath()
     }
+}
 
+func guitarOutline() -> CGPath {
+    let guitar = CGMutablePath()
+    guitar.move(to: CGPoint(x: -21, y: 226))
+    // Broad upper shoulder, inward waist and rounded lower bout.
+    guitar.addCurve(to: CGPoint(x: -97, y: 190),
+                    control1: CGPoint(x: -64, y: 250), control2: CGPoint(x: -99, y: 222))
+    guitar.addCurve(to: CGPoint(x: -81, y: 137),
+                    control1: CGPoint(x: -96, y: 170), control2: CGPoint(x: -72, y: 154))
+    guitar.addCurve(to: CGPoint(x: -110, y: 42),
+                    control1: CGPoint(x: -93, y: 114), control2: CGPoint(x: -128, y: 91))
+    guitar.addCurve(to: CGPoint(x: 6, y: -18),
+                    control1: CGPoint(x: -98, y: 0), control2: CGPoint(x: -50, y: -18))
+    guitar.addCurve(to: CGPoint(x: 118, y: 57),
+                    control1: CGPoint(x: 64, y: -18), control2: CGPoint(x: 110, y: 8))
+    guitar.addCurve(to: CGPoint(x: 75, y: 144),
+                    control1: CGPoint(x: 126, y: 105), control2: CGPoint(x: 99, y: 128))
+    // One cutaway on the treble side, then the neck and three-per-side headstock.
+    guitar.addCurve(to: CGPoint(x: 67, y: 192),
+                    control1: CGPoint(x: 57, y: 156), control2: CGPoint(x: 55, y: 174))
+    guitar.addCurve(to: CGPoint(x: 63, y: 229),
+                    control1: CGPoint(x: 79, y: 209), control2: CGPoint(x: 78, y: 224))
+    guitar.addCurve(to: CGPoint(x: 21, y: 210),
+                    control1: CGPoint(x: 46, y: 236), control2: CGPoint(x: 47, y: 204))
+    guitar.addLine(to: CGPoint(x: 18, y: 368))
+    guitar.addQuadCurve(to: CGPoint(x: 34, y: 431), control: CGPoint(x: 31, y: 392))
+    guitar.addQuadCurve(to: CGPoint(x: 0, y: 450), control: CGPoint(x: 16, y: 456))
+    guitar.addQuadCurve(to: CGPoint(x: -34, y: 431), control: CGPoint(x: -16, y: 456))
+    guitar.addQuadCurve(to: CGPoint(x: -18, y: 368), control: CGPoint(x: -31, y: 392))
+    guitar.closeSubpath()
+    return guitar
+}
+
+func drawGuitar(in context: CGContext, palette: IconPalette, pixels: Int) {
     context.saveGState()
-    context.addPath(path)
-    context.clip()
+    context.translateBy(x: 541, y: 534)
+    context.rotate(by: -.pi / 5.1)
+    context.scaleBy(x: 1.55, y: 1.55)
+    context.translateBy(x: 0, y: -222)
+    context.setStrokeColor(palette.foreground)
+    context.setFillColor(palette.foreground)
+    context.setLineCap(.round)
+    context.setLineJoin(.round)
+    context.setLineWidth(pixels <= 32 ? 21 : 16)
+    context.addPath(guitarOutline())
+    context.strokePath()
 
-    let bounds = path.boundingBox
-    if let gradient = CGGradient(
-        colorsSpace: CGColorSpaceCreateDeviceRGB(),
-        colors: [bodyTop, bodyBottom] as CFArray,
-        locations: [0, 1]
-    ) {
-        context.drawLinearGradient(
-            gradient,
-            start: CGPoint(x: bounds.midX, y: bounds.maxY),
-            end: CGPoint(x: bounds.midX, y: bounds.minY),
-            options: []
-        )
+    // Pickups and bridge provide the main interior landmarks at Dock sizes.
+    if pixels >= 32 {
+        context.setLineWidth(pixels == 32 ? 12 : 8)
+        for y: CGFloat in [140, 178] {
+            let pickup = CGRect(x: -35, y: y - 9, width: 70, height: 18)
+            context.addPath(CGPath(roundedRect: pickup, cornerWidth: 4, cornerHeight: 4, transform: nil))
+            context.strokePath()
+        }
+        context.move(to: CGPoint(x: -27, y: 103))
+        context.addLine(to: CGPoint(x: 27, y: 103))
+        context.strokePath()
     }
 
-    // Soft highlight along the top edge, like light falling on the body.
-    if let highlight = CGGradient(
-        colorsSpace: CGColorSpaceCreateDeviceRGB(),
-        colors: [rgba(1, 1, 1, 0.22), rgba(1, 1, 1, 0)] as CFArray,
-        locations: [0, 1]
-    ) {
-        context.drawLinearGradient(
-            highlight,
-            start: CGPoint(x: bounds.midX, y: bounds.maxY),
-            end: CGPoint(x: bounds.midX, y: bounds.midY),
-            options: []
-        )
+    if pixels >= 64 {
+        context.setLineWidth(7)
+        context.move(to: CGPoint(x: -23, y: 80))
+        context.addLine(to: CGPoint(x: 23, y: 80))
+        for y: CGFloat in [255, 287, 321, 352] {
+            context.move(to: CGPoint(x: -13, y: y))
+            context.addLine(to: CGPoint(x: 13, y: y))
+        }
+        for side: CGFloat in [-1, 1] {
+            for y: CGFloat in [389, 407, 425] {
+                context.move(to: CGPoint(x: side * 28, y: y))
+                context.addLine(to: CGPoint(x: side * 42, y: y))
+            }
+        }
+        context.strokePath()
+        for centre in [CGPoint(x: 66, y: 76), CGPoint(x: 56, y: 50)] {
+            context.fillEllipse(in: CGRect(x: centre.x - 5, y: centre.y - 5, width: 10, height: 10))
+        }
     }
     context.restoreGState()
 }
 
-func drawGauge(in context: CGContext) {
-    let centre = gaugeCentre
-    let radius = gaugeRadius
-    // Generous strokes: the icon is also rendered at 16 and 32 px, where anything thinner
-    // than ~2% of the canvas disappears while downsampling.
-    let lineWidth = radius * 0.21
-
-    // Dial track.
-    context.setLineCap(.round)
-    context.setLineWidth(lineWidth)
-    context.setStrokeColor(rgba(1, 1, 1, 0.28))
-    context.addArc(
-        center: centre,
-        radius: radius,
-        startAngle: radians(angle(forCents: -50)),
-        endAngle: radians(angle(forCents: 50)),
-        clockwise: true
-    )
-    context.strokePath()
-
-    // In-tune window.
-    context.setLineCap(.butt)
-    context.setLineWidth(lineWidth)
-    context.setStrokeColor(inTuneGreen)
-    context.addArc(
-        center: centre,
-        radius: radius,
-        startAngle: radians(angle(forCents: -10)),
-        endAngle: radians(angle(forCents: 10)),
-        clockwise: true
-    )
-    context.strokePath()
-
-    // Tick marks every 10 cents, skipping the in-tune window.
-    context.setLineWidth(radius * 0.042)
-    context.setStrokeColor(rgba(1, 1, 1, 0.55))
-    for cents in stride(from: CGFloat(-50), through: 50, by: 10) where abs(cents) >= 10 {
-        let tickAngle = angle(forCents: cents)
-        context.move(to: point(from: centre, angle: tickAngle, distance: radius - lineWidth * 1.05))
-        context.addLine(to: point(from: centre, angle: tickAngle, distance: radius - lineWidth * 0.62))
-    }
-    context.strokePath()
-
-    // Needle, dead centre: the instrument is in tune.
-    let tip = point(from: centre, angle: 90, distance: radius * 1.14)
-    let baseY = centre.y + radius * 0.44
-    let halfWidth = radius * 0.115
-
-    let needle = CGMutablePath()
-    needle.move(to: tip)
-    needle.addLine(to: CGPoint(x: centre.x + halfWidth, y: baseY))
-    needle.addQuadCurve(
-        to: CGPoint(x: centre.x - halfWidth, y: baseY),
-        control: CGPoint(x: centre.x, y: baseY - halfWidth * 1.4)
-    )
-    needle.closeSubpath()
-
-    context.setShadow(offset: .zero, blur: radius * 0.12, color: rgba(0, 0, 0, 0.25))
-    context.addPath(needle)
-    context.setFillColor(rgba(1, 1, 1))
-    context.fillPath()
-    context.setShadow(offset: .zero, blur: 0, color: nil)
-
-    // Hub.
-    let hubRadius = radius * 0.17
-    context.setFillColor(rgba(1, 1, 1))
-    context.fillEllipse(
-        in: CGRect(
-            x: centre.x - hubRadius,
-            y: centre.y - hubRadius,
-            width: hubRadius * 2,
-            height: hubRadius * 2
-        )
-    )
-    let coreRadius = hubRadius * 0.44
-    context.setFillColor(bodyFlat)
-    context.fillEllipse(
-        in: CGRect(
-            x: centre.x - coreRadius,
-            y: centre.y - coreRadius,
-            width: coreRadius * 2,
-            height: coreRadius * 2
-        )
-    )
-}
-
-func renderIcon(pixels: Int, style: IconStyle) -> CGImage? {
+func renderIcon(pixels: Int, style: IconStyle, palette: IconPalette = .paper) -> CGImage? {
     let alphaInfo: CGImageAlphaInfo = style == .iOS ? .noneSkipLast : .premultipliedLast
     guard let context = CGContext(
-        data: nil,
-        width: pixels,
-        height: pixels,
-        bitsPerComponent: 8,
-        bytesPerRow: 0,
-        space: CGColorSpaceCreateDeviceRGB(),
-        bitmapInfo: alphaInfo.rawValue
+        data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0,
+        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: alphaInfo.rawValue
     ) else { return nil }
 
     let scale = CGFloat(pixels) / canvasSize
     context.scaleBy(x: scale, y: scale)
     context.setAllowsAntialiasing(true)
-    context.interpolationQuality = .high
-
-    if style == .iOS {
-        // Opaque base: iOS rejects alpha in app icons.
-        context.setFillColor(bodyFlat)
-        context.fill(CGRect(x: 0, y: 0, width: canvasSize, height: canvasSize))
-    }
-
-    drawBody(in: context, style: style)
-    drawGauge(in: context)
-
+    drawTile(in: context, style: style, palette: palette)
+    drawGuitar(in: context, palette: palette, pixels: pixels)
     return context.makeImage()
 }
 
@@ -297,6 +205,19 @@ func writeICNS(entries: [(type: String, image: CGImage)], to url: URL) throws {
 // MARK: - Run
 
 let fileManager = FileManager.default
+if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--preview" {
+    let folder = URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true)
+    try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+    for palette in IconPalette.allCases {
+        for size in [16, 32, 64, 512] {
+            if let image = renderIcon(pixels: size, style: .macOS, palette: palette) {
+                try writePNG(image, to: folder.appendingPathComponent("\(palette.rawValue)-\(size).png"))
+            }
+        }
+    }
+    exit(0)
+}
+
 let root = URL(fileURLWithPath: fileManager.currentDirectoryPath)
 let iconsetURL = root.appendingPathComponent("Resources/AppIcon.iconset", isDirectory: true)
 let icnsURL = root.appendingPathComponent("Resources/AppIcon.icns")
@@ -306,7 +227,6 @@ let iosIconSetURL = root.appendingPathComponent(
 )
 
 for directory in [iconsetURL, iosIconSetURL] {
-    try? fileManager.removeItem(at: directory)
     try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
 }
 

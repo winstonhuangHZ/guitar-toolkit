@@ -1,8 +1,7 @@
 #!/usr/bin/env swift
 //
 // Renders nothing: it loads the generated icons and checks the geometry came out the way
-// the generator intends. Useful because an icon is easy to get wrong silently — a wrong
-// corner, an opaque macOS margin, a needle that never got drawn.
+// the generator intends, including the contrast of the guitar at small sizes.
 //
 //   swift Scripts/verify-app-icon.swift
 
@@ -45,6 +44,7 @@ struct Bitmap {
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
         ) else { return nil }
 
+        context.setBlendMode(.copy)
         context.draw(image, in: CGRect(x: 0, y: 0, width: pixelWidth, height: pixelHeight))
         width = pixelWidth
         height = pixelHeight
@@ -63,37 +63,23 @@ struct Bitmap {
         )
     }
 
-    var isTransparentAtEdges: Bool {
-        pixel(x: 4, yUp: 4).alpha < 8 && pixel(x: width - 5, yUp: height - 5).alpha < 8
+    var corners: [Pixel] {
+        [pixel(x: 0, yUp: 0), pixel(x: width - 1, yUp: 0),
+         pixel(x: 0, yUp: height - 1), pixel(x: width - 1, yUp: height - 1)]
     }
 
-    func count(where predicate: (Pixel) -> Bool) -> Int {
-        var total = 0
-        for row in stride(from: 0, to: height, by: 2) {
-            for column in stride(from: 0, to: width, by: 2) {
-                if predicate(pixel(x: column, yUp: row)) { total += 1 }
+    var guitarPoints: [(x: Int, y: Int)] {
+        var points: [(x: Int, y: Int)] = []
+        for y in 0..<height {
+            for x in 0..<width {
+                let value = pixel(x: x, yUp: y)
+                if value.alpha >= 230, value.red < 175, value.green < 175, value.blue < 175 {
+                    points.append((x, y))
+                }
             }
         }
-        return total
+        return points
     }
-}
-
-func isBluish(_ pixel: Pixel) -> Bool {
-    pixel.blue > 120 && pixel.blue > pixel.red && pixel.alpha > 200
-}
-
-func isWhiteish(_ pixel: Pixel) -> Bool {
-    pixel.red > 225 && pixel.green > 225 && pixel.blue > 225 && pixel.alpha > 200
-}
-
-func isGreenish(_ pixel: Pixel) -> Bool {
-    pixel.green > 150 && pixel.green > Int(pixel.red) + 40 && pixel.green > Int(pixel.blue) + 20
-}
-
-/// Ticks are white at 55% over the blue body, so they are deliberately lighter than the
-/// dial track (white at 28%) without being pure white.
-func isTickMark(_ pixel: Pixel) -> Bool {
-    pixel.red > 110 && pixel.green > 140 && pixel.blue > 200 && pixel.alpha > 200
 }
 
 var failures: [String] = []
@@ -109,89 +95,47 @@ func expect(_ condition: Bool, _ message: String) {
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 
-// MARK: - macOS icon
-
-let macPath = root.appendingPathComponent("Resources/AppIcon.iconset/icon_512x512@2x.png").path
-guard let macImage = loadImage(macPath), let mac = Bitmap(macImage), mac.width == 1024 else {
-    print("✗ could not load \(macPath)")
-    exit(1)
-}
-
-print("macOS icon (\(mac.width)×\(mac.height))")
-expect(mac.isTransparentAtEdges, "corners are transparent (rounded icon, not a full square)")
-expect(isBluish(mac.pixel(x: 200, yUp: 220)), "body is blue inside the squircle")
-
-// The needle runs up the centre line, so the dial is sampled beside it: the hub ring
-// rather than its blue core, and the in-tune window a few cents off centre.
-expect(isWhiteish(mac.pixel(x: 512, yUp: 620)), "needle is drawn above the hub")
-expect(isBluish(mac.pixel(x: 512 + 45, yUp: 600)), "dial is open to the right of the needle")
-expect(isBluish(mac.pixel(x: 512 - 45, yUp: 600)), "dial is open to the left of the needle")
-expect(isTickMark(mac.pixel(x: 596, yUp: 663)), "tick mark is drawn at +10 cents")
-expect(isTickMark(mac.pixel(x: 428, yUp: 663)), "tick mark is drawn at -10 cents")
-expect(
-    isGreenish(mac.pixel(x: 563, yUp: 715)),
-    "in-tune window is green just right of the needle"
-)
-expect(
-    isGreenish(mac.pixel(x: 461, yUp: 715)),
-    "in-tune window is green just left of the needle"
-)
-expect(isBluish(mac.pixel(x: 512, yUp: 470)), "hub core is blue")
-expect(isWhiteish(mac.pixel(x: 512 + 30, yUp: 470)), "hub ring is white around the core")
-
-let macWhiteShare = Double(mac.count(where: isWhiteish)) / Double(mac.width * mac.height / 4)
-let macGreenShare = Double(mac.count(where: isGreenish)) / Double(mac.width * mac.height / 4)
-// Only the needle, hub and ticks are near-white; the dial track is white at 28% over
-// blue, so it reads as light blue and is not counted here.
-expect(
-    macWhiteShare > 0.004 && macWhiteShare < 0.25,
-    "dial chrome has a sensible weight (white share \(String(format: "%.4f", macWhiteShare)))"
-)
-expect(macGreenShare > 0.0004, "green in-tune window is visible (share \(String(format: "%.4f", macGreenShare)))")
-
-// MARK: - Small size legibility
-
-let smallPath = root.appendingPathComponent("Resources/AppIcon.iconset/icon_32x32.png").path
-guard let smallImage = loadImage(smallPath), let small = Bitmap(smallImage), small.width == 32 else {
-    print("✗ could not load \(smallPath)")
-    exit(1)
-}
-print("\n32 pt icon (dock list size)")
-expect(small.count(where: isBluish) > 32 * 32 / 8, "blue body still dominates at 32 px")
-expect(small.count(where: isGreenish) > 0, "in-tune window survives the downscale to 32 px")
-
-// At 32 px the needle is ~2 px wide and antialiased against the blue body, so exact white
-// is the wrong measure: compare the needle column against plain body pixels instead.
-func brightestGreen(_ bitmap: Bitmap, x: Int, yFrom: Int, yTo: Int) -> Int {
-    var best = 0
-    for yUp in yFrom...yTo {
-        best = max(best, Int(bitmap.pixel(x: x, yUp: yUp).green))
+func verifyMark(_ bitmap: Bitmap, name: String) {
+    let points = bitmap.guitarPoints
+    let light = bitmap.pixel(x: bitmap.width / 4, yUp: bitmap.height * 3 / 4)
+    expect(light.alpha == 255 && light.red > 235 && light.green > 235 && light.blue > 235,
+           "\(name) has a white tile")
+    expect(points.count > bitmap.width * bitmap.height / 45,
+           "\(name) retains enough dark outline")
+    guard let left = points.map(\.x).min(), let right = points.map(\.x).max(),
+          let bottom = points.map(\.y).min(), let top = points.map(\.y).max() else { return }
+    expect(right - left >= bitmap.width * 2 / 5 && top - bottom >= bitmap.height / 2,
+           "\(name) keeps a legible guitar silhouette")
+    let upper = points.filter { $0.y > (top + bottom) / 2 }
+    let lower = points.filter { $0.y <= (top + bottom) / 2 }
+    if !upper.isEmpty, !lower.isEmpty {
+        let mean: ([(x: Int, y: Int)]) -> Double = { Double($0.map(\.x).reduce(0, +)) / Double($0.count) }
+        expect(mean(upper) > mean(lower) + Double(bitmap.width) / 10,
+               "\(name) keeps the neck angled up and right")
     }
-    return best
 }
 
-let needleBrightness = brightestGreen(small, x: 16, yFrom: 18, yTo: 24)
-let bodyBrightness = Int(small.pixel(x: 6, yUp: 20).green)
-expect(
-    needleBrightness > bodyBrightness + 40,
-    "needle reads brighter than the body at 32 px (\(needleBrightness) vs \(bodyBrightness))"
-)
+for (file, size) in [("16x16", 16), ("32x32", 32), ("512x512@2x", 1024)] {
+    let path = root.appendingPathComponent("Resources/AppIcon.iconset/icon_\(file).png").path
+    guard let image = loadImage(path), let bitmap = Bitmap(image),
+          bitmap.width == size, bitmap.height == size else {
+        expect(false, "macOS icon \(file) has the requested dimensions")
+        continue
+    }
+    expect(bitmap.corners.allSatisfy { $0.alpha < 16 }, "macOS \(size) px corners contain at most the soft shadow")
+    verifyMark(bitmap, name: "macOS \(size) px")
+}
 
-// MARK: - iOS icon
-
-let iOSPath = root.appendingPathComponent(
-    "Platforms/iOS/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
-).path
-guard let iOSImage = loadImage(iOSPath), let iOS = Bitmap(iOSImage), iOS.width == 1024 else {
-    print("✗ could not load \(iOSPath)")
+let iOSPath = root.appendingPathComponent("Platforms/iOS/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png").path
+guard let iOSImage = loadImage(iOSPath), let iOS = Bitmap(iOSImage),
+      iOS.width == 1024, iOS.height == 1024 else {
+    print("✗ could not load the 1024 px iOS icon")
     exit(1)
 }
-
-print("\niOS icon (\(iOS.width)×\(iOS.height))")
-expect(!iOS.isTransparentAtEdges, "icon is fully opaque (iOS rejects alpha)")
-expect(iOS.pixel(x: 4, yUp: 4).alpha == 255, "corner alpha is 255, not blended")
-expect(isBluish(iOS.pixel(x: 120, yUp: 120)), "body reaches the edges (system applies the mask)")
-expect(isGreenish(iOS.pixel(x: 563, yUp: 715)), "in-tune window is green beside the needle")
+expect([CGImageAlphaInfo.none, .noneSkipFirst, .noneSkipLast].contains(iOSImage.alphaInfo)
+       && iOS.corners.allSatisfy { $0.alpha == 255 && $0.red > 235 },
+       "iOS icon has an opaque white background with no alpha channel")
+verifyMark(iOS, name: "iOS 1024 px")
 
 // MARK: - ICNS container
 
@@ -206,17 +150,23 @@ let declared = data.prefix(8).suffix(4).reduce(0) { ($0 << 8) | Int($1) }
 expect(declared == data.count, "declared length \(declared) matches file length \(data.count)")
 
 var offset = 8
-var chunkTypes: [String] = []
+var chunkTypes = Set<String>()
+let expectedSizes = ["icp4": 16, "icp5": 32, "icp6": 64, "ic07": 128, "ic08": 256,
+                     "ic09": 512, "ic10": 1024, "ic11": 32, "ic12": 64, "ic13": 256, "ic14": 512]
 while offset + 8 <= data.count {
     let type = String(decoding: data[offset..<(offset + 4)], as: UTF8.self)
     let length = data[(offset + 4)..<(offset + 8)].reduce(0) { ($0 << 8) | Int($1) }
     guard length >= 8, offset + length <= data.count else { break }
-    chunkTypes.append(type)
+    chunkTypes.insert(type)
+    let png = data.subdata(in: (offset + 8)..<(offset + length))
+    let source = CGImageSourceCreateWithData(png as CFData, nil)
+    let image = source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
+    expect(image?.width == expectedSizes[type] && image?.height == expectedSizes[type],
+           "ICNS \(type) contains the expected PNG dimensions")
     offset += length
 }
-expect(chunkTypes.contains("ic10"), "contains the 1024 px chunk (ic10)")
-expect(chunkTypes.contains("icp4"), "contains the 16 px chunk (icp4)")
-expect(chunkTypes.count >= 10, "contains \(chunkTypes.count) chunks")
+expect(offset == data.count && chunkTypes == Set(expectedSizes.keys),
+       "ICNS includes the complete standard and Retina icon set")
 
 print("")
 if failures.isEmpty {
