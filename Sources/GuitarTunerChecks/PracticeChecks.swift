@@ -214,6 +214,22 @@ func runMetronomeChecks(_ runner: CheckRunner) {
     runner.near(clock.tickDuration, 1.0, accuracy: 1e-9, "tempo changes take effect")
     clock.reset()
     runner.equal(clock.tickIndex, 0, "reset returns to the start")
+
+    let twelveEight = MetronomePattern.pattern(id: "12-8")!
+    var fast = MetronomeClock(pattern: twelveEight, tempo: 185)
+    runner.near(fast.tickDuration, 60.0 / 185, accuracy: 1e-9, "185 BPM in 12/8 counts eighth notes")
+    var beats: [Int] = []
+    var barStarts: [Int] = []
+    var accents: [Int] = []
+    for _ in 0..<24 {
+        beats.append(fast.beatNumber)
+        if fast.accent == .downbeat { barStarts.append(fast.barNumber) }
+        if fast.accent == .groupStart { accents.append(fast.beatNumber) }
+        fast.advance()
+    }
+    runner.equal(beats, Array(1...12) + Array(1...12), "185 BPM counts all twelve beats in order")
+    runner.equal(barStarts, [1, 2], "12/8 resets the beat at each bar line")
+    runner.equal(accents, [4, 7, 10, 4, 7, 10], "12/8 keeps four groups of three")
 }
 
 func runToneSynthesizerChecks(_ runner: CheckRunner) {

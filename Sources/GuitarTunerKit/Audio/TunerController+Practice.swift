@@ -156,6 +156,7 @@ public extension TunerController {
     func setMetronomePattern(_ pattern: MetronomePattern) {
         guard pattern != metronomePattern else { return }
         metronomePattern = pattern
+        lastBeat = nil
         tunerSettings.metronomePatternID = pattern.id
         scheduleSettingsSave()
         playback.updateMetronome(pattern: pattern)

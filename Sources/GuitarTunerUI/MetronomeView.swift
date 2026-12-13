@@ -2,10 +2,9 @@ import GuitarTunerKit
 import SwiftUI
 
 /// Metronome page: time signature (including odd metres), tempo, accents and a visual
-/// pulse. Timing itself is sample-accurate in the audio engine; this view only displays it.
+/// beat indicator. Timing comes from the audio engine.
 public struct MetronomeView: View {
     @Bindable public var controller: TunerController
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var tapTimes: [TimeInterval] = []
 
     public init(controller: TunerController) {
@@ -60,34 +59,9 @@ public struct MetronomeView: View {
         }
     }
 
-    /// Beat dots plus a pulse; `TimelineView` extrapolates from the last scheduled click so
-    /// the flash lines up with the audio without polling.
     private var beatCard: some View {
-        VStack(spacing: 14) {
-            HStack(spacing: 10) {
-                ForEach(0..<controller.metronomePattern.beats, id: \.self) { index in
-                    let isGroupStart = isGroupStart(beat: index)
-                    Circle()
-                        .fill(dotColor(for: index))
-                        .frame(width: isGroupStart ? 18 : 13, height: isGroupStart ? 18 : 13)
-                }
-            }
-            .frame(maxWidth: .infinity)
-
-            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || !controller.isMetronomeRunning)) { context in
-                let pulse = reduceMotion ? 0 : beatPulse(at: context.date)
-                Text("\(controller.metronomeTempo.rounded(), specifier: "%.0f") BPM")
-                    .toolkitDisplay()
-                    .multilineTextAlignment(.center)
-                    .scaleEffect(1 + 0.06 * pulse)
-                    .foregroundStyle(pulse > 0.4 ? TunerTheme.inTune : Color.primary)
-            }
-
-            Text(controller.lastBeat.map { ToolkitStrings.format("bar %@ · beat %@", $0.barNumber.formatted(), $0.beatNumber.formatted()) } ?? ToolkitStrings.text("stopped"))
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
-        }
-        .tunerCard()
+        MetronomeReadout(controller: controller)
+            .tunerCard()
     }
 
     private var patternCard: some View {
@@ -237,46 +211,6 @@ public struct MetronomeView: View {
         return ToolkitStrings.format("Tempo counts %@; one bar takes %.2f s.", noteName, barSeconds)
     }
 
-    private func isGroupStart(beat index: Int) -> Bool {
-        guard index > 0 else { return true }
-        var boundary = 0
-        for group in controller.metronomePattern.grouping.dropLast() {
-            boundary += group
-            if index == boundary { return true }
-        }
-        return false
-    }
-
-    private func dotColor(for index: Int) -> Color {
-        guard controller.isMetronomeRunning else { return TunerTheme.track }
-        let beat = currentBeatIndex()
-        guard let beat else { return TunerTheme.track }
-        return beat % max(controller.metronomePattern.beats, 1) == index
-            ? TunerTheme.inTune
-            : TunerTheme.track
-    }
-
-    /// Which beat is sounding now, from the last scheduled click plus elapsed host time.
-    private func currentBeatIndex() -> Int? {
-        guard let beat = controller.lastBeat else { return nil }
-        let now = HostClock.now
-        guard now >= beat.hostTime else { return beat.beatNumber - 1 }
-        let elapsed = HostClock.seconds(from: beat.hostTime, to: now)
-        let ticks = Int(elapsed / max(beat.duration, 0.001))
-        return (beat.tickIndex / max(controller.metronomePattern.subdivision, 1) + ticks)
-            % max(controller.metronomePattern.beats, 1)
-    }
-
-    private func beatPulse(at date: Date) -> Double {
-        guard controller.isMetronomeRunning, let beat = controller.lastBeat else { return 0 }
-        _ = date
-        let now = HostClock.now
-        guard now >= beat.hostTime else { return 0 }
-        let elapsed = HostClock.seconds(from: beat.hostTime, to: now)
-        let phase = elapsed.truncatingRemainder(dividingBy: max(beat.duration, 0.001)) / max(beat.duration, 0.001)
-        return max(0, 1 - phase * 3)
-    }
-
     private func tapped() {
         let now = Date().timeIntervalSince1970
         tapTimes.append(now)
@@ -286,5 +220,37 @@ public struct MetronomeView: View {
         let average = intervals.reduce(0, +) / Double(intervals.count)
         guard average > 0.15, average < 3 else { return }
         controller.setMetronomeTempo(60 / average)
+    }
+}
+
+/// Confines beat updates to the readout.
+private struct MetronomeReadout: View {
+    let controller: TunerController
+
+    var body: some View {
+        let beat = controller.isMetronomeRunning ? controller.lastBeat : nil
+        let pattern = controller.metronomePattern
+        VStack(spacing: 14) {
+            HStack(spacing: 10) {
+                ForEach(0..<pattern.beats, id: \.self) { index in
+                    let accent = pattern.accent(atTick: index * pattern.subdivision)
+                    let size: CGFloat = accent == .downbeat || accent == .groupStart ? 18 : 13
+                    Circle()
+                        .fill(beat?.beatNumber == index + 1 ? TunerTheme.inTune : TunerTheme.track)
+                        .frame(width: size, height: size)
+                        .accessibilityHidden(true)
+                }
+            }
+            .frame(maxWidth: .infinity)
+
+            Text("\(controller.metronomeTempo.rounded(), specifier: "%.0f") BPM")
+                .toolkitDisplay()
+                .multilineTextAlignment(.center)
+
+            Text(beat.map { ToolkitStrings.format("bar %@ · beat %@", $0.barNumber.formatted(), $0.beatNumber.formatted()) }
+                 ?? (controller.isMetronomeRunning ? "—" : ToolkitStrings.text("stopped")))
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
     }
 }

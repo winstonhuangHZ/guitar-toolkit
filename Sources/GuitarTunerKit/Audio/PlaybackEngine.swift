@@ -4,7 +4,7 @@ import Foundation
 import AVFoundation
 #endif
 
-/// One scheduled beat, published so the UI can flash in time.
+/// One scheduled beat, delivered when its audio host time arrives.
 public struct MetronomeBeat: Sendable, Equatable {
     public var tickIndex: Int
     public var accent: MetronomeAccent
@@ -40,7 +40,9 @@ final class PlaybackEngine {
     #endif
 
     private var clock = MetronomeClock()
-    private var nextTickSampleTime: AVAudioFramePosition = 0
+    private var nextTickSampleTime: Double = 0
+    private var pendingBeats: [MetronomeBeat] = []
+    private var presentationTask: Task<Void, Never>?
     private var accentsEnabled = true
     private var volume: Double = 0.7
 
@@ -52,7 +54,7 @@ final class PlaybackEngine {
     func canContaminateInput(at time: TimeInterval) -> Bool {
         isMetronomeRunning || time <= inputRecoveryUntil
     }
-    /// Called on the main actor for every scheduled click.
+    /// Called on the main actor as each scheduled click comes due.
     var onBeat: ((MetronomeBeat) -> Void)?
 
     init() {}
@@ -126,11 +128,14 @@ final class PlaybackEngine {
         isMetronomeRunning = true
         if !player.isPlaying { player.play() }
         scheduleAhead()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+        let scheduler = Timer(timeInterval: 0.05, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.scheduleAhead()
             }
         }
+        // Keep refilling while a slider, menu or scroll gesture tracks input.
+        RunLoop.main.add(scheduler, forMode: .common)
+        timer = scheduler
     }
 
     func updateMetronome(
@@ -165,6 +170,9 @@ final class PlaybackEngine {
     func stopMetronome() {
         timer?.invalidate()
         timer = nil
+        presentationTask?.cancel()
+        presentationTask = nil
+        pendingBeats.removeAll(keepingCapacity: true)
         markPlaybackStopped()
         isMetronomeRunning = false
         player.stop()
@@ -184,36 +192,60 @@ final class PlaybackEngine {
     /// Schedules every tick that falls inside the look-ahead window.
     private func scheduleAhead() {
         guard isMetronomeRunning, let accentClick, let plainClick else { return }
-        guard let renderTime = player.lastRenderTime,
+        guard let renderTime = player.lastRenderTime, renderTime.isHostTimeValid,
               let playerTime = player.playerTime(forNodeTime: renderTime),
               playerTime.sampleRate > 0 else { return }
 
         let sampleRate = playerTime.sampleRate
-        let target = playerTime.sampleTime + AVAudioFramePosition(1.2 * sampleRate)
-        var scheduled = 0
+        let nowSample = Double(playerTime.sampleTime)
+        let target = nowSample + 1.2 * sampleRate
+        if nextTickSampleTime == 0 || nextTickSampleTime < nowSample {
+            // On startup or after an underrun, schedule one future click. Never
+            // enqueue a burst of missed clicks into the past.
+            nextTickSampleTime = nowSample + 0.03 * sampleRate
+        }
 
+        var scheduled = 0
         while nextTickSampleTime < target, scheduled < 256 {
             scheduled += 1
             let accent = clock.accent
             let useAccent = accentsEnabled && (accent == .downbeat || accent == .groupStart)
             let buffer = useAccent ? accentClick : plainClick
-            let when = AVAudioTime(sampleTime: nextTickSampleTime, atRate: sampleRate)
+            let sample = AVAudioFramePosition(nextTickSampleTime.rounded())
+            let when = AVAudioTime(sampleTime: sample, atRate: sampleRate)
             player.scheduleBuffer(buffer, at: when, options: [], completionHandler: nil)
 
-            let offset = max(Double(nextTickSampleTime - playerTime.sampleTime) / sampleRate, 0)
-            onBeat?(
-                MetronomeBeat(
-                    tickIndex: clock.tickIndex,
-                    accent: accent,
-                    hostTime: mach_absolute_time() + AVAudioTime.hostTime(forSeconds: offset),
-                    duration: clock.tickDuration,
-                    beatNumber: clock.beatNumber,
-                    barNumber: clock.barNumber
-                )
-            )
+            let offset = max(0, (Double(sample) - nowSample) / sampleRate)
+            pendingBeats.append(MetronomeBeat(
+                tickIndex: clock.tickIndex,
+                accent: accent,
+                hostTime: renderTime.hostTime + AVAudioTime.hostTime(forSeconds: offset),
+                duration: clock.tickDuration,
+                beatNumber: clock.beatNumber,
+                barNumber: clock.barNumber
+            ))
 
-            nextTickSampleTime += AVAudioFramePosition((clock.tickDuration * sampleRate).rounded())
+            nextTickSampleTime += clock.tickDuration * sampleRate
             clock.advance()
+        }
+        presentScheduledBeats()
+    }
+
+    private func presentScheduledBeats() {
+        guard presentationTask == nil, !pendingBeats.isEmpty else { return }
+        presentationTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled, let beat = self?.pendingBeats.first {
+                let delay = HostClock.seconds(from: HostClock.now, to: beat.hostTime)
+                if delay > 0 {
+                    do { try await Task.sleep(for: .seconds(delay)) } catch { return }
+                }
+                guard !Task.isCancelled, let self else { return }
+                // The sleep uses a different clock. Confirm host time before forwarding.
+                guard HostClock.now >= beat.hostTime else { continue }
+                self.pendingBeats.removeFirst()
+                self.onBeat?(beat)
+            }
+            if !Task.isCancelled { self?.presentationTask = nil }
         }
     }
 
