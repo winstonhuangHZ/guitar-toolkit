@@ -8,7 +8,7 @@ If Guitar Toolkit is useful to you, you can support its development using either
 
 **On-chain Bitcoin / 比特币链上转账**
 
-![On-chain Bitcoin QR code / 比特币链上收款二维码](../assets/bitcoin-support.png)
+<img src="../assets/bitcoin-support.png" width="192" alt="On-chain Bitcoin QR code / 比特币链上收款二维码">
 
 **Bitcoin address / 比特币链上地址：** `bc1qefmn3yq5gyyjq38yxhln34adcv46wmsx4ervvs`
 
