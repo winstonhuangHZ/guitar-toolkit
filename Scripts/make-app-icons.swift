@@ -63,82 +63,90 @@ func drawTile(in context: CGContext, style: IconStyle, palette: IconPalette) {
     }
 }
 
+// Landmarks measured from Gibson's front-on Les Paul Standard 50s product photo.
 func guitarOutline() -> CGPath {
     let guitar = CGMutablePath()
-    guitar.move(to: CGPoint(x: -21, y: 226))
-    // Broad upper shoulder, inward waist and rounded lower bout.
-    guitar.addCurve(to: CGPoint(x: -97, y: 190),
-                    control1: CGPoint(x: -64, y: 250), control2: CGPoint(x: -99, y: 222))
-    guitar.addCurve(to: CGPoint(x: -81, y: 137),
-                    control1: CGPoint(x: -96, y: 170), control2: CGPoint(x: -72, y: 154))
-    guitar.addCurve(to: CGPoint(x: -110, y: 42),
-                    control1: CGPoint(x: -93, y: 114), control2: CGPoint(x: -128, y: 91))
-    guitar.addCurve(to: CGPoint(x: 6, y: -18),
-                    control1: CGPoint(x: -98, y: 0), control2: CGPoint(x: -50, y: -18))
-    guitar.addCurve(to: CGPoint(x: 118, y: 57),
-                    control1: CGPoint(x: 64, y: -18), control2: CGPoint(x: 110, y: 8))
-    guitar.addCurve(to: CGPoint(x: 75, y: 144),
-                    control1: CGPoint(x: 126, y: 105), control2: CGPoint(x: 99, y: 128))
-    // One cutaway on the treble side, then the neck and three-per-side headstock.
-    guitar.addCurve(to: CGPoint(x: 67, y: 192),
-                    control1: CGPoint(x: 57, y: 156), control2: CGPoint(x: 55, y: 174))
-    guitar.addCurve(to: CGPoint(x: 63, y: 229),
-                    control1: CGPoint(x: 79, y: 209), control2: CGPoint(x: 78, y: 224))
-    guitar.addCurve(to: CGPoint(x: 21, y: 210),
-                    control1: CGPoint(x: 46, y: 236), control2: CGPoint(x: 47, y: 204))
-    guitar.addLine(to: CGPoint(x: 18, y: 368))
-    guitar.addQuadCurve(to: CGPoint(x: 34, y: 431), control: CGPoint(x: 31, y: 392))
-    guitar.addQuadCurve(to: CGPoint(x: 0, y: 450), control: CGPoint(x: 16, y: 456))
-    guitar.addQuadCurve(to: CGPoint(x: -34, y: 431), control: CGPoint(x: -16, y: 456))
-    guitar.addQuadCurve(to: CGPoint(x: -18, y: 368), control: CGPoint(x: -31, y: 392))
+    guitar.move(to: CGPoint(x: 410, y: 132))
+    guitar.addLine(to: CGPoint(x: 402, y: 475))
+    // Rounded bass shoulder, shallow waist and broad lower bout.
+    guitar.addCurve(to: CGPoint(x: 330, y: 541),
+                    control1: CGPoint(x: 359, y: 481), control2: CGPoint(x: 331, y: 509))
+    guitar.addCurve(to: CGPoint(x: 353, y: 622),
+                    control1: CGPoint(x: 329, y: 572), control2: CGPoint(x: 354, y: 597))
+    guitar.addCurve(to: CGPoint(x: 298, y: 743),
+                    control1: CGPoint(x: 352, y: 648), control2: CGPoint(x: 298, y: 679))
+    guitar.addCurve(to: CGPoint(x: 437, y: 871),
+                    control1: CGPoint(x: 291, y: 811), control2: CGPoint(x: 351, y: 868))
+    guitar.addCurve(to: CGPoint(x: 579, y: 752),
+                    control1: CGPoint(x: 518, y: 874), control2: CGPoint(x: 579, y: 827))
+    guitar.addCurve(to: CGPoint(x: 514, y: 613),
+                    control1: CGPoint(x: 582, y: 681), control2: CGPoint(x: 512, y: 646))
+    // The cutaway runs down to the neck pickup before curving back to the neck.
+    guitar.addCurve(to: CGPoint(x: 533, y: 548),
+                    control1: CGPoint(x: 513, y: 586), control2: CGPoint(x: 534, y: 571))
+    guitar.addCurve(to: CGPoint(x: 492, y: 551),
+                    control1: CGPoint(x: 533, y: 522), control2: CGPoint(x: 510, y: 524))
+    guitar.addCurve(to: CGPoint(x: 454, y: 523),
+                    control1: CGPoint(x: 475, y: 557), control2: CGPoint(x: 457, y: 543))
+    guitar.addLine(to: CGPoint(x: 449, y: 132))
+    // Flared sides and the shallow book-shaped notch make the headstock distinct.
+    guitar.addQuadCurve(to: CGPoint(x: 475, y: 21), control: CGPoint(x: 465, y: 94))
+    guitar.addQuadCurve(to: CGPoint(x: 444, y: 19), control: CGPoint(x: 460, y: 4))
+    guitar.addQuadCurve(to: CGPoint(x: 409, y: 20), control: CGPoint(x: 427, y: 4))
+    guitar.addQuadCurve(to: CGPoint(x: 410, y: 132), control: CGPoint(x: 394, y: 96))
     guitar.closeSubpath()
     return guitar
 }
 
 func drawGuitar(in context: CGContext, palette: IconPalette, pixels: Int) {
     context.saveGState()
-    context.translateBy(x: 541, y: 534)
-    context.rotate(by: -.pi / 5.1)
-    context.scaleBy(x: 1.55, y: 1.55)
-    context.translateBy(x: 0, y: -222)
+    context.translateBy(x: 520, y: 517)
+    context.rotate(by: -.pi / 5)
+    context.scaleBy(x: 0.91, y: -0.91)
+    context.translateBy(x: -439, y: -440)
     context.setStrokeColor(palette.foreground)
     context.setFillColor(palette.foreground)
     context.setLineCap(.round)
     context.setLineJoin(.round)
-    context.setLineWidth(pixels <= 32 ? 21 : 16)
+    context.setLineWidth(pixels <= 32 ? 31 : 18)
     context.addPath(guitarOutline())
     context.strokePath()
 
-    // Pickups and bridge provide the main interior landmarks at Dock sizes.
     if pixels >= 32 {
-        context.setLineWidth(pixels == 32 ? 12 : 8)
-        for y: CGFloat in [140, 178] {
-            let pickup = CGRect(x: -35, y: y - 9, width: 70, height: 18)
+        context.setLineWidth(pixels <= 32 ? 14 : 10)
+        for y: CGFloat in [582, 649] {
+            let pickup = CGRect(x: 394, y: y, width: 79, height: 25)
             context.addPath(CGPath(roundedRect: pickup, cornerWidth: 4, cornerHeight: 4, transform: nil))
             context.strokePath()
         }
-        context.move(to: CGPoint(x: -27, y: 103))
-        context.addLine(to: CGPoint(x: 27, y: 103))
+        context.move(to: CGPoint(x: 405, y: 710))
+        context.addLine(to: CGPoint(x: 466, y: 703))
+        context.move(to: CGPoint(x: 404, y: 737))
+        context.addLine(to: CGPoint(x: 469, y: 737))
         context.strokePath()
     }
 
     if pixels >= 64 {
-        context.setLineWidth(7)
-        context.move(to: CGPoint(x: -23, y: 80))
-        context.addLine(to: CGPoint(x: 23, y: 80))
-        for y: CGFloat in [255, 287, 321, 352] {
-            context.move(to: CGPoint(x: -13, y: y))
-            context.addLine(to: CGPoint(x: 13, y: y))
+        context.setLineWidth(8)
+        // The raised pickguard follows the treble edge of both pickups.
+        context.move(to: CGPoint(x: 478, y: 570))
+        context.addLine(to: CGPoint(x: 514, y: 626))
+        context.addLine(to: CGPoint(x: 492, y: 690))
+        context.addLine(to: CGPoint(x: 475, y: 678))
+        for y: CGFloat in [224, 293, 361, 425, 482] {
+            context.move(to: CGPoint(x: 411, y: y))
+            context.addLine(to: CGPoint(x: 443, y: y))
         }
-        for side: CGFloat in [-1, 1] {
-            for y: CGFloat in [389, 407, 425] {
-                context.move(to: CGPoint(x: side * 28, y: y))
-                context.addLine(to: CGPoint(x: side * 42, y: y))
-            }
+        for y: CGFloat in [41, 66, 95] {
+            context.move(to: CGPoint(x: 404, y: y))
+            context.addLine(to: CGPoint(x: 388, y: y - 2))
+            context.move(to: CGPoint(x: 470, y: y))
+            context.addLine(to: CGPoint(x: 487, y: y + 1))
         }
         context.strokePath()
-        for centre in [CGPoint(x: 66, y: 76), CGPoint(x: 56, y: 50)] {
-            context.fillEllipse(in: CGRect(x: centre.x - 5, y: centre.y - 5, width: 10, height: 10))
+        for centre in [CGPoint(x: 363, y: 548), CGPoint(x: 486, y: 742), CGPoint(x: 535, y: 741),
+                       CGPoint(x: 476, y: 788), CGPoint(x: 524, y: 786)] {
+            context.fillEllipse(in: CGRect(x: centre.x - 8, y: centre.y - 8, width: 16, height: 16))
         }
     }
     context.restoreGState()
