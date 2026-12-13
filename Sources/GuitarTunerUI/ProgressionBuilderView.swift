@@ -55,9 +55,14 @@ struct ProgressionBuilderView: View {
             ToolkitSection {
                 ToolkitActionRow {
                     Button("Save") { save() }
-                    Button("Use for practice") { apply() }.buttonStyle(ToolkitButtonStyle(prominent: true))
+                    Button("Save & use for practice") { apply() }.buttonStyle(ToolkitButtonStyle(prominent: true))
                     Button("Delete saved", role: .destructive) {
                         persist(saved.filter { $0.id != draft.id })
+                        if controller.customProgression?.id == draft.id {
+                            controller.stopProgression()
+                            controller.setProgression(ProgressionTemplate.popFour.resolve(in: controller.progressionKey, tuning: controller.preset))
+                            controller.flushSettings()
+                        }
                         draft = CustomProgression()
                     }.disabled(!saved.contains { $0.id == draft.id })
                     Button("Close") { dismiss() }
@@ -127,7 +132,9 @@ struct ProgressionBuilderView: View {
     private func apply() {
         do {
             let progression = try draft.resolve(tuning: controller.preset)
+            save()
             controller.useCustomProgression(draft, resolved: progression)
+            controller.flushSettings()
             dismiss()
         } catch { self.error = error.localizedDescription }
     }

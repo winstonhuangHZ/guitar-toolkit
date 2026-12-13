@@ -7,6 +7,9 @@ import AVFoundation
 #endif
 #if os(iOS)
 import AVFAudio
+import UIKit
+#elseif os(macOS)
+import AppKit
 #endif
 
 public enum TunerError: LocalizedError, Sendable {
@@ -348,12 +351,26 @@ public final class TunerController {
         self.metronomeAccentsEnabled = settings.metronomeAccentsEnabled
         self.metronomeVolume = settings.metronomeVolume
         self.isRecordingHistory = settings.recordsTuningHistory
-        self.practiceTarget = settings.practiceVoicingID.flatMap { ChordLibrary.voicing(id: $0) }
+        if selection.preset == .standardGuitar {
+            self.practiceTarget = settings.practiceVoicingID.flatMap { ChordLibrary.voicing(id: $0) }?
+                .sounding(capoFret: selection.capoFret)
+        }
         let template = settings.progressionID.flatMap { ProgressionTemplate.template(id: $0) } ?? .popFour
         let key = settings.progressionKeyID.isEmpty ? .cMajor : (ProgressionKey.key(id: settings.progressionKeyID) ?? .cMajor)
         self.progressionKey = key
         self.progression = template.resolve(in: key, tuning: selection.preset)
         if progression.steps.isEmpty { self.customProgressionError = "No playable shape for this tuning." }
+        if let custom = settingsStore.customProgression(for: settings) {
+            customProgression = custom
+            progressionKey = custom.key
+            do {
+                progression = try custom.resolve(tuning: selection.preset)
+                customProgressionError = nil
+            } catch {
+                progression.steps = []
+                customProgressionError = error.localizedDescription
+            }
+        }
         self.trainer = ProgressionTrainer(progression: progression)
 
         pipeline.onFrame = { [weak self] frame in
@@ -364,6 +381,7 @@ public final class TunerController {
         #if canImport(AVFoundation)
         configureBands()
         observeAudioEngine()
+        observePersistenceBoundary()
         #if os(iOS)
         observeAudioSession()
         #endif
@@ -902,6 +920,21 @@ public final class TunerController {
                 controller.handleConfigurationChange()
             }
         }
+    }
+
+    private func observePersistenceBoundary() {
+        #if os(iOS)
+        let boundary = UIApplication.didEnterBackgroundNotification
+        #else
+        let boundary = NSApplication.willTerminateNotification
+        #endif
+        let token = NotificationToken()
+        token.value = NotificationCenter.default.addObserver(forName: boundary, object: nil, queue: .main) {
+            [weak self] _ in
+            // A new task could run after the application is suspended/terminated.
+            MainActor.assumeIsolated { self?.flushSettings() }
+        }
+        sessionTokens.append(token)
     }
 
     private func observeAudioEngine() {

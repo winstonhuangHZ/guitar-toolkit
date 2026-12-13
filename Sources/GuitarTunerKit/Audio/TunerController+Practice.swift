@@ -386,6 +386,12 @@ public extension TunerController {
         }
     }
 
+    func flushSettings() {
+        settingsSaveTask?.cancel()
+        settingsSaveTask = nil
+        settingsStore.save(tunerSettings)
+    }
+
     /// Keeps one sample per second of stable, in-range readings.
     func recordTuningSample(from reading: TunerReading) {
         guard isRecordingHistory, isRunning, isTuningOnly, !isMetronomeRunning,
@@ -402,7 +408,10 @@ public extension TunerController {
             targetID: "\(selection.preset.id):\(target.id)",
             label: target.detailedLabel,
             cents: cents,
-            referencePitch: selection.referencePitch
+            referencePitch: selection.referencePitch,
+            openMIDINumbers: selection.preset.strings.map(\.midiNumber),
+            capoFret: selection.capoFret,
+            inTuneToleranceCents: selection.inTuneToleranceCents
         )
         lastHistorySample = sample
         asyncHistory.append(sample)

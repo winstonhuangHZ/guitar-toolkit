@@ -319,17 +319,20 @@ public struct PracticeProgressView: View {
                             Spacer()
                             Text(String(format: "%+.1f ¢", stat.averageCents))
                                 .font(.callout.monospacedDigit())
-                                .foregroundStyle(abs(stat.averageCents) <= 5 ? TunerTheme.inTune : TunerTheme.sharp)
+                                .foregroundStyle(abs(stat.averageCents) <= stat.toleranceCents ? TunerTheme.inTune : TunerTheme.sharp)
                         }
                         GeometryReader { proxy in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(TunerTheme.track)
                                 Capsule()
-                                    .fill(abs(stat.averageCents) <= 5 ? TunerTheme.inTune : TunerTheme.sharp)
+                                    .fill(abs(stat.averageCents) <= stat.toleranceCents ? TunerTheme.inTune : TunerTheme.sharp)
                                     .frame(width: proxy.size.width * min(abs(stat.averageCents) / 25, 1))
                             }
                         }
                         .frame(height: 6)
+                        Text(ToolkitStrings.format(stat.legacyTolerance ? "Legacy · ±%@¢ · A4 %@ Hz" : "±%@¢ · A4 %@ Hz",
+                            stat.toleranceCents.formatted(), stat.referencePitch.formatted()))
+                            .font(.caption).foregroundStyle(.secondary)
                         Text("\(stat.sampleCount) samples · in tune \(Int((stat.inTuneRatio * 100).rounded()))%")
                             .font(.caption2)
                             .foregroundStyle(.tertiary)

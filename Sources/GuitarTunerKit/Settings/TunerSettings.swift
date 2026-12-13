@@ -69,6 +69,18 @@ public struct TunerSettings: Sendable, Equatable, Codable {
         lockedStringID.map { StringSelection.locked($0) } ?? .automatic
     }
 
+    public enum ProgressionSelection: Equatable, Sendable {
+        case builtIn(String)
+        case custom(UUID)
+    }
+
+    /// v1 persisted both kinds as a single string. Decode the discriminator
+    /// before looking it up, without changing that on-disk format.
+    public var progressionSelection: ProgressionSelection {
+        if let id = progressionID, let uuid = UUID(uuidString: id) { return .custom(uuid) }
+        return .builtIn(progressionID.flatMap { ProgressionTemplate.template(id: $0)?.id } ?? ProgressionTemplate.popFour.id)
+    }
+
     /// Clamps anything that came from disk, an older version, or a hand-edited file.
     public func sanitized() -> TunerSettings {
         var copy = self
@@ -80,7 +92,11 @@ public struct TunerSettings: Sendable, Equatable, Codable {
         if MetronomePattern.pattern(id: metronomePatternID) == nil {
             copy.metronomePatternID = MetronomePattern.commonTime.id
         }
-        if let id = progressionID, ProgressionTemplate.template(id: id) == nil {
+        if copy.preset.id != copy.presetID {
+            copy.presetID = copy.preset.id
+            copy.lockedStringID = nil
+        }
+        if let id = progressionID, UUID(uuidString: id) == nil, ProgressionTemplate.template(id: id) == nil {
             copy.progressionID = ProgressionTemplate.all.first?.id
         }
         if ProgressionKey.key(id: progressionKeyID) == nil {
@@ -112,7 +128,18 @@ public struct SettingsStore: @unchecked Sendable {
               let decoded = try? JSONDecoder().decode(TunerSettings.self, from: data) else {
             return .default
         }
-        return decoded.sanitized()
+        var settings = decoded.sanitized()
+        if case .custom = settings.progressionSelection, customProgression(for: settings) == nil {
+            settings.progressionID = ProgressionTemplate.popFour.id
+        }
+        return settings
+    }
+
+    public func customProgression(for settings: TunerSettings) -> CustomProgression? {
+        guard case let .custom(id) = settings.progressionSelection,
+              let data = defaults.data(forKey: "customProgressions.v1"),
+              let saved = try? JSONDecoder().decode([CustomProgression].self, from: data) else { return nil }
+        return saved.first { $0.id == id && $0.isValid }
     }
 
     public func save(_ settings: TunerSettings) {

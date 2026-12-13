@@ -71,6 +71,25 @@ func runSettingsChecks(_ runner: CheckRunner) {
     broken.progressionID = "nope"
     broken.practiceVoicingID = "nope"
     broken.lockedStringID = 99
+    var removed = settings
+    removed.presetID = "removed-custom-tuning"
+    removed.lockedStringID = 1
+    runner.isNil(removed.sanitized().lockedStringID, "orphaned string lock cannot carry over to Standard E")
+    let suite = "guitar-toolkit-progressions-" + UUID().uuidString
+    if let defaults = UserDefaults(suiteName: suite) {
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let customStore = SettingsStore(defaults: defaults)
+        var custom = CustomProgression()
+        custom.name = "Practise my changes"
+        var active = settings
+        active.progressionID = custom.id.uuidString
+        defaults.set(try? JSONEncoder().encode([custom]), forKey: "customProgressions.v1")
+        customStore.save(active)
+        runner.equal(customStore.load().progressionSelection, .custom(custom.id), "custom UUID survives both stores")
+        runner.equal(customStore.customProgression(for: customStore.load())?.name, custom.name, "correct saved draft selected")
+        defaults.removeObject(forKey: "customProgressions.v1")
+        runner.equal(customStore.load().progressionSelection, .builtIn(ProgressionTemplate.popFour.id), "removed active draft falls back")
+    }
     let fixed = broken.sanitized()
     runner.equal(fixed.referencePitch, 466, "reference pitch is clamped")
     runner.equal(fixed.inTuneToleranceCents, 25, "tolerance is clamped")
