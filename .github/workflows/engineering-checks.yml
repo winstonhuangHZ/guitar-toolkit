@@ -33,6 +33,7 @@ jobs:
           python3 Scripts/test_audio_callbacks.py
           python3 Scripts/benchmarks/test_scoring.py
           python3 Scripts/check-localizations.py
+          python3 Scripts/review-probes/verify-ui-expressions.py
           python3 Scripts/review-probes/audit.py . --commit "$(git rev-parse HEAD)" --existing --strict
 
   macos:

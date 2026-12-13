@@ -67,6 +67,7 @@ private final class JournalWriter: @unchecked Sendable {
 
     let url: URL
     var recovery: URL { url.appendingPathExtension("previous") }
+    var unreadable: URL { url.appendingPathExtension("unreadable") }
     private let queue = DispatchQueue(label: "com.guitartuner.practice-writer", qos: .utility)
     private var work: DispatchWorkItem?
     private var pending: Snapshot?
@@ -102,11 +103,25 @@ private final class JournalWriter: @unchecked Sendable {
             let data = try JSONEncoder().encode(snapshot.document)
             let files = FileManager.default
             try files.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            // Never replace a known-good recovery copy with malformed data.
-            if snapshot.resetRecovery || !files.fileExists(atPath: recovery.path) {
+            // A new practice result must not silently destroy an unreadable or
+            // newer-format journal. Keep a bounded, never-auto-imported rescue copy.
+            if snapshot.resetRecovery {
                 try data.write(to: recovery, options: .atomic)
-            } else if let old = try? Data(contentsOf: url), PracticeJournalDocument.read(old) != nil {
-                try old.write(to: recovery, options: .atomic)
+                if files.fileExists(atPath: unreadable.path) { try files.removeItem(at: unreadable) }
+            } else if files.fileExists(atPath: url.path) {
+                let old = try Data(contentsOf: url)
+                if PracticeJournalDocument.read(old) != nil {
+                    try old.write(to: recovery, options: .atomic)
+                } else {
+                    if !files.fileExists(atPath: unreadable.path) {
+                        try old.write(to: unreadable, options: .atomic)
+                    }
+                    if (try? Data(contentsOf: recovery)).flatMap(PracticeJournalDocument.read) == nil {
+                        try data.write(to: recovery, options: .atomic)
+                    }
+                }
+            } else if !files.fileExists(atPath: recovery.path) {
+                try data.write(to: recovery, options: .atomic)
             }
             try data.write(to: url, options: .atomic)
             pending = nil

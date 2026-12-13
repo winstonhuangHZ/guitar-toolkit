@@ -122,6 +122,41 @@ func runScoring() {
     )
   }
 }
+#if REVIEW_DISTINCT_CREDIT
+// Exercise the pipeline, not just the judgement helpers. All endpoints here
+// are synthetic host seconds; no microphone or speaker loopback is involved.
+func checkOutputBoundary() {
+  var mask = ClickExclusion()
+  mask.schedule(at: 4.5, duration: 0.02)
+  var samples = [Float](repeating: 1, count: 48000)
+  mask.suppress(in: &samples, rate: 48000, endingAt: 5)
+  precondition(samples[24000] == 0 && samples[24010] == 0)
+  precondition(samples[12000] == 1 && samples[38000] == 1)
+  mask.reset()
+  var afterReset = [Float](repeating: 1, count: 48000)
+  mask.suppress(in: &afterReset, rate: 48000, endingAt: 5)
+  precondition(afterReset.allSatisfy { $0 == 1 })
+
+  let ring = AudioSampleRingBuffer(sampleRate: 48000)
+  let engine = AnalysisPipeline(ringBuffer: ring, selection: .default)
+  let signal = pluck(110)
+  let log = Capture()
+  let arrived = DispatchSemaphore(value: 0)
+  engine.setWorkload(spectrum: false, chroma: false)
+  engine.onReading = { reading in log.receive(reading); arrived.signal() }
+  engine.excludeInput(through: 10)
+  // The end is clear, but the first half of the window still contains output.
+  precondition(signal.withUnsafeBufferPointer { ring.append($0, endTime: 10.04) })
+  engine.start()
+  precondition(arrived.wait(timeout: .now() + 0.25) == .timedOut)
+  precondition(signal.withUnsafeBufferPointer { ring.append($0, endTime: 10.15) })
+  precondition(arrived.wait(timeout: .now() + 3) == .success)
+  engine.stop()
+  precondition(log.reads.count == 1 && log.reads.first?.timestamp == 10.15)
+  print("OUTPUT synthetic overlapping=0 clean=1 narrowClick=true")
+}
+checkOutputBoundary()
+#endif
 runStall()
 runHold()
 runStartup()
