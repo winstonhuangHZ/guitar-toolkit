@@ -206,9 +206,7 @@ struct PitchChallengeView: View {
         playback = Task {
             do {
                 try await controller.playLearningAudio(question, volume: volume, owner: token)
-                try await Task.sleep(for: .seconds(question.beatSeconds * 5))
                 guard !Task.isCancelled, owner == token else { return }
-                controller.stopLearningAudio(owner: token)
                 if plays > 0 { replayCount += 1 }
                 plays += 1
                 listened = true

@@ -35,7 +35,7 @@ func runStall() {
   engine.stop()
   let readings = Array(log.reads.prefix(6))
   var check = ChordShapeCheck(
-    voicing: ChordLibrary.voicing(id: "E")!, referencePitch: 440, startedAt: t0, initialRMS: 0)
+    voicing: ChordLibrary.voicing(id: "E")!, referencePitch: 440, startedAt: (readings.first?.timestamp ?? t0) - 0.001, initialRMS: 0)
   var bend = BendTrainer()
   for reading in readings {
     check.ingest(reading, playback: false)

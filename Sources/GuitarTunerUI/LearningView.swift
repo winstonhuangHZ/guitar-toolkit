@@ -734,31 +734,17 @@ struct LearningView: View {
         playbackTask = Task {
             do {
                 try await controller.playLearningAudio(item, volume: volume, owner: captureOwner)
+                guard !Task.isCancelled, run == playbackRun else { return }
                 if selection.usesChordInput {
-                    try await Task.sleep(for: .seconds(item.audioDuration))
-                    guard !Task.isCancelled, run == playbackRun else { return }
-                    controller.stopLearningAudio(owner: captureOwner)
-                    if selection == .play {
-                        // Let the captured reference leave the chroma window before scoring again.
-                        let range = ChromaAnalyzer.midiRange(for: controller.preset, capoFret: controller.capoFret)
-                        let samples = ChromaAnalyzer.recommendedWindowSize(forFirstMIDINote: range.lowerBound)
-                        let sampleRate = controller.sampleRate > 0 ? controller.sampleRate : 44_100
-                        try await Task.sleep(for: .seconds(Double(samples) / sampleRate + 0.1))
-                        guard !Task.isCancelled, run == playbackRun else { return }
-                    }
                     playingChordReference = false
                     feedback = waitingForSilence ? "Mute the strings, then play" : "Listening…"
                 }
                 if item.tapOffsets != nil {
-                    try await Task.sleep(for: .seconds(item.beatSeconds * Double(item.audio.count)))
-                    guard !Task.isCancelled, run == playbackRun else { return }
-                    controller.stopLearningAudio(owner: captureOwner)
                     canTapRhythm = true
                 }
                 if selection == .pitchMatch {
-                    try await Task.sleep(for: .seconds(item.beatSeconds * Double(item.audio.count) + decay))
+                    try await Task.sleep(for: .seconds(decay))
                     guard !Task.isCancelled, run == playbackRun else { return }
-                    controller.stopLearningAudio(owner: captureOwner)
                     feedback = "Preparing microphone"
                     await controller.requestCapture(for: captureOwner, workload: selection.usesChordInput ? .chord : .pitch)
                     guard !Task.isCancelled, run == playbackRun else { return }

@@ -29,6 +29,7 @@ final class AnalysisPipeline: @unchecked Sendable {
     private var lastStamp: AudioCaptureStamp?
     private var expectedGeneration: UInt64
     private var cleanInputAfter: TimeInterval = -.infinity
+    private var clicks = ClickExclusion()
     private var profile: AnalysisProfile
     private var frameIndex = 0
     private var showsSpectrum = true
@@ -135,6 +136,14 @@ final class AnalysisPipeline: @unchecked Sendable {
         }
     }
 
+    func scheduleClick(at start: TimeInterval, duration: TimeInterval) {
+        queue.async { [weak self] in self?.clicks.schedule(at: start, duration: duration) }
+    }
+
+    func resetClickSchedule() {
+        queue.async { [weak self] in self?.clicks.reset() }
+    }
+
     func setWorkload(spectrum: Bool, chroma: Bool) {
         queue.async { [weak self] in
             self?.showsSpectrum = spectrum
@@ -199,6 +208,7 @@ final class AnalysisPipeline: @unchecked Sendable {
         }
         lastStamp = stamp
         guard count >= detector.configuration.minimumSampleCount, start > cleanInputAfter else { return }
+        clicks.suppress(in: &window, rate: sampleRate, endingAt: now)
         let frame = window
         let stabilized = pitchTracker.process(frame, sampleRate: sampleRate, time: now, detector: &detector)
         let analysis = stabilized.analysis

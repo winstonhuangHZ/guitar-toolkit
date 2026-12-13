@@ -291,10 +291,10 @@ public final class TunerController {
     // Internal rather than private so the practice/settings extensions in their own files
     // can reach them. They are not public API.
     @ObservationIgnored private(set) var engine = AVAudioEngine()
-    private let eqNode = AVAudioUnitEQ(numberOfBands: 2)
+    @ObservationIgnored private var eqNode = AVAudioUnitEQ(numberOfBands: 2)
     /// The analysis path is muted here, *after* the tap, so the microphone is never sent
     /// to the speakers while the metronome or a reference tone is playing.
-    private let analysisMixer = AVAudioMixerNode()
+    @ObservationIgnored private var analysisMixer = AVAudioMixerNode()
     let playback = PlaybackEngine()
     let settingsStore: SettingsStore
     var tunerSettings = TunerSettings.default
@@ -313,6 +313,8 @@ public final class TunerController {
     private let ringBuffer = AudioSampleRingBuffer()
     private let pipeline: AnalysisPipeline
     private let observerToken = NotificationToken()
+    @ObservationIgnored private var sessionTokens: [NotificationToken] = []
+    @ObservationIgnored private var interrupted = false
     private var isEQAttached = false
     private var isTapInstalled = false
     private var isRawProbeInstalled = false
@@ -361,16 +363,28 @@ public final class TunerController {
         #if canImport(AVFoundation)
         configureBands()
         observeAudioEngine()
+        #if os(iOS)
+        observeAudioSession()
+        #endif
         #endif
 
         updateSpectrumRange()
         refreshInputDevices()
         refreshHistorySummary()
 
+        playback.onReferenceBoundary = { [weak self] deadline in
+            guard let self else { return }
+            self.pipeline.excludeInput(through: deadline)
+            self.invalidateEvidence(keepTuneLatch: self.output.active?.kind == .feedback)
+        }
+        playback.onClickScheduled = { [weak self] start, duration in
+            self?.pipeline.scheduleClick(at: start, duration: duration)
+        }
+        playback.onClickReset = { [weak self] in self?.pipeline.resetClickSchedule() }
         playback.onBeat = { [weak self] beat in
             guard let self else { return }
             self.lastBeat = beat
-            self.advanceProgressionIfNeeded()
+            self.advanceProgressionIfNeeded(at: AVAudioTime.seconds(forHostTime: beat.hostTime))
         }
     }
 
@@ -387,14 +401,17 @@ public final class TunerController {
     var practiceReferenceTask: Task<Void, Never>?
     var practiceReferenceID: UUID?
     var practiceReferenceOwner: UUID?
-    private var learningPlaybackID: UUID?
-    private var learningPlaybackOwner: UUID?
+    @ObservationIgnored private var output = OutputOwnership()
     private var captureGeneration = UUID()
     public enum CaptureWorkload: Sendable {
         case pitch, tuner, spectrum, chord, bend
     }
 
     private var captureOwners: [UUID: CaptureWorkload] = [:]
+    var hasCaptureOwner: Bool { !captureOwners.isEmpty }
+    var isTuningOnly: Bool {
+        hasCaptureOwner && captureOwners.values.allSatisfy { $0 == .spectrum || $0 == .tuner }
+    }
 
     public func requestCapture(for owner: UUID, workload: CaptureWorkload = .pitch) async {
         guard !Task.isCancelled else { return }
@@ -415,10 +432,13 @@ public final class TunerController {
     }
 
     public func stopLearningAudio(owner: UUID? = nil) {
-        guard learningPlaybackID != nil, owner == nil || owner == learningPlaybackOwner else { return }
-        learningPlaybackID = nil
-        learningPlaybackOwner = nil
+        guard let lease = output.active, owner == nil || owner == lease.owner else { return }
         playback.stopTone()
+        release(lease)
+    }
+
+    private func release(_ lease: OutputOwnership.Lease) {
+        guard output.release(lease) else { return }
         #if canImport(AVFoundation)
         if !isRunning && !isMetronomeRunning {
             engine.stop()
@@ -430,30 +450,30 @@ public final class TunerController {
     }
 
     public func playLearningAudio(_ question: LearningQuestion, volume: Double, owner: UUID? = nil) async throws {
+        guard volume.isFinite, volume > 0 else { throw TunerError.engineFailed("Turn up the reference volume.") }
+        try await playOwned(.learning, owner: owner) { rate, reference in
+            await Self.renderLearningAudio(question, rate: rate, reference: reference, volume: volume)
+        }
+    }
+
+    /// Synthesis, render completion and interruption all carry the same lease.
+    func playOwned(_ kind: OutputOwnership.Kind, owner: UUID?,
+                   render: @Sendable (Double, Double) async -> [Float]) async throws {
         #if canImport(AVFoundation)
+        try Task.checkCancellation()
         guard !isMetronomeRunning else { throw TunerError.engineFailed("Stop the metronome before playing a training reference.") }
-        guard learningPlaybackID == nil || learningPlaybackOwner == owner else {
+        guard let lease = output.acquire(owner: owner, kind: kind) else {
             throw TunerError.engineFailed("Another activity is playing a training reference.")
         }
-        let id = UUID()
-        learningPlaybackOwner = owner
-        learningPlaybackID = id
         playback.stopTone()
+        defer { release(lease) }
+        try startPlaybackEngine()
         let rate = outputSampleRate
-        let reference = referencePitch
-        let samples = await Self.renderLearningAudio(question, rate: rate, reference: reference, volume: volume)
-        guard learningPlaybackID == id else { return }
-        guard !Task.isCancelled, !samples.isEmpty else {
-            stopLearningAudio(owner: owner)
-            return
-        }
-        do {
-            try startPlaybackEngine()
-            playback.playTone(samples)
-        } catch {
-            stopLearningAudio()
-            throw error
-        }
+        let samples = await render(rate, referencePitch)
+        try Task.checkCancellation()
+        guard output.active == lease else { throw CancellationError() }
+        try await playback.playTone(samples, id: lease.id, sampleRate: rate)
+        guard output.active == lease else { throw CancellationError() }
         #else
         throw TunerError.noInputAvailable
         #endif
@@ -461,6 +481,7 @@ public final class TunerController {
 
     func startPlaybackEngine() throws {
         #if canImport(AVFoundation)
+        guard !interrupted else { throw CancellationError() }
         guard !engine.isRunning else { return }
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
@@ -491,7 +512,7 @@ public final class TunerController {
     public func start() async {
         // Nothing to do while a start (including its permission request) is already in
         // flight — the request now has a deadline, so this cannot hang for long.
-        guard !isRunning, status != .requestingPermission else { return }
+        guard !interrupted, !isRunning, status != .requestingPermission else { return }
         if captureOwners.isEmpty { pipeline.setWorkload(spectrum: true, chroma: true) }
         let generation = UUID()
         captureGeneration = generation
@@ -533,6 +554,10 @@ public final class TunerController {
 
     public func stop() {
         captureGeneration = UUID()
+        if isProgressionRunning {
+            stopProgression()
+            stopMetronome()
+        }
         watchdogTask?.cancel()
         watchdogTask = nil
         microphoneModeTask?.cancel()
@@ -544,7 +569,7 @@ public final class TunerController {
         status = .idle
         activeInputDeviceID = nil
         invalidateEvidence()
-        if isMetronomeRunning && !isProgressionRunning {
+        if !interrupted && isMetronomeRunning && !isProgressionRunning {
             do {
                 try startPlaybackEngine()
                 playback.startMetronome(pattern: metronomePattern, tempo: metronomeTempo,
@@ -565,7 +590,7 @@ public final class TunerController {
         wasInTune = false
     }
 
-    private func invalidateEvidence() {
+    private func invalidateEvidence(keepTuneLatch: Bool = false) {
         lastDelivery = nil
         lastLivePitchTime = nil
         reading = .idle
@@ -577,7 +602,7 @@ public final class TunerController {
         spectrum = .empty
         chroma = .silent
         hasAudioFrames = false
-        wasInTune = false
+        if !keepTuneLatch { wasInTune = false }
         trainer.discardRecentFrames()
         resetBendTrainer()
         watchingSince = CaptureClock.now
@@ -749,7 +774,9 @@ public final class TunerController {
             if lastStableTarget != target { lastStableTarget = target }
         }
         appendHistoryPoint(cents: newReading.cents, isHeld: newReading.isHeld)
-        updateHaptics(isInTune: newReading.isInTune)
+        if isTuningOnly && !newReading.isHeld && !hasPlaybackInterference(at: newReading.timestamp) {
+            updateHaptics(isInTune: newReading.isInTune)
+        }
         recordTuningSample(from: newReading)
     }
 
@@ -810,8 +837,14 @@ public final class TunerController {
         defer { wasInTune = isInTune }
         guard isInTune, !wasInTune else { return }
         if captureOwners.values.contains(.spectrum), UserDefaults.standard.bool(forKey: "toolkitTunerSounds"),
-           !isMetronomeRunning, learningPlaybackID == nil {
-            playback.playTone(ToneSynthesizer.click(accented: true, sampleRate: outputSampleRate, amplitude: 0.14))
+           !isMetronomeRunning, output.active == nil {
+            let generation = captureGeneration
+            Task { [weak self] in
+                guard let self, generation == self.captureGeneration, self.isRunning else { return }
+                try? await self.playOwned(.feedback, owner: nil) { rate, _ in
+                    ToneSynthesizer.click(accented: true, sampleRate: rate, amplitude: 0.14)
+                }
+            }
         }
         #if os(iOS)
         if UserDefaults.standard.object(forKey: "toolkitTunerHaptics") as? Bool ?? true {
@@ -852,8 +885,8 @@ public final class TunerController {
     private nonisolated static func makeConfigurationChangeHandler(
         _ controller: TunerController
     ) -> @Sendable (Notification) -> Void {
-        { notification in
-            guard let engine = notification.object as? AVAudioEngine else { return }
+        { [weak controller] notification in
+            guard let controller, let engine = notification.object as? AVAudioEngine else { return }
             let source = ObjectIdentifier(engine)
             Task { @MainActor in
                 guard ObjectIdentifier(controller.engine) == source else { return }
@@ -879,6 +912,8 @@ public final class TunerController {
         if isEQAttached { engine.detach(eqNode) }
         isEQAttached = false
         engine = AVAudioEngine()
+        eqNode = AVAudioUnitEQ(numberOfBands: 2)
+        analysisMixer = AVAudioMixerNode()
         observeAudioEngine()
     }
 
@@ -978,6 +1013,10 @@ public final class TunerController {
         #else
         activeInputDeviceID = AudioInputDevices.currentDeviceID
         #endif
+        if isMetronomeRunning {
+            playback.startMetronome(pattern: metronomePattern, tempo: metronomeTempo,
+                                     accents: metronomeAccentsEnabled, volume: metronomeVolume)
+        }
         TunerLog.trace("engine started: input \(format.sampleRate) Hz \(format.channelCount) ch, output \(outputSampleRate) Hz")
     }
 
@@ -989,6 +1028,9 @@ public final class TunerController {
     }
 
     private func tearDownGraph() {
+        stopPracticeReference()
+        stopLearningAudio()
+        playback.stopAll()
         if isRawProbeInstalled {
             engine.inputNode.removeTap(onBus: 0)
             isRawProbeInstalled = false
@@ -1043,13 +1085,32 @@ public final class TunerController {
 
     /// Headphones plugged in, a Bluetooth device connected, the default device changed…
     /// the graph has to be rebuilt with the new hardware format.
-    private func handleConfigurationChange() {
-        guard isRunning, !engine.isRunning else { return }
+    private func handleConfigurationChange(force: Bool = false) {
+        guard !interrupted, force || !engine.isRunning else { return }
+        let capture = isRunning
+        guard capture || isMetronomeRunning || output.active != nil else { return }
+        // A partial lesson is never scored across a discontinuity. References
+        // are cancelled rather than replayed into an unexpected output route.
+        if isProgressionRunning { stopProgression(); stopMetronome() }
+        if capture {
+            ringBuffer.reset(sampleRate: sampleRate)
+            invalidateEvidence()
+        }
+        rebuildAudioEngine()
+        refreshInputDevices()
         do {
-            try startEngine()
-            updateMicrophoneMode()
+            if capture {
+                try startEngine()
+                startAudioWatchdog()
+                updateMicrophoneMode()
+            } else if isMetronomeRunning {
+                try startPlaybackEngine()
+                playback.startMetronome(pattern: metronomePattern, tempo: metronomeTempo,
+                                         accents: metronomeAccentsEnabled, volume: metronomeVolume)
+            }
         } catch {
             isVoiceIsolationActive = false
+            stopMetronome()
             pipeline.stop()
             stopEngine()
             status = .failed(error.localizedDescription)
@@ -1062,6 +1123,62 @@ public final class TunerController {
     #endif
 
     #if os(iOS)
+    private func observeAudioSession() {
+        for name in [AVAudioSession.interruptionNotification, AVAudioSession.routeChangeNotification,
+                     AVAudioSession.mediaServicesWereLostNotification, AVAudioSession.mediaServicesWereResetNotification] {
+            let token = NotificationToken()
+            token.value = NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) {
+                [weak self] note in
+                let kind = note.name
+                let type = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? NSNumber)?.uintValue
+                let flags = (note.userInfo?[AVAudioSessionInterruptionOptionKey] as? NSNumber)?.uintValue ?? 0
+                let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? NSNumber)?.uintValue
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    switch kind {
+                    case AVAudioSession.routeChangeNotification:
+                        self.refreshInputDevices()
+                        // Ignore our own category/receiver changes.
+                        guard let reason, let route = AVAudioSession.RouteChangeReason(rawValue: reason),
+                              [.oldDeviceUnavailable, .newDeviceAvailable, .routeConfigurationChange].contains(route)
+                        else { return }
+                        self.handleConfigurationChange(force: true)
+                    case AVAudioSession.mediaServicesWereResetNotification:
+                        self.interrupted = false
+                        if !self.isRunning && !self.isMetronomeRunning { self.rebuildAudioEngine() }
+                        else { self.handleConfigurationChange(force: true) }
+                    case AVAudioSession.mediaServicesWereLostNotification:
+                        self.suspendForInterruption()
+                    default:
+                        if type == AVAudioSession.InterruptionType.began.rawValue {
+                            self.suspendForInterruption()
+                        } else if type == AVAudioSession.InterruptionType.ended.rawValue {
+                            self.interrupted = false
+                            if AVAudioSession.InterruptionOptions(rawValue: flags).contains(.shouldResume) {
+                                self.handleConfigurationChange(force: true)
+                            } else {
+                                self.stopMetronome()
+                                self.stop()
+                            }
+                        }
+                    }
+                }
+            }
+            sessionTokens.append(token)
+        }
+    }
+
+    private func suspendForInterruption() {
+        interrupted = true
+        captureGeneration = UUID()
+        if status == .requestingPermission { status = .idle }
+        watchdogTask?.cancel()
+        if isProgressionRunning { stopProgression(); stopMetronome() }
+        ringBuffer.reset(sampleRate: sampleRate)
+        tearDownGraph()
+        invalidateEvidence()
+    }
+
     private func activateAudioSession() throws {
         let session = AVAudioSession.sharedInstance()
         // The app records the instrument while also playing reference tones and a

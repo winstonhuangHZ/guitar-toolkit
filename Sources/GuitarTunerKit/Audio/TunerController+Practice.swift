@@ -1,4 +1,7 @@
 import Foundation
+#if os(iOS)
+import AVFAudio
+#endif
 
 /// Reference tones, metronome, progressions, input devices and the tuning history.
 ///
@@ -37,16 +40,17 @@ public extension TunerController {
 
     func playReferenceTone(midiNumber: Double) {
         stopPracticeReference()
-        let frequency = NoteMath.frequency(midiNumber: midiNumber, referencePitch: selection.referencePitch)
-        let rate = outputSampleRate
-        // Synthesising a couple of seconds of audio is fast but not free; keep it off the
-        // main actor so the UI does not hitch when a button is tapped.
-        Task { [weak self] in
-            guard let self else { return }
-            guard !self.isMetronomeRunning, (try? self.startPlaybackEngine()) != nil else { return }
-            let samples = await Self.synthesizeTone(frequency: frequency, sampleRate: rate)
-            guard !samples.isEmpty else { return }
-            self.playback.playTone(samples)
+        guard !isMetronomeRunning else { return }
+        let id = UUID()
+        practiceReferenceID = id
+        practiceReferenceTask = Task { [weak self] in
+            guard let self, !Task.isCancelled, self.practiceReferenceID == id else { return }
+            try? await self.playOwned(.reference, owner: id) { rate, reference in
+                let frequency = NoteMath.frequency(midiNumber: midiNumber, referencePitch: reference)
+                return await Self.synthesizeTone(frequency: frequency, sampleRate: rate)
+            }
+            guard self.practiceReferenceID == id else { return }
+            self.stopPracticeReference()
         }
     }
 
@@ -84,7 +88,6 @@ public extension TunerController {
             guard let self, !Task.isCancelled else { return }
             do {
                 try await self.playLearningAudio(question, volume: 0.55, owner: id)
-                try await Task.sleep(for: .seconds(question.audioDuration + 0.05))
             } catch {}
             guard self.practiceReferenceID == id else { return }
             self.stopPracticeReference()
@@ -270,7 +273,7 @@ public extension TunerController {
     }
 
     /// Called on every metronome beat.
-    func advanceProgressionIfNeeded() {
+    func advanceProgressionIfNeeded(at time: TimeInterval = CaptureClock.now) {
         guard isProgressionRunning else { return }
         if progressionCountInBeats > 0 {
             progressionCountInBeats -= 1
@@ -283,7 +286,7 @@ public extension TunerController {
             trainer.discardRecentFrames()
             return
         }
-        let update = trainer.onBeat(at: CaptureClock.now)
+        let update = trainer.onBeat(at: time)
         progressionUpdate = update
         if update?.isFinished == true && customProgression?.loops == true {
             trainer.reset()
@@ -316,7 +319,10 @@ public extension TunerController {
         if !engine.isRunning { rebuildAudioEngine() }
         #endif
         if wasRunning {
-            Task { await start() }
+            Task { [weak self] in
+                guard let self, self.selectedInputDeviceID == id, self.hasCaptureOwner else { return }
+                await self.start()
+            }
         }
     }
 
@@ -365,6 +371,9 @@ public extension TunerController {
         if let id {
             let applied = AudioInputDevices.select(deviceID: id)
             TunerLog.trace("input device \(id) \(applied ? "selected" : "could not be selected")")
+            if !applied { try AVAudioSession.sharedInstance().setPreferredInput(nil) }
+        } else {
+            try AVAudioSession.sharedInstance().setPreferredInput(nil)
         }
         #endif
     }
@@ -382,8 +391,9 @@ public extension TunerController {
 
     /// Keeps one sample per second of stable, in-range readings.
     func recordTuningSample(from reading: TunerReading) {
-        guard isRecordingHistory,
-              !reading.isHeld,
+        guard isRecordingHistory, isRunning, isTuningOnly, !isMetronomeRunning,
+              !hasPlaybackInterference(at: reading.timestamp), reading.rawFrequency != nil,
+              reading.rms >= reading.gate, reading.clarity >= selection.minimumClarityForInTune, !reading.isHeld,
               let cents = reading.cents,
               let target = reading.target else { return }
 

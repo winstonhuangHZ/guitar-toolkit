@@ -233,6 +233,16 @@ func runMetronomeChecks(_ runner: CheckRunner) {
 }
 
 func runToneSynthesizerChecks(_ runner: CheckRunner) {
+    runner.group("Output ownership")
+    var leases = OutputOwnership()
+    let owner = UUID()
+    let first = leases.acquire(owner: owner, kind: .learning)!
+    runner.isNil(leases.acquire(owner: UUID(), kind: .reference), "late reference cannot steal another trainer's output")
+    let replacement = leases.acquire(owner: owner, kind: .learning)!
+    runner.expect(!leases.release(first), "stale completion rejected")
+    runner.equal(leases.active, replacement, "replacement survives old completion")
+    runner.expect(leases.release(replacement), "current completion releases exactly once")
+    runner.expect(!leases.release(replacement), "duplicate completion is ignored")
     runner.group("Tone synthesis")
 
     let sampleRate = 48_000.0
