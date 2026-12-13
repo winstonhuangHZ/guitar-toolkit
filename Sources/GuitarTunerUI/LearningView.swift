@@ -107,11 +107,10 @@ struct LearningView: View {
                 pause()
             }
         }
-        .onChange(of: controller.chromaFrame) { _, _ in
-            if selection.usesChordInput { checkPerformance() }
-        }
-        .onChange(of: controller.reading.timestamp) { _, _ in
-            if selection == .pitchMatch { checkPerformance() }
+        .onReceive(controller.measurements) { frame in
+            if selection == .pitchMatch || (selection.usesChordInput && frame.hasChroma) {
+                checkPerformance()
+            }
         }
         .onChange(of: controller.status) { _, status in
             guard selection == .pitchMatch, feedback == "Listen to the reference",

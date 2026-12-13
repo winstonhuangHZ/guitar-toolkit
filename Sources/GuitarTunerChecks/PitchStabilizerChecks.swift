@@ -40,6 +40,16 @@ func runPitchStabilizerChecks(_ runner: CheckRunner) {
     }
     runner.near(smoothed ?? .nan, 110, accuracy: 0.001, "median rejects a single outlier frame")
 
+    for edge in [0, 4] {
+        var heldMedian = PitchStabilizer()
+        for index in 0..<5 {
+            _ = heldMedian.process(pitched(index == edge ? 120 : 110), at: 0.05 * Double(index))
+        }
+        let frozen = heldMedian.process(gatedAnalysis(), at: 0.25)
+        runner.near(frozen.frequency ?? 0, 110, accuracy: 0.001, "hold uses the median at either window edge")
+        runner.isNil(frozen.rawFrequency, "held display cannot emit a fresh detection")
+    }
+
     // A real drift has to come through.
     stabilizer = PitchStabilizer()
     for frequency in [108.0, 109.0, 110.0, 111.0, 112.0, 113.0] {

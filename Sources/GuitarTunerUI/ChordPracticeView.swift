@@ -393,7 +393,7 @@ private struct ChordShapeCheckPanel: View {
         }
         .buttonStyle(ToolkitButtonStyle())
         .tunerCard()
-        .onChange(of: controller.reading) { _, reading in updateChecks(reading) }
+        .onReceive(controller.measurements) { updateChecks($0.reading) }
         .onChange(of: controller.isRunning) { _, running in
             if !running { stopShapeCheck(); resetManualCheck() }
         }
@@ -406,7 +406,7 @@ private struct ChordShapeCheckPanel: View {
     private func startShapeCheck() {
         resetManualCheck()
         let check = ChordShapeCheck(voicing: voicing, referencePitch: controller.referencePitch,
-            startedAt: Date.timeIntervalSinceReferenceDate, initialRMS: controller.reading.rms)
+            startedAt: CaptureClock.now, initialRMS: controller.reading.rms)
         capture.check = check
         shapeStatus = ShapeStatus(check)
     }
@@ -457,7 +457,7 @@ private struct ChordShapeCheckPanel: View {
                                 checkedString = index
                                 checkedPitch = nil
                                 checkReady = false
-                                checkStarted = Date.timeIntervalSinceReferenceDate
+                                checkStarted = CaptureClock.now
                             }
                             .buttonStyle(ToolkitButtonStyle(prominent: checkedString == index))
                             .accessibilityAddTraits(checkedString == index ? .isSelected : [])

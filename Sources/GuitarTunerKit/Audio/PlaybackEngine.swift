@@ -104,7 +104,7 @@ final class PlaybackEngine {
         guard player.engine != nil, let bufferFormat, !samples.isEmpty,
               let buffer = Self.makeBuffer(samples: samples, format: bufferFormat) else { return }
         if !player.isPlaying { player.play() }
-        inputRecoveryUntil = Date.timeIntervalSinceReferenceDate
+        inputRecoveryUntil = CaptureClock.now
             + Double(buffer.frameLength) / bufferFormat.sampleRate + inputRecoverySeconds
         player.scheduleBuffer(buffer, at: nil, options: [.interrupts], completionHandler: nil)
     }
@@ -183,7 +183,7 @@ final class PlaybackEngine {
     }
 
     private func markPlaybackStopped() {
-        let now = Date.timeIntervalSinceReferenceDate
+        let now = CaptureClock.now
         if isMetronomeRunning || inputRecoveryUntil > now {
             inputRecoveryUntil = now + inputRecoverySeconds
         }

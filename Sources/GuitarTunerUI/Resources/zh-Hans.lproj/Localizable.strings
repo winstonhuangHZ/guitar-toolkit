@@ -568,3 +568,6 @@
 "Accuracy" = "正确率";
 "Best streak" = "最长连对";
 "Replays" = "重播次数";
+"Preferred input unavailable" = "首选输入设备不可用";
+"Preferred input unavailable. Using %@." = "首选输入设备不可用，正在使用 %@。";
+"Audio input stopped. Check the input device and microphone access, then restart listening." = "音频输入已中断。请检查输入设备和麦克风权限，然后重新开始聆听。";

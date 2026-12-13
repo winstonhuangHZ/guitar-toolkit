@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Combine
 
 #if canImport(AVFoundation)
 import AVFoundation
@@ -161,7 +162,25 @@ public final class TunerController {
     // MARK: Input devices
 
     public internal(set) var availableInputDevices: [AudioInputDevice] = []
+    /// Preferred input is retained across unplug/replug independently of the active route.
     public internal(set) var selectedInputDeviceID: String?
+    public private(set) var activeInputDeviceID: String?
+    public var usingInputFallback: Bool {
+        isRunning && selectedInputDeviceID != nil && selectedInputDeviceID != activeInputDeviceID
+    }
+
+    /// Ordered events for consumers that may not rely on SwiftUI's display cadence.
+    public struct Measurement: Sendable {
+        public let stamp: AudioCaptureStamp
+        public let reading: TunerReading
+        public let hasChroma: Bool
+    }
+    @ObservationIgnored private let measurementStream = PassthroughSubject<Measurement, Never>()
+    public var measurements: AnyPublisher<Measurement, Never> { measurementStream.eraseToAnyPublisher() }
+    @ObservationIgnored private var lastDelivery: AudioCaptureStamp?
+    @ObservationIgnored private var watchingSince: TimeInterval = 0
+    @ObservationIgnored private var lastLivePitchTime: TimeInterval?
+
 
     // MARK: - User settings
 
@@ -319,8 +338,8 @@ public final class TunerController {
         self.storedSelection = selection
         self.storedInputMode = settings.inputMode
         self.selectedInputDeviceID = settings.inputDeviceID
-        self.activeProfile = AnalysisProfile.make(inputMode: .microphone, selection: selection)
-        self.pipeline = AnalysisPipeline(ringBuffer: ringBuffer, selection: selection)
+        self.activeProfile = AnalysisProfile.make(inputMode: settings.inputMode, selection: selection)
+        self.pipeline = AnalysisPipeline(ringBuffer: ringBuffer, selection: selection, inputMode: settings.inputMode)
         self.pipeline.setNoiseGateMultiplier(noiseRejection)
         self.metronomePattern = MetronomePattern.pattern(id: settings.metronomePatternID) ?? .commonTime
         self.metronomeTempo = settings.metronomeTempo
@@ -334,20 +353,9 @@ public final class TunerController {
         self.progression = template.resolve(in: key)
         self.trainer = ProgressionTrainer(progression: progression)
 
-        pipeline.onReading = { [weak self] reading in
-            Task { @MainActor in
-                self?.apply(reading: reading)
-            }
-        }
-        pipeline.onSpectrum = { [weak self] snapshot in
-            Task { @MainActor in
-                self?.spectrum = snapshot
-            }
-        }
-        pipeline.onChroma = { [weak self] chroma in
-            Task { @MainActor in
-                self?.apply(chroma: chroma)
-            }
+        pipeline.onFrame = { [weak self] frame in
+            // One serial sender and one FIFO consumer, rather than three independent tasks.
+            DispatchQueue.main.async { [weak self] in self?.apply(frame: frame) }
         }
 
         #if canImport(AVFoundation)
@@ -383,7 +391,7 @@ public final class TunerController {
     private var learningPlaybackOwner: UUID?
     private var captureGeneration = UUID()
     public enum CaptureWorkload: Sendable {
-        case pitch, spectrum, chord, bend
+        case pitch, tuner, spectrum, chord, bend
     }
 
     private var captureOwners: [UUID: CaptureWorkload] = [:]
@@ -531,8 +539,11 @@ public final class TunerController {
         microphoneModeTask = nil
         isVoiceIsolationActive = false
         pipeline.stop()
+        ringBuffer.reset(sampleRate: sampleRate)
         stopEngine()
         status = .idle
+        activeInputDeviceID = nil
+        invalidateEvidence()
         if isMetronomeRunning && !isProgressionRunning {
             do {
                 try startPlaybackEngine()
@@ -554,18 +565,61 @@ public final class TunerController {
         wasInTune = false
     }
 
-    /// A running engine that never produces a frame is the one failure the audio stack
-    /// does not report by itself, so it gets its own deadline and message.
+    private func invalidateEvidence() {
+        lastDelivery = nil
+        lastLivePitchTime = nil
+        reading = .idle
+        detectedStringID = nil
+        lastStableTarget = nil
+        suggestedString = nil
+        chordDetection = .none
+        chordEvaluation = nil
+        spectrum = .empty
+        chroma = .silent
+        hasAudioFrames = false
+        wasInTune = false
+        trainer.discardRecentFrames()
+        resetBendTrainer()
+        watchingSince = CaptureClock.now
+    }
+
+    /// Monitor *capture*, not pitch confidence: fresh zero-valued blocks are progress.
+    /// Stale displays can be held briefly but never emit synthetic practice events.
     private func startAudioWatchdog() {
         watchdogTask?.cancel()
+        watchingSince = CaptureClock.now
         watchdogTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 2_500_000_000)
-            guard let self, !Task.isCancelled, self.isRunning, !self.hasAudioFrames else { return }
-            self.audioDiagnostic = """
-                The engine is running but no audio is arriving. If you launched the bare \
-                executable, macOS attributes the microphone to your terminal — build the \
-                app bundle with Scripts/make-macos-app.sh and open it from there.
-                """
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .milliseconds(125)) } catch { return }
+                guard let self, self.isRunning else { return }
+                let now = CaptureClock.now
+                let elapsed = now - (self.ringBuffer.latestStamp?.endTime ?? self.watchingSince)
+                if elapsed >= 2.5 {
+                    self.hasAudioFrames = false
+                    if self.audioDiagnostic == nil {
+                        self.audioDiagnostic = "Audio input stopped. Check the input device and microphone access, then restart listening."
+                    }
+                } else if elapsed < 0.25 && self.audioDiagnostic != nil {
+                    self.audioDiagnostic = nil
+                }
+                guard elapsed > 0.15 else { continue }
+                if now - (self.lastLivePitchTime ?? 0) > PitchStabilizerConfiguration.default.holdDuration {
+                    if self.reading != .idle {
+                        self.reading = .idle
+                        self.detectedStringID = nil
+                        self.lastStableTarget = nil
+                        self.chroma = .silent
+                        self.chordDetection = .none
+                        self.chordEvaluation = nil
+                        self.spectrum = .empty
+                        self.resetBendTrainer()
+                    }
+                } else if self.reading.frequency != nil && !self.reading.isHeld {
+                    self.reading.isHeld = true
+                    self.reading.rawFrequency = nil
+                    self.reading.isInTune = false
+                }
+            }
         }
     }
 
@@ -646,6 +700,7 @@ public final class TunerController {
         configureBands()
         #endif
         pipeline.update(selection: storedSelection, profile: profile)
+        invalidateEvidence()
         updateSpectrumRange()
     }
 
@@ -661,6 +716,19 @@ public final class TunerController {
     }
 
     // MARK: - Readings
+
+    private func apply(frame: AnalysisPipeline.Frame) {
+        guard isRunning, frame.stamp.generation == ringBuffer.currentGeneration,
+              frame.stamp.isAfter(lastDelivery) else { return }
+        lastDelivery = frame.stamp
+        if !frame.reading.isHeld && frame.reading.rawFrequency != nil {
+            lastLivePitchTime = frame.stamp.endTime
+        }
+        if let spectrum = frame.spectrum { self.spectrum = spectrum }
+        if let chroma = frame.chroma { apply(chroma: chroma, timestamp: frame.stamp.endTime) }
+        apply(reading: frame.reading)
+        measurementStream.send(Measurement(stamp: frame.stamp, reading: frame.reading, hasChroma: frame.chroma != nil))
+    }
 
     private func apply(reading newReading: TunerReading) {
         reading = newReading
@@ -703,13 +771,13 @@ public final class TunerController {
     }
 
     /// A chroma frame arrived: identify the chord and score it against the practice target.
-    private func apply(chroma newChroma: ChromaProfile) {
+    private func apply(chroma newChroma: ChromaProfile, timestamp: TimeInterval) {
         guard isRunning else { return }
         chroma = newChroma
         chromaFrame &+= 1
         chordDetection = newChroma.isSilent ? .none : Self.chordDetector.detect(newChroma)
         if isProgressionRunning {
-            trainer.ingest(chroma: newChroma, at: Date.timeIntervalSinceReferenceDate)
+            trainer.ingest(chroma: newChroma, at: timestamp)
         }
         updateChordEvaluation()
     }
@@ -766,11 +834,12 @@ public final class TunerController {
     /// arrives, and the app dies the moment the microphone starts delivering audio.
     /// Building the closure in a `nonisolated` function keeps it unisolated.
     private nonisolated static func makeTapHandler(
-        _ ringBuffer: AudioSampleRingBuffer, probe: InputLevelProbe?
+        _ ringBuffer: AudioSampleRingBuffer, source: UInt64, probe: InputLevelProbe?
     ) -> AVAudioNodeTapBlock {
-        { buffer, _ in
+        let writer = AudioSampleRingBuffer.TapWriter(source: source)
+        return { buffer, time in
             probe?.measure(buffer)
-            ringBuffer.append(buffer)
+            writer.write(buffer, at: time, to: ringBuffer)
         }
     }
 
@@ -850,7 +919,9 @@ public final class TunerController {
             throw TunerError.noInputAvailable
         }
 
-        ringBuffer.reset(sampleRate: format.sampleRate)
+        let source = ringBuffer.reset(sampleRate: format.sampleRate)
+        pipeline.reset()
+        invalidateEvidence()
         sampleRate = format.sampleRate
 
         if !isEQAttached {
@@ -893,7 +964,7 @@ public final class TunerController {
             onBus: 0,
             bufferSize: 2048,
             format: format,
-            block: Self.makeTapHandler(ringBuffer, probe: filteredProbe)
+            block: Self.makeTapHandler(ringBuffer, source: source, probe: filteredProbe)
         )
         isTapInstalled = true
 
@@ -902,6 +973,11 @@ public final class TunerController {
         } catch {
             throw TunerError.engineFailed(error.localizedDescription)
         }
+        #if os(macOS)
+        activeInputDeviceID = AudioInputDevices.activeDeviceID(on: input.audioUnit) ?? inputDeviceID
+        #else
+        activeInputDeviceID = AudioInputDevices.currentDeviceID
+        #endif
         TunerLog.trace("engine started: input \(format.sampleRate) Hz \(format.channelCount) ch, output \(outputSampleRate) Hz")
     }
 

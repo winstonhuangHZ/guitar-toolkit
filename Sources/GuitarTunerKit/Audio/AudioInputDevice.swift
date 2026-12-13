@@ -73,6 +73,15 @@ public enum AudioInputDevices {
         return status == noErr
     }
 
+    static func activeDeviceID(on unit: AudioUnit?) -> String? {
+        guard let unit else { return nil }
+        var device = AudioDeviceID(0)
+        var size = UInt32(MemoryLayout<AudioDeviceID>.size)
+        guard AudioUnitGetProperty(unit, kAudioOutputUnitProperty_CurrentDevice,
+                                   kAudioUnitScope_Global, 0, &device, &size) == noErr else { return nil }
+        return deviceUID(for: device)
+    }
+
     static func captureRoute(on unit: AudioUnit?) -> String {
         guard let unit else { return "no input audio unit" }
         var device = AudioDeviceID(0)

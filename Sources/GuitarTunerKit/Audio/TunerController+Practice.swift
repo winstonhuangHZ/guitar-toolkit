@@ -283,7 +283,7 @@ public extension TunerController {
             trainer.discardRecentFrames()
             return
         }
-        let update = trainer.onBeat(at: Date.timeIntervalSinceReferenceDate)
+        let update = trainer.onBeat(at: CaptureClock.now)
         progressionUpdate = update
         if update?.isFinished == true && customProgression?.loops == true {
             trainer.reset()
@@ -300,9 +300,7 @@ public extension TunerController {
         availableInputDevices = AudioInputDevices.available()
         // Deliberately does not adopt the current device: `nil` means "let the system
         // decide", and only an explicit choice is pushed onto the audio unit.
-        if let id = selectedInputDeviceID, !availableInputDevices.contains(where: { $0.id == id }) {
-            selectedInputDeviceID = nil
-        }
+        // An unplugged preferred device remains selected for the next connection.
     }
 
     func selectInputDevice(id: String?) {

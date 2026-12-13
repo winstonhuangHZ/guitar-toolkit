@@ -58,6 +58,32 @@ func runRingBufferChecks(_ runner: CheckRunner) {
     runner.near(resettable.sampleRate, 48_000, accuracy: 0, "reset stores the new sample rate")
     runner.equal(resettable.latest(count: 256, into: &destination), 0, "nothing to read after reset")
 
+    let stream = AudioSampleRingBuffer(capacity: 1024, sampleRate: 48_000)
+    let first = stream.reset(sampleRate: 48_000)
+    func push(_ data: [Float], _ source: UInt64, _ t: Double, drops: UInt64 = 0) -> Bool {
+        data.withUnsafeBufferPointer { stream.append($0, source: source, endTime: t, dropped: drops) }
+    }
+    runner.expect(push(ramp(0..<1024), first, 1), "first capture accepted")
+    let initial = stream.snapshot(count: 1024, into: &destination)!
+    runner.isNil(stream.snapshot(count: 1024, after: initial, into: &destination), "one block cannot count twice")
+    runner.expect(push(ramp(1024..<2048), first, 1.02), "full ring wrapped")
+    let wrap = stream.snapshot(count: 1024, after: initial, into: &destination)!
+    runner.equal(wrap.endSample, 2048, "cursor advances even when the write index wraps to zero")
+    runner.equal(destination.suffix(4).map { $0 }, ramp(2044..<2048), "same snapshot suffix for shorter windows")
+    runner.expect(push([0, 0], first, 1.04, drops: 2), "new silence is not a stall")
+    let quiet = stream.snapshot(count: 1024, after: wrap, into: &destination)!
+    runner.equal(quiet.droppedBlocks, 2, "skipped writes are counted")
+    runner.equal(destination, [0, 0], "do not splice samples across a drop")
+    let next = stream.reset(sampleRate: 44_100)
+    runner.expect(!push([99], first, 1.08), "late callback from previous input graph is rejected")
+    runner.expect(push([1], next, 1.09), "new route is admitted")
+    let restarted = stream.snapshot(count: 1, after: quiet, into: &destination)!
+    runner.expect(!quiet.isAfter(restarted), "old delivery rejected after route restart")
+    runner.equal(restarted.sampleRate, 44_100, "timestamp and rate travel with the sample range")
+    _ = stream.discardPriorSamples()
+    runner.expect(push([2], next, 1.1), "profile change preserves live tap")
+    runner.expect(stream.latestStamp!.isAfter(restarted), "profile change invalidates queued results")
+
     // The destination buffer is reused, not reallocated, when the length matches.
     let reuse = AudioSampleRingBuffer(capacity: 4096)
     append(ramp(0..<512), to: reuse)
