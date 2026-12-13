@@ -1,0 +1,239 @@
+{
+  "eligibility": {
+    "all": {
+      "correct_50": 84,
+      "held": 1,
+      "octave": 184,
+      "other_miss": 1,
+      "raw_hz_changed": 68,
+      "total": 270,
+      "within5": 61,
+      "within50_other": 23
+    }
+  },
+  "introduced": {
+    "down": 2
+  },
+  "path": {
+    "double_period_override_reference_also_qualifies": {
+      "correct_50": 4,
+      "octave": 9,
+      "raw_hz_changed": 0,
+      "total": 13,
+      "within5": 1,
+      "within50_other": 3
+    },
+    "first_qualifying_no_reference_lag": {
+      "correct_50": 1,
+      "held": 1,
+      "octave": 31,
+      "raw_hz_changed": 0,
+      "total": 33,
+      "within5": 1
+    },
+    "first_qualifying_reference_also_qualifies": {
+      "correct_50": 68,
+      "octave": 13,
+      "raw_hz_changed": 68,
+      "total": 81,
+      "within5": 51,
+      "within50_other": 17
+    },
+    "first_qualifying_reference_below_85pct": {
+      "correct_50": 11,
+      "octave": 131,
+      "other_miss": 1,
+      "raw_hz_changed": 0,
+      "total": 143,
+      "within5": 8,
+      "within50_other": 3
+    }
+  },
+  "player": {
+    "00": {
+      "correct_50": 2,
+      "octave": 18,
+      "raw_hz_changed": 2,
+      "total": 20,
+      "within5": 1,
+      "within50_other": 1
+    },
+    "01": {
+      "correct_50": 1,
+      "octave": 12,
+      "raw_hz_changed": 0,
+      "total": 13,
+      "within50_other": 1
+    },
+    "02": {
+      "correct_50": 32,
+      "octave": 39,
+      "raw_hz_changed": 21,
+      "total": 71,
+      "within5": 22,
+      "within50_other": 10
+    },
+    "03": {
+      "correct_50": 27,
+      "held": 1,
+      "octave": 12,
+      "raw_hz_changed": 26,
+      "total": 40,
+      "within5": 23,
+      "within50_other": 4
+    },
+    "04": {
+      "correct_50": 14,
+      "octave": 55,
+      "other_miss": 1,
+      "raw_hz_changed": 12,
+      "total": 70,
+      "within5": 7,
+      "within50_other": 7
+    },
+    "05": {
+      "correct_50": 8,
+      "octave": 48,
+      "raw_hz_changed": 7,
+      "total": 56,
+      "within5": 8
+    }
+  },
+  "reference": {
+    "contour_register_conflict": {
+      "correct_50": 0,
+      "octave": 1,
+      "raw_hz_changed": 0,
+      "total": 1
+    },
+    "down_no_strong_low": {
+      "correct_50": 1,
+      "octave": 36,
+      "raw_hz_changed": 0,
+      "total": 37,
+      "within5": 1
+    },
+    "down_strong_near_half": {
+      "correct_50": 6,
+      "octave": 33,
+      "raw_hz_changed": 0,
+      "total": 39,
+      "within5": 4,
+      "within50_other": 2
+    },
+    "down_strong_other_low": {
+      "correct_50": 9,
+      "held": 1,
+      "octave": 101,
+      "other_miss": 1,
+      "raw_hz_changed": 0,
+      "total": 112,
+      "within5": 5,
+      "within50_other": 4
+    },
+    "up_H1_unresolved": {
+      "correct_50": 1,
+      "octave": 5,
+      "raw_hz_changed": 1,
+      "total": 6,
+      "within50_other": 1
+    },
+    "up_H1_visible": {
+      "correct_50": 67,
+      "octave": 8,
+      "raw_hz_changed": 67,
+      "total": 75,
+      "within5": 51,
+      "within50_other": 16
+    }
+  },
+  "spectrum": {
+    "down_even_only": {
+      "correct_50": 8,
+      "held": 1,
+      "octave": 80,
+      "raw_hz_changed": 0,
+      "total": 89,
+      "within5": 6,
+      "within50_other": 2
+    },
+    "down_odd_ladder": {
+      "correct_50": 0,
+      "octave": 7,
+      "raw_hz_changed": 0,
+      "total": 7
+    },
+    "down_one_odd_peak": {
+      "correct_50": 8,
+      "octave": 84,
+      "other_miss": 1,
+      "raw_hz_changed": 0,
+      "total": 93,
+      "within5": 4,
+      "within50_other": 4
+    },
+    "up_odd_ladder": {
+      "correct_50": 64,
+      "octave": 12,
+      "raw_hz_changed": 64,
+      "total": 76,
+      "within5": 47,
+      "within50_other": 17
+    },
+    "up_one_odd_peak": {
+      "correct_50": 4,
+      "octave": 1,
+      "raw_hz_changed": 4,
+      "total": 5,
+      "within5": 4
+    }
+  },
+  "strings": {
+    "string_1": {
+      "correct_50": 46,
+      "held": 1,
+      "octave": 22,
+      "raw_hz_changed": 45,
+      "total": 69,
+      "within5": 35,
+      "within50_other": 11
+    },
+    "string_2": {
+      "correct_50": 2,
+      "octave": 34,
+      "raw_hz_changed": 0,
+      "total": 36,
+      "within5": 2
+    },
+    "string_3": {
+      "correct_50": 4,
+      "octave": 41,
+      "raw_hz_changed": 0,
+      "total": 45,
+      "within5": 3,
+      "within50_other": 1
+    },
+    "string_4": {
+      "correct_50": 31,
+      "octave": 82,
+      "other_miss": 1,
+      "raw_hz_changed": 22,
+      "total": 114,
+      "within5": 21,
+      "within50_other": 10
+    },
+    "string_5": {
+      "correct_50": 0,
+      "octave": 4,
+      "raw_hz_changed": 0,
+      "total": 4
+    },
+    "string_6": {
+      "correct_50": 1,
+      "octave": 1,
+      "raw_hz_changed": 1,
+      "total": 2,
+      "within50_other": 1
+    }
+  }
+}

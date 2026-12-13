@@ -24,6 +24,7 @@ private func cents(_ measured: Double?, from target: Double) -> Double {
 
 func runPitchDetectorChecks(_ runner: CheckRunner) {
     runner.group("Pitch detector")
+    checkRingingOctave(runner)
 
     // MARK: Tuning accuracy
 
@@ -241,10 +242,83 @@ func runPitchDetectorChecks(_ runner: CheckRunner) {
     runner.near(cents(analyze(withBleed).frequency, from: 220), 0, accuracy: 5,
                 "nearby bass bleed must not halve an upper note")
 
+    // A room recording need not repeat perfectly to resolve a strong second
+    // harmonic. Do not infer an octave from a single lower bleed tone, nor
+    // from the mirror-image sidebands of amplitude modulation.
+    for rate in [44_100.0, 48_000.0] {
+        for hz in [110.0, 196.0, 391.995] {
+            let noise = CheckSignals.whiteNoise(count: 4096, amplitude: 0.03, seed: 413)
+            let low = CheckSignals.harmonicTone(
+                fundamental: hz, harmonics: [0.15, 1, 0.11, 0.15, 0.08],
+                sampleRate: rate, count: 4096, decay: 2
+            )
+            let upper = CheckSignals.sine(frequency: 2 * hz, sampleRate: rate, count: 4096, amplitude: 0.2)
+            let bleed = CheckSignals.sine(frequency: hz, sampleRate: rate, count: 4096, amplitude: 0.036)
+            let modulated = zip(upper, bleed).map { $0 * (1 + 8 * $1) }
+            var detector = PitchDetector()
+            var previous: Double?
+            for (signal, target) in [(low, hz), (CheckSignals.mix(upper, bleed), 2 * hz),
+                                     (low, hz), (modulated, 2 * hz)] {
+                let reading = detector.analyze(samples: CheckSignals.mix(signal, noise), sampleRate: rate,
+                                               retaining: previous)
+                runner.less(abs(cents(reading.frequency, from: target)), 25,
+                            "independent odd partials vs bleed or modulation at \(target) Hz")
+                previous = reading.frequency
+            }
+        }
+    }
+
     // MARK: Level reporting
 
     let quiet = analyze(CheckSignals.sine(frequency: 220, sampleRate: checkSampleRate, count: 4096, amplitude: 0.01))
     let loud = analyze(CheckSignals.sine(frequency: 220, sampleRate: checkSampleRate, count: 4096, amplitude: 0.5))
     runner.less(quiet.level, loud.level, "level follows amplitude")
     runner.greater(loud.level, 0.8, "a loud signal nearly fills the meter")
+}
+
+/// One fading note and a much quieter, already ringing lower component.
+/// As their relative gains cross the raw octave threshold, the shorter
+/// period remains measurable; an actual new lower attack is different.
+private func checkRingingOctave(_ runner: CheckRunner) {
+    for rate in [44_100.0, 48_000.0] {
+        var detector = PitchDetector()
+        var tracker = CalibratedPitchTracker()
+        func frame(_ upper: Double, _ lower: Double, third: Double = 0) -> [Float] {
+            let carrier = CheckSignals.sine(frequency: 220, sampleRate: rate, count: 4096, amplitude: upper)
+            let pedal = CheckSignals.sine(frequency: 110, sampleRate: rate, count: 4096, amplitude: lower)
+            let overtone = CheckSignals.sine(frequency: 330, sampleRate: rate, count: 4096, amplitude: third)
+            return CheckSignals.mix(CheckSignals.mix(carrier, pedal), overtone)
+        }
+        for i in 0..<4 {
+            _ = tracker.process(frame(0.1, 0.011), sampleRate: rate, time: 0.05 * Double(i), detector: &detector)
+        }
+        let ringing = frame(0.075, 0.011)
+        var fading = tracker
+        for i in 4...5 {
+            let r = fading.process(ringing, sampleRate: rate, time: 0.05 * Double(i), detector: &detector)
+            runner.near(r.rawFrequency ?? 0, 110, accuracy: 1, "preserve raw octave evidence")
+            runner.expect(!r.isHeld, "secondary peak is independently measured")
+            runner.near(r.frequency ?? 0, 220, accuracy: 1, "fading note retains supported period")
+        }
+        var held = fading
+        let silence = [Float](repeating: 0, count: 4096)
+        let hold = held.process(silence, sampleRate: rate, time: 0.30, detector: &detector)
+        runner.expect(hold.isHeld, "silence cannot generate a fresh correction")
+        runner.near(hold.frequency ?? 0, 220, accuracy: 1, "hold the note that was displayed")
+        let expired = held.process(silence, sampleRate: rate, time: 2, detector: &detector)
+        runner.isNil(expired.frequency, "correction cannot extend a hold")
+        let sustained = fading.process(ringing, sampleRate: rate, time: 0.30, detector: &detector)
+        runner.near(sustained.frequency ?? 0, 110, accuracy: 1, "persistent lower note wins")
+        var reset = tracker
+        reset.resetPitch()
+        let afterReset = reset.process(ringing, sampleRate: rate, time: 0.20, detector: &detector)
+        runner.near(afterReset.frequency ?? 0, 110, accuracy: 1, "reset clears octave continuity")
+        var weak = tracker
+        let third = weak.process(
+            frame(0.075, 0.001, third: 0.011), sampleRate: rate, time: 0.20, detector: &detector
+        )
+        runner.near(third.frequency ?? 0, 110, accuracy: 1, "odd overtone supports a real weak lower string")
+        let newNote = tracker.process(frame(0.075, 0.035), sampleRate: rate, time: 0.20, detector: &detector)
+        runner.near(newNote.frequency ?? 0, 110, accuracy: 1, "new lower onset accepted immediately")
+    }
 }

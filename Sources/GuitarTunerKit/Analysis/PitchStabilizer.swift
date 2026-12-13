@@ -63,6 +63,18 @@ public struct PitchStabilizer: Sendable {
                 return holdOrClear(analysis: analysis, at: time)
             }
             history.removeAll(keepingCapacity: true)
+        } else if previousWasFresh, let lastUpdate, time > lastUpdate,
+                  time - lastUpdate <= 1.5 * PitchDetectionConfiguration.liveUpdateInterval,
+                  history.count >= 3, let prior = history.last, let last = lastFrequency,
+                  analysis.clarity >= 0.7,
+                  abs(NoteMath.cents(from: frequency, to: last)) >= 50,
+                  abs(NoteMath.cents(from: prior, to: last)) >= 50,
+                  abs(NoteMath.cents(from: frequency, to: prior)) <= 25 {
+            // The five-frame median can still show the preceding fret even
+            // after two consecutive frames agree on a different pitch. Rebase
+            // on that pair, not on a single outlier or a held reading.
+            history.removeAll(keepingCapacity: true)
+            history.append(prior)
         }
 
         history.append(frequency)

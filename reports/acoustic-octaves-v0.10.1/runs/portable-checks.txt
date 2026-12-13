@@ -1,0 +1,107 @@
+Git revision: b891c8dfc189bfdda9a01107c89f4ca2be7a4473
+Swift version 6.0.3 (swift-6.0.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+Sources/GuitarTunerKit/Audio/TunerLog.swift:30:33: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+28 |             handle.write(Data(line.utf8))
+29 |         } else {
+30 |             FileManager.default.createFile(atPath: destination, contents: Data(line.utf8))
+   |                                 `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+31 |         }
+32 |     }
+
+Sources/GuitarTunerKit/Analysis/SpectralTransform.swift:84:9: warning: code after 'return' will never be executed
+ 82 |         #endif
+ 83 |
+ 84 |         return magnitudes
+    |         `- warning: code after 'return' will never be executed
+ 85 |     }
+ 86 |
+OUTPUT synthetic overlapping=0 clean=1 narrowClick=true
+STALL writes=1 samples=4096 sixInTime=false readings=1 fresh=1 distinctTimestamps=1 shapeAdvances=0 bendState=acquiring
+HOLD before=110.0 after=110.0 held=true deltaCents=0.0
+STARTUP requested=442Hz/23/32768 actual=442.0Hz/23/32768
+LOWPASS mic=1000.0Hz pickup=412.0344461410874Hz
+SCORE target=C missing=[] extras=["F♯"] evaluator=false progression=wrongChord score=0.8
+SCORE target=Cmaj7 missing=["B"] extras=[] evaluator=false progression=wrongChord score=0.75
+ACCURACY outcomes=[GuitarTunerKit.ChordJudgement.Outcome.correct, GuitarTunerKit.ChordJudgement.Outcome.noSignal] accuracy=1.0
+GATE seed=0.054 input=[0.04, 0.03, 0.05, 0.045] allows=[false, false, false, false]
+GATE seed=0.054 input=[0.032, 0.015, 0.035, 0.042] allows=[false, false, true, true]
+RETENTION no counterexample found
+CATALOG Standard E no favorites: handwritten=46, enumerated=192, additional=146
+POWER standard root-only=0 of 223 examples []
+TEMPLATE Drop D built-in shapes disregarding active tuning=0 of 4
+TEMPLATE Standard E built-in shapes disregarding active tuning=0 of 4
+TEMPLATE Bass 4-string built-in shapes disregarding active tuning=0 of 4
+TEMPLATE 7-string B Standard built-in shapes disregarding active tuning=0 of 4
+HUNT independent=0 hints=4 complete=true mastered=false
+REARM delayMs=300 secondGain=0.0 phases=40 rearmedAfter=0 early=0
+REARM delayMs=300 secondGain=0.3 phases=40 rearmedAfter=0 early=0
+REARM delayMs=300 secondGain=0.5 phases=40 rearmedAfter=0 early=0
+REARM delayMs=300 secondGain=0.7 phases=40 rearmedAfter=0 early=0
+REARM delayMs=300 secondGain=1.0 phases=40 rearmedAfter=2 early=0
+REARM delayMs=500 secondGain=0.0 phases=40 rearmedAfter=0 early=0
+REARM delayMs=500 secondGain=0.3 phases=40 rearmedAfter=0 early=0
+REARM delayMs=500 secondGain=0.5 phases=40 rearmedAfter=0 early=0
+REARM delayMs=500 secondGain=0.7 phases=40 rearmedAfter=12 early=0
+REARM delayMs=500 secondGain=1.0 phases=40 rearmedAfter=40 early=0
+REARM delayMs=800 secondGain=0.0 phases=40 rearmedAfter=0 early=0
+REARM delayMs=800 secondGain=0.3 phases=40 rearmedAfter=8 early=0
+REARM delayMs=800 secondGain=0.5 phases=40 rearmedAfter=40 early=0
+REARM delayMs=800 secondGain=0.7 phases=40 rearmedAfter=40 early=0
+REARM delayMs=800 secondGain=1.0 phases=40 rearmedAfter=40 early=0
+SHADOW delayMs=300 gain=0.0 same=0/40 nested=0/20 adjacent=0/10 extraEvents=0/70 medianSameDetectionMs=n/a
+SHADOW delayMs=300 gain=0.3 same=0/40 nested=0/20 adjacent=0/10 extraEvents=0/70 medianSameDetectionMs=n/a
+SHADOW delayMs=300 gain=0.5 same=9/40 nested=6/20 adjacent=4/10 extraEvents=0/70 medianSameDetectionMs=49
+SHADOW delayMs=300 gain=0.7 same=29/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=52
+SHADOW delayMs=300 gain=1.0 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=37
+SHADOW delayMs=500 gain=0.0 same=0/40 nested=0/20 adjacent=0/10 extraEvents=0/70 medianSameDetectionMs=n/a
+SHADOW delayMs=500 gain=0.3 same=14/40 nested=3/20 adjacent=3/10 extraEvents=0/70 medianSameDetectionMs=47
+SHADOW delayMs=500 gain=0.5 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=38
+SHADOW delayMs=500 gain=0.7 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=28
+SHADOW delayMs=500 gain=1.0 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=24
+SHADOW delayMs=800 gain=0.0 same=0/40 nested=0/20 adjacent=0/10 extraEvents=0/70 medianSameDetectionMs=n/a
+SHADOW delayMs=800 gain=0.3 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=27
+SHADOW delayMs=800 gain=0.5 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=23
+SHADOW delayMs=800 gain=0.7 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=15
+SHADOW delayMs=800 gain=1.0 same=40/40 nested=20/20 adjacent=10/10 extraEvents=0/70 medianSameDetectionMs=14
+MIDI BPM=90 expected=2.666668 parsed=2.666668 mido=2.666668 diff=0.000000
+MIDI BPM=120 expected=2.000000 parsed=2.000000 mido=2.000000 diff=0.000000
+MIDI BPM=150 expected=1.600000 parsed=1.600000 mido=1.600000 diff=-0.000000
+MIDI BPM=180 expected=1.333332 parsed=1.333332 mido=1.333332 diff=0.000000
+
+✓ NoteMath                     26 checks
+✓ Scale fretboard              2468 checks
+✓ Bend trainer                 10 checks
+✓ Hands-free bend trainer      30 checks
+✓ Tuning presets               301 checks
+✓ Tuning search                9 checks
+✓ Signal metrics               12 checks
+✓ Pitch detector               117 checks
+✓ Pitch stabilizer             61 checks
+✓ Sample ring buffer           33 checks
+✓ Ring buffer concurrency      3 checks
+✓ Tuner evaluation             28 checks
+✓ Harmonic lock                23 checks
+✓ Analysis profile             16 checks
+✓ Adaptive gate                24 checks
+✓ Chord display continuity     19 checks
+✓ Hands-free chord shape check 16 checks
+✓ Reverse chord finder         6 checks
+✓ Chord shapes by tuning       1735 checks
+✓ Settings                     28 checks
+✓ Capo                         9 checks
+✓ Metronome                    87 checks
+✓ Output ownership             5 checks
+✓ Tone synthesis               45 checks
+✓ Progression practice         5802 checks
+✓ Tuning history               30 checks
+✓ Learning questions           495 checks
+✓ Instrument tools             9 checks
+✓ Chord Time Attack            33 checks
+✓ Fretboard Hunt and Pitch Challenge 17 checks
+✓ Practice review and history  27 checks
+
+All 11524 checks passed.
+
+Counterexamples reproduced: 0
+Counterexamples are NOT passing acceptance tests. Other printed metrics are diagnostic.
