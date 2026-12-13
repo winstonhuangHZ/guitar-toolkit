@@ -38,6 +38,10 @@ enum IconPalette: String, CaseIterable {
 
     var background: CGColor { gray(self == .paper ? 0.985 : 0.085) }
     var foreground: CGColor { gray(self == .paper ? 0.075 : 0.99) }
+    var signal: CGColor {
+        self == .paper ? CGColor(srgbRed: 0.12, green: 0.50, blue: 0.34, alpha: 1)
+                       : CGColor(srgbRed: 0.37, green: 0.86, blue: 0.61, alpha: 1)
+    }
 }
 
 func gray(_ value: CGFloat, alpha: CGFloat = 1) -> CGColor {
@@ -100,55 +104,78 @@ func guitarOutline() -> CGPath {
 
 func drawGuitar(in context: CGContext, palette: IconPalette, pixels: Int) {
     context.saveGState()
-    context.translateBy(x: 520, y: 517)
-    context.rotate(by: -.pi / 5)
-    context.scaleBy(x: 0.91, y: -0.91)
+    context.translateBy(x: 435, y: 514)
+    context.rotate(by: -.pi / 5.2)
+    context.scaleBy(x: 0.85, y: -0.85)
     context.translateBy(x: -439, y: -440)
     context.setStrokeColor(palette.foreground)
     context.setFillColor(palette.foreground)
     context.setLineCap(.round)
     context.setLineJoin(.round)
-    context.setLineWidth(pixels <= 32 ? 31 : 18)
+    context.setLineWidth(pixels <= 32 ? 13 : 7)
     context.addPath(guitarOutline())
-    context.strokePath()
-
-    if pixels >= 32 {
-        context.setLineWidth(pixels <= 32 ? 14 : 10)
-        for y: CGFloat in [582, 649] {
-            let pickup = CGRect(x: 394, y: y, width: 79, height: 25)
-            context.addPath(CGPath(roundedRect: pickup, cornerWidth: 4, cornerHeight: 4, transform: nil))
-            context.strokePath()
-        }
-        context.move(to: CGPoint(x: 405, y: 710))
-        context.addLine(to: CGPoint(x: 466, y: 703))
-        context.move(to: CGPoint(x: 404, y: 737))
-        context.addLine(to: CGPoint(x: 469, y: 737))
-        context.strokePath()
-    }
+    context.drawPath(using: .fillStroke)
 
     if pixels >= 64 {
-        context.setLineWidth(8)
-        // The raised pickguard follows the treble edge of both pickups.
-        context.move(to: CGPoint(x: 478, y: 570))
-        context.addLine(to: CGPoint(x: 514, y: 626))
-        context.addLine(to: CGPoint(x: 492, y: 690))
-        context.addLine(to: CGPoint(x: 475, y: 678))
-        for y: CGFloat in [224, 293, 361, 425, 482] {
-            context.move(to: CGPoint(x: 411, y: y))
-            context.addLine(to: CGPoint(x: 443, y: y))
-        }
+        context.setLineWidth(11)
         for y: CGFloat in [41, 66, 95] {
-            context.move(to: CGPoint(x: 404, y: y))
+            context.move(to: CGPoint(x: 407, y: y))
             context.addLine(to: CGPoint(x: 388, y: y - 2))
-            context.move(to: CGPoint(x: 470, y: y))
+            context.move(to: CGPoint(x: 468, y: y))
             context.addLine(to: CGPoint(x: 487, y: y + 1))
         }
         context.strokePath()
-        for centre in [CGPoint(x: 363, y: 548), CGPoint(x: 486, y: 742), CGPoint(x: 535, y: 741),
-                       CGPoint(x: 476, y: 788), CGPoint(x: 524, y: 786)] {
-            context.fillEllipse(in: CGRect(x: centre.x - 8, y: centre.y - 8, width: 16, height: 16))
+    }
+
+    context.setStrokeColor(palette.background)
+    context.setFillColor(palette.background)
+
+    if pixels >= 32 {
+        // Keep both pickups solid and distinct when the fine hardware drops away.
+        for y: CGFloat in [582, 649] {
+            let pickup = CGRect(x: 387, y: y, width: 86, height: pixels <= 32 ? 33 : 25)
+            context.addPath(CGPath(roundedRect: pickup, cornerWidth: 4, cornerHeight: 4, transform: nil))
+            context.fillPath()
         }
     }
+
+    if pixels >= 64 {
+        context.setLineWidth(9)
+        context.move(to: CGPoint(x: 407, y: 710))
+        context.addLine(to: CGPoint(x: 466, y: 703))
+        context.move(to: CGPoint(x: 405, y: 735))
+        context.addLine(to: CGPoint(x: 466, y: 735))
+
+        // The raised pickguard follows the treble edge of both pickups.
+        context.move(to: CGPoint(x: 483, y: 574))
+        context.addLine(to: CGPoint(x: 513, y: 626))
+        context.addLine(to: CGPoint(x: 493, y: 686))
+        context.addLine(to: CGPoint(x: 481, y: 677))
+
+        for y: CGFloat in [224, 293, 361, 425, 482] {
+            context.move(to: CGPoint(x: 414, y: y))
+            context.addLine(to: CGPoint(x: 439, y: y))
+        }
+        for centre in [CGPoint(x: 363, y: 548), CGPoint(x: 490, y: 744), CGPoint(x: 535, y: 743),
+                       CGPoint(x: 477, y: 787), CGPoint(x: 521, y: 784)] {
+            context.addEllipse(in: CGRect(x: centre.x - 7, y: centre.y - 7, width: 14, height: 14))
+        }
+        context.strokePath()
+    }
+    context.restoreGState()
+}
+
+func drawSignal(in context: CGContext, palette: IconPalette, pixels: Int) {
+    context.saveGState()
+    context.setStrokeColor(palette.signal)
+    context.setLineWidth(pixels <= 32 ? 34 : 22)
+    context.setLineCap(.round)
+    context.setLineJoin(.round)
+    context.addLines(between: [
+        CGPoint(x: 524, y: 445), CGPoint(x: 591, y: 445), CGPoint(x: 635, y: 537),
+        CGPoint(x: 689, y: 340), CGPoint(x: 741, y: 463), CGPoint(x: 847, y: 463),
+    ])
+    context.strokePath()
     context.restoreGState()
 }
 
@@ -164,6 +191,7 @@ func renderIcon(pixels: Int, style: IconStyle, palette: IconPalette = .paper) ->
     context.setAllowsAntialiasing(true)
     drawTile(in: context, style: style, palette: palette)
     drawGuitar(in: context, palette: palette, pixels: pixels)
+    drawSignal(in: context, palette: palette, pixels: pixels)
     return context.makeImage()
 }
 

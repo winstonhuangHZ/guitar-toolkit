@@ -68,12 +68,11 @@ struct Bitmap {
          pixel(x: 0, yUp: height - 1), pixel(x: width - 1, yUp: height - 1)]
     }
 
-    var guitarPoints: [(x: Int, y: Int)] {
+    func points(where matches: (Pixel) -> Bool) -> [(x: Int, y: Int)] {
         var points: [(x: Int, y: Int)] = []
         for y in 0..<height {
             for x in 0..<width {
-                let value = pixel(x: x, yUp: y)
-                if value.alpha >= 230, value.red < 175, value.green < 175, value.blue < 175 {
+                if matches(pixel(x: x, yUp: y)) {
                     points.append((x, y))
                 }
             }
@@ -96,12 +95,20 @@ func expect(_ condition: Bool, _ message: String) {
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 
 func verifyMark(_ bitmap: Bitmap, name: String) {
-    let points = bitmap.guitarPoints
+    let points = bitmap.points { $0.alpha >= 230 && max($0.red, $0.green, $0.blue) < 175 }
+    let signal = bitmap.points {
+        $0.alpha >= 230 && Int($0.green) - Int($0.red) > 20 && Int($0.green) - Int($0.blue) > 8
+    }
+    let signalWidth = (signal.map(\.x).max() ?? 0) - (signal.map(\.x).min() ?? 0)
+    let signalHeight = (signal.map(\.y).max() ?? 0) - (signal.map(\.y).min() ?? 0)
+    expect(signalWidth >= bitmap.width / 4 && signalHeight >= bitmap.height / 10
+           && (signal.map(\.x).min() ?? 0) >= bitmap.width / 2 - 1,
+           "\(name) keeps a distinct green waveform to the right")
     let light = bitmap.pixel(x: bitmap.width / 4, yUp: bitmap.height * 3 / 4)
     expect(light.alpha == 255 && light.red > 235 && light.green > 235 && light.blue > 235,
            "\(name) has a white tile")
     expect(points.count > bitmap.width * bitmap.height / 45,
-           "\(name) retains enough dark outline")
+           "\(name) retains enough dark silhouette")
     guard let left = points.map(\.x).min(), let right = points.map(\.x).max(),
           let bottom = points.map(\.y).min(), let top = points.map(\.y).max() else { return }
     expect(right - left >= bitmap.width * 2 / 5 && top - bottom >= bitmap.height / 2,
