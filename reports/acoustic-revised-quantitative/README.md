@@ -1,0 +1,5 @@
+# Revised Multi-source: portable quantitative gate
+
+The pinned comparison ran 84 calibrated signals and 50 chord controls: **173 comparable gates, zero flagged regressions**. This is the quick offline lane, not the full precision corpus or a live input test. It does not cover the known wrong-octave hold in the separate [release-blocking stress replay](https://github.com/winstonhuangHZ/guitar_tuner/tree/0ae4859e829ed8170b4d956ef292a6019aea48d0/reports/acoustic-revised-hold).
+
+Baseline `e01d0877d10df5bf2c4eb5e8f6fbcabaf2633883`; experiment `94a5041e28df91e87bb91e7b2e01aef270667445`; [candidate with identical DSP source](https://github.com/winstonhuangHZ/guitar_tuner/commit/0ae4859e829ed8170b4d956ef292a6019aea48d0). Both committed revisions were rebuilt by the runner, with the standard quick gate and `--skip-september` (historical comparisons were not rerun). The [archive](quantitative-evidence.tar.xz) includes the manifest, calibrated and chord frame data, thresholds and summary. No raw audio is included. Do not merge.
