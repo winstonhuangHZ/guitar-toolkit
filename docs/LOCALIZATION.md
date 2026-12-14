@@ -2,6 +2,13 @@
 
 Guitar Toolkit follows the system or per-app language. English is the fallback. The shared SwiftUI target owns the interface strings in its SwiftPM resource bundle, including labels used by the macOS app. Each app also has an InfoPlist localization for its display name and microphone prompt.
 
+## Change the display language
+
+- **iPhone / iPad:** Open **Settings → Apps → Guitar Toolkit → Preferred Language** (on iOS 17, look for **Guitar Toolkit** directly in Settings). Select **简体中文** or **English**. If the language row is absent on an older build or system, add your second language in **Settings → General → Language & Region** and check again. You can keep your current system language first.
+- **Mac:** Open **System Settings → General → Language & Region → Applications**, add **Guitar Toolkit**, then choose **简体中文** or **English**. Quit and reopen the app.
+
+The app has no separate language switch. The language setting does not change note names or stored measurements.
+
 | Area | Covered in this pass |
 | --- | --- |
 | Workspace and navigation | Mac sidebar, iPhone workspace controls, onboarding, and Mac window and menu commands |

@@ -80,11 +80,15 @@ jobs:
           command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
           (cd Platforms/iOS && xcodegen generate)
       - name: Boot an available iPhone, build and smoke test
+        env:
+          RUN_SETUP_UI: "1"
         run: bash Scripts/smoke-ios.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: simulator-launch-${{ github.sha }}
-          path: build/simulator-launch.png
+          path: |
+            build/simulator-launch.png
+            build/setup-ui.*/screens/**
           if-no-files-found: ignore
           retention-days: 7

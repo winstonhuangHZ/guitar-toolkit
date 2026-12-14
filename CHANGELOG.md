@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.2-rc.1 · Release candidate
+
+[Guitar Setup](docs/GUITAR_SETUP.md) adds a guided workbench for six-string guitars. Record neck relief and string height in millimetres or 64ths of an inch, save a baseline and check the change. Compare intonation by saddle, including shared pairs on three-barrel bridges. Use manual readings without microphone access, or bring in a reading from the existing tuner. No pitch or chord algorithm changes.
+
 ## v0.10.1 Beta
 
 Revised Multi-source is the only new production algorithm from the six acoustic experiments. It checks suspected octave errors when another string is ringing, and preserves a confirmed correction as the note fades. This patch does not change chord recognition.
