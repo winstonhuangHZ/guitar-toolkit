@@ -36,3 +36,19 @@
 @media(max-width:620px){.cc-search{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.cc-search input{grid-column:1/-1}}
 .cc-check-row {margin-top:12px}
 .cc .cc-current {background:var(--text);color:var(--bg)}.cc .cc-current small{color:inherit}
+
+.cc-modes {display:flex;gap:5px}
+.cc-modes button {min-height:44px;min-width:100px}
+.cc-finder:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.cf-panel {display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+.cf-input {display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+.cf-input meter {width:76px;filter:grayscale(1)}
+.cf-result {display:grid;justify-items:center;align-content:center;text-align:center;min-height:clamp(232px,44vh,460px);gap:8px}
+.cf-result strong {font-size:clamp(32px,var(--fit,23cqi),158px);line-height:1.14;letter-spacing:-.06em}
+.cf-result span {font-size:clamp(17px,4cqi,24px);font-weight:550}
+.cc .cf-result p {font-variant-numeric:tabular-nums;font-size:16px;white-space:pre-wrap}
+.cf-panel button {justify-self:center;min-width:min(100%,190px);min-height:46px;margin:8px 0}
+@media(max-height:640px) and (max-width:600px) {
+  .cf-result {min-height:180px}
+  .cf-panel button {margin:0}
+}
