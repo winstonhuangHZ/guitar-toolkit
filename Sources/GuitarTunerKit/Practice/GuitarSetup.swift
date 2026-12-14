@@ -17,6 +17,46 @@ public struct GuitarSetup: Codable, Equatable, Sendable {
         case relief, bass, treble
     }
 
+    public enum Stage: Int, CaseIterable, Sendable {
+        case prepare, relief, action, intonation, recheck
+    }
+
+    public enum NextAction: Equatable, Sendable {
+        case tuneAndMeasure, measureRelief, verifyZeroRelief, measureAction, measureBothHeights
+        case saveBaseline, retuneAndCheckOctaves, completeOctaveReadings, recheckSharedSaddles
+        case confirmSaddleDirection, reviewFixedBridge, recheckPlayingFeel, finishMeasurements
+    }
+
+    /// Recommend a next observation or existing tool action, not an adjustment amount.
+    public func nextAction(for stage: Stage, bridge: Bridge) -> NextAction {
+        switch stage {
+        case .prepare:
+            return .tuneAndMeasure
+        case .relief:
+            guard let gap = measurement(.relief) else { return .measureRelief }
+            return gap == 0 ? .verifyZeroRelief : .measureAction
+        case .action:
+            guard measurement(.bass) != nil, measurement(.treble) != nil else { return .measureBothHeights }
+            guard measurement(.relief) != nil else { return .measureRelief }
+            return baseline.isEmpty ? .saveBaseline : .retuneAndCheckOctaves
+        case .intonation:
+            guard (1...6).allSatisfy({ cents($0) != nil }) else { return .completeOctaveReadings }
+            if bridge == .fixedOrUnknown {
+                return (1...6).contains { abs(cents($0) ?? 0) > 2 } ? .reviewFixedBridge : .recheckPlayingFeel
+            }
+            if bridge == .shared && [6, 4, 2].contains(where: { advice(for: $0, bridge: bridge) == .compromise }) {
+                return .recheckSharedSaddles
+            }
+            if (1...6).contains(where: { [.lengthen, .shorten].contains(advice(for: $0, bridge: bridge)) }) {
+                return .confirmSaddleDirection
+            }
+            return .recheckPlayingFeel
+        case .recheck:
+            guard canSnapshot else { return .finishMeasurements }
+            return baseline.isEmpty ? .saveBaseline : .recheckPlayingFeel
+        }
+    }
+
     public enum Advice: Equatable, Sendable {
         case incomplete, observeOnly, close, compromise, lengthen, shorten
     }

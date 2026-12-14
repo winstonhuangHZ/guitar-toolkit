@@ -661,3 +661,19 @@
 "Use this reading" = "Use this reading";
 "With the strings open and no capo, measure from the top of fret 12 to the underside of each outer string. Don’t compare these readings with specs measured at fret 17." = "With the strings open and no capo, measure from the top of fret 12 to the underside of each outer string. Don’t compare these readings with specs measured at fret 17.";
 "Within ±2¢. Check again after tuning." = "Within ±2¢. Check again after tuning.";
+
+// Guitar Setup recommendations
+"Recommended next" = "Recommended next";
+"Tune to pitch, then grab your capo and feeler gauges to measure neck relief." = "Tune to pitch, then grab your capo and feeler gauges to measure neck relief.";
+"Record a valid neck-relief reading before adjusting the string height or saving a baseline." = "Record a valid neck-relief reading before adjusting the string height or saving a baseline.";
+"Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it." = "Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it.";
+"Remove the capo, retune, then measure both outside strings at fret 12." = "Remove the capo, retune, then measure both outside strings at fret 12.";
+"Enter the bass-side and treble-side heights before changing the bridge." = "Enter the bass-side and treble-side heights before changing the bridge.";
+"Save these measurements as your baseline. Keep it so you can compare after an adjustment." = "Save these measurements as your baseline. Keep it so you can compare after an adjustment.";
+"Retune the open strings, then check the fretted 12th-fret notes for intonation." = "Retune the open strings, then check the fretted 12th-fret notes for intonation.";
+"Check each string twice, then record any missing 12th-fret readings." = "Check each string twice, then record any missing 12th-fret readings.";
+"Recheck the flagged pairs. One barrel moves both strings, so do not adjust from just one reading." = "Recheck the flagged pairs. One barrel moves both strings, so do not adjust from just one reading.";
+"Repeat the flagged readings. If they agree, follow the direction shown, retune, then measure again." = "Repeat the flagged readings. If they agree, follow the direction shown, retune, then measure again.";
+"Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle." = "Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle.";
+"Retune and play across the neck. If it feels and sounds right, keep your notes and stop there." = "Retune and play across the neck. If it feels and sounds right, keep your notes and stop there.";
+"Return to neck relief or string height to fill in any missing or invalid readings." = "Return to neck relief or string height to fill in any missing or invalid readings.";

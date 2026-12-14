@@ -47,6 +47,28 @@ func runGuitarSetupChecks(_ check: CheckRunner) {
     sheet.errors[1] = "101"
     check.isNil(sheet.cents(1), "reject likely note mismatch")
     check.isNil(sheet.cents(7), "outside six-string scope")
+    var worksheet = GuitarSetup()
+    check.equal(worksheet.nextAction(for: .prepare, bridge: .shared), .tuneAndMeasure, "guide: tuneAndMeasure")
+    check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .measureRelief, "guide: measureRelief")
+    check.equal(worksheet.nextAction(for: .action, bridge: .shared), .measureBothHeights, "guide: measureBothHeights")
+    check.equal(worksheet.nextAction(for: .recheck, bridge: .shared), .finishMeasurements, "guide: finishMeasurements")
+    worksheet.readings[.relief] = .init("0")
+    check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .verifyZeroRelief, "guide: verifyZeroRelief")
+    worksheet.readings[.relief] = .init("0.25")
+    check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .measureAction, "guide: measureAction")
+    worksheet.readings[.bass] = .init("2.4")
+    worksheet.readings[.treble] = .init("1.8")
+    check.equal(worksheet.nextAction(for: .action, bridge: .shared), .saveBaseline, "guide: saveBaseline")
+    check.expect(worksheet.snapshot(), "save baseline before recommending intonation")
+    check.equal(worksheet.nextAction(for: .action, bridge: .shared), .retuneAndCheckOctaves, "guide: retuneAndCheckOctaves")
+    check.equal(worksheet.nextAction(for: .intonation, bridge: .shared), .completeOctaveReadings, "guide: completeOctaveReadings")
+    worksheet.errors = [1: "0", 2: "0", 3: "0", 4: "0", 5: "−6", 6: "+6"]
+    check.equal(worksheet.nextAction(for: .intonation, bridge: .shared), .recheckSharedSaddles, "guide: recheckSharedSaddles")
+    check.equal(worksheet.nextAction(for: .intonation, bridge: .fixedOrUnknown), .reviewFixedBridge, "guide: reviewFixedBridge")
+    check.equal(worksheet.nextAction(for: .intonation, bridge: .individual), .confirmSaddleDirection, "guide: confirmSaddleDirection")
+    worksheet.errors[5] = "0"
+    worksheet.errors[6] = "0"
+    check.equal(worksheet.nextAction(for: .intonation, bridge: .fixedOrUnknown), .recheckPlayingFeel, "guide: recheckPlayingFeel")
     let restored = try? JSONDecoder().decode(GuitarSetup.self, from: JSONEncoder().encode(sheet))
     check.equal(restored, sheet, "local worksheet round-trip")
     let key = GuitarSetup.storageKey(bridge: .shared, profile: "a", tuning: [40, 45], reference: 440)

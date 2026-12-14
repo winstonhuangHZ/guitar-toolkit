@@ -41,8 +41,7 @@ private extension GuitarSetup.Bridge {
     }
 }
 
-private enum SetupStage: Int, CaseIterable {
-    case prepare, relief, action, intonation, recheck
+private extension GuitarSetup.Stage {
 
     var title: String {
         switch self {
@@ -69,7 +68,7 @@ private struct SetupSheet: View {
     let controller: TunerController
     let bridge: GuitarSetup.Bridge
     @AppStorage private var data: Data
-    @AppStorage private var stage: SetupStage
+    @AppStorage private var stage: GuitarSetup.Stage
     @AppStorage("guitarSetup.unit") private var unit = GuitarSetup.Unit.mm
     @State private var tool: InstrumentToolsView.SetupTool?
     @State private var confirmReset = false
@@ -96,7 +95,7 @@ private struct SetupSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 6)], spacing: 6) {
-                ForEach(SetupStage.allCases, id: \.self) { item in
+                ForEach(GuitarSetup.Stage.allCases, id: \.self) { item in
                     Button { stage = item } label: {
                         Text("\(item.rawValue + 1) · \(ToolkitStrings.text(item.title))")
                             .frame(maxWidth: .infinity).padding(.vertical, 4)
@@ -115,11 +114,12 @@ private struct SetupSheet: View {
                 case .recheck: recheck
                 }
                 Divider()
+                nextActionHint
                 ToolkitActionRow {
-                    if let previous = SetupStage(rawValue: stage.rawValue - 1) {
+                    if let previous = GuitarSetup.Stage(rawValue: stage.rawValue - 1) {
                         Button(ToolkitStrings.text("Previous")) { stage = previous }
                     }
-                    if let next = SetupStage(rawValue: stage.rawValue + 1) {
+                    if let next = GuitarSetup.Stage(rawValue: stage.rawValue + 1) {
                         Button(ToolkitStrings.format("Next · %@", ToolkitStrings.text(next.title))) { stage = next }
                             .buttonStyle(ToolkitButtonStyle(prominent: true))
                             .accessibilityIdentifier("setup.next")
@@ -291,6 +291,31 @@ private struct SetupSheet: View {
             .accessibilityElement(children: .combine)
         }
         snapshotButton
+    }
+
+    private var nextActionHint: some View {
+        let message: String = switch sheet.nextAction(for: stage, bridge: bridge) {
+        case .tuneAndMeasure: "Tune to pitch, then grab your capo and feeler gauges to measure neck relief."
+        case .measureRelief: "Record a valid neck-relief reading before adjusting the string height or saving a baseline."
+        case .verifyZeroRelief: "Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it."
+        case .measureAction: "Remove the capo, retune, then measure both outside strings at fret 12."
+        case .measureBothHeights: "Enter the bass-side and treble-side heights before changing the bridge."
+        case .saveBaseline: "Save these measurements as your baseline. Keep it so you can compare after an adjustment."
+        case .retuneAndCheckOctaves: "Retune the open strings, then check the fretted 12th-fret notes for intonation."
+        case .completeOctaveReadings: "Check each string twice, then record any missing 12th-fret readings."
+        case .recheckSharedSaddles: "Recheck the flagged pairs. One barrel moves both strings, so do not adjust from just one reading."
+        case .confirmSaddleDirection: "Repeat the flagged readings. If they agree, follow the direction shown, retune, then measure again."
+        case .reviewFixedBridge: "Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle."
+        case .recheckPlayingFeel: "Retune and play across the neck. If it feels and sounds right, keep your notes and stop there."
+        case .finishMeasurements: "Return to neck relief or string height to fill in any missing or invalid readings."
+        }
+        return VStack(alignment: .leading, spacing: 4) {
+            Label(ToolkitStrings.text("Recommended next"), systemImage: "arrow.right.circle")
+                .font(.headline)
+            Text(ToolkitStrings.text(message)).font(.callout)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("setup.next-action")
     }
 
     private var snapshotButton: some View {

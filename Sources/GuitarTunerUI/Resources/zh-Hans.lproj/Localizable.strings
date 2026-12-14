@@ -661,3 +661,19 @@
 "Use this reading" = "使用本次读数";
 "With the strings open and no capo, measure from the top of fret 12 to the underside of each outer string. Don’t compare these readings with specs measured at fret 17." = "取下变调夹，保持空弦，分别测量第 12 品品丝顶部到最外侧两根弦底部的距离。不要与第 17 品的标准值直接比较。";
 "Within ±2¢. Check again after tuning." = "在 ±2 音分以内。调准后再测一次。";
+
+// Guitar Setup recommendations
+"Recommended next" = "建议下一步";
+"Tune to pitch, then grab your capo and feeler gauges to measure neck relief." = "先把琴弦调准，再用变调夹和塞尺测量琴颈弧度。";
+"Record a valid neck-relief reading before adjusting the string height or saving a baseline." = "先在“琴颈弧度”中填入有效读数，再调整弦高或保存基准。";
+"Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it." = "调整前先确认琴颈是否反弓。仅凭间隙为零，不能判断是否反弓。";
+"Remove the capo, retune, then measure both outside strings at fret 12." = "取下变调夹，重新调音，再测量最粗和最细两根弦在第 12 品的弦高。";
+"Enter the bass-side and treble-side heights before changing the bridge." = "改变琴桥高度前，先填入低音侧和高音侧的弦高。";
+"Save these measurements as your baseline. Keep it so you can compare after an adjustment." = "将当前读数保存为基准，以便调整后对比。";
+"Retune the open strings, then check the fretted 12th-fret notes for intonation." = "重新调准空弦，再按住第 12 品检查八度音准。";
+"Check each string twice, then record any missing 12th-fret readings." = "每根弦复测两次，再补齐第 12 品的读数。";
+"Recheck the flagged pairs. One barrel moves both strings, so do not adjust from just one reading." = "复测有提示的弦对。同一个弦鞍会影响两根弦，别只根据其中一根的读数调整。";
+"Repeat the flagged readings. If they agree, follow the direction shown, retune, then measure again." = "复测有提示的读数。如果结果一致，按提示的方向微调，重新调音后再测。";
+"Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle." = "复测偏差超出 ±2 音分的弦。若偏差仍在，记下读数交给维修师，不要自行改动固定弦鞍。";
+"Retune and play across the neck. If it feels and sounds right, keep your notes and stop there." = "重新调音，再沿指板试弹。如果手感和声音都合适，记下结果即可，不必继续调整。";
+"Return to neck relief or string height to fill in any missing or invalid readings." = "回到“琴颈弧度”或“弦高”，补齐缺失或无效的读数。";
