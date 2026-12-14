@@ -16,6 +16,10 @@ Microphone analysis runs on your device. No account required.</p>
 </p>
 
 <p align="center">
+  <a href="https://github.com/winstonhuangHZ/guitar-toolkit/releases"><img src="https://img.shields.io/badge/Download_for_macOS-216e4e?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Download for macOS (Apple Silicon and Intel)"></a>
+</p>
+
+<p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-you-can-do">Features</a> ·
   <a href="#development">Development</a>
@@ -43,15 +47,15 @@ Microphone analysis runs on your device. No account required.</p>
 
 ## Quick start
 
-**macOS downloads:** Check [GitHub Releases](https://github.com/winstonhuangHZ/guitar_tuner/releases) for builds for Apple Silicon (`arm64`) and Intel (`x86_64`). Compare `shasum -a 256 <downloaded-zip>` with the accompanying `SHA256SUMS.txt`. Beta builds are ad-hoc signed and not notarised. If macOS blocks the download or a build is not yet available, build from source rather than using the older bundle in `dist/`.
+**macOS downloads:** Check [GitHub Releases](https://github.com/winstonhuangHZ/guitar-toolkit/releases) for builds for Apple Silicon (`arm64`) and Intel (`x86_64`). Compare `shasum -a 256 <downloaded-zip>` with the accompanying `SHA256SUMS.txt`. Beta builds are ad-hoc signed and not notarised. If macOS blocks the download or a build is not yet available, build from source rather than using the older bundle in `dist/`.
 
 ### macOS
 
 Requires **macOS 14+** and a **Swift 6** toolchain. The build script makes a local app bundle so the microphone permission prompt belongs to Guitar Toolkit rather than your terminal.
 
 ```bash
-git clone https://github.com/winstonhuangHZ/guitar_tuner.git
-cd guitar_tuner
+git clone https://github.com/winstonhuangHZ/guitar-toolkit.git
+cd guitar-toolkit
 ./Scripts/make-macos-app.sh
 open "build/Guitar Toolkit.app"
 ```
