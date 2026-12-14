@@ -231,6 +231,13 @@ private struct MetronomeReadout: View {
         let beat = controller.isMetronomeRunning ? controller.lastBeat : nil
         let pattern = controller.metronomePattern
         VStack(spacing: 14) {
+            #if os(macOS)
+            ViewThatFits(in: .horizontal) {
+                pulseRow(pattern: pattern, activeBeat: beat?.beatNumber, compact: false)
+                pulseRow(pattern: pattern, activeBeat: beat?.beatNumber, compact: true)
+            }
+            .frame(maxWidth: .infinity)
+            #else
             HStack(spacing: 10) {
                 ForEach(0..<pattern.beats, id: \.self) { index in
                     let accent = pattern.accent(atTick: index * pattern.subdivision)
@@ -242,6 +249,7 @@ private struct MetronomeReadout: View {
                 }
             }
             .frame(maxWidth: .infinity)
+            #endif
 
             Text("\(controller.metronomeTempo.rounded(), specifier: "%.0f") BPM")
                 .toolkitDisplay()
@@ -253,4 +261,34 @@ private struct MetronomeReadout: View {
                 .foregroundStyle(.secondary)
         }
     }
+
+    #if os(macOS)
+    /// Carry over the web pulse treatment: steady resting dots and a separated ring
+    /// around the sounding beat. The outline does not move the other dots.
+    private func pulseRow(pattern: MetronomePattern, activeBeat: Int?, compact: Bool) -> some View {
+        HStack(spacing: compact ? 7 : 11) {
+            ForEach(0..<pattern.beats, id: \.self) { index in
+                let accent = pattern.accent(atTick: index * pattern.subdivision)
+                let prominent = accent == .downbeat || accent == .groupStart
+                let active = activeBeat == index + 1
+                let diameter: CGFloat = prominent ? (compact ? 14 : 18) : (compact ? 9 : 12)
+                Circle()
+                    .fill(active ? TunerTheme.accent : Color.primary.opacity(0.14))
+                    .frame(width: diameter, height: diameter)
+                    .overlay {
+                        if active {
+                            Circle()
+                                .strokeBorder(Color.primary.opacity(0.65), lineWidth: 2)
+                                .padding(-4)
+                        }
+                    }
+            }
+        }
+        // Reserve space for the ring above and below, even when stopped.
+        .frame(height: 26)
+        .padding(.horizontal, 4)
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityHidden(true)
+    }
+    #endif
 }
