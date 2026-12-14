@@ -4,8 +4,8 @@ set -euo pipefail
 
 tag="${1:-}"
 arch="${2:-}"
-if [[ "$(uname -s)" != Darwin || ! "$tag" =~ ^v0\.[0-9]+\.[0-9]+$ || ! "$arch" =~ ^(arm64|x86_64)$ ]]; then
-  echo "Usage on macOS: $0 v0.MAJOR.MINOR (arm64|x86_64)" >&2
+if [[ "$(uname -s)" != Darwin || ! "$tag" =~ ^v0\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ || ! "$arch" =~ ^(arm64|x86_64)$ ]]; then
+  echo "Usage on macOS: $0 v0.MINOR.PATCH[-rc.N] (arm64|x86_64)" >&2
   exit 2
 fi
 if [[ "$(uname -m)" != "$arch" ]]; then
@@ -51,7 +51,11 @@ for language in en zh-Hans; do
   require_file "$ui_resources/$language.lproj/Localizable.strings"
 done
 
-/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${tag#v}" "$plist"
+# Apple requires a numeric short version; retain the full RC identity separately.
+short_version="${tag#v}"
+short_version="${short_version%%-*}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $short_version" "$plist"
+/usr/libexec/PlistBuddy -c "Add :GuitarToolkitReleaseTag string $tag" "$plist"
 build_number="${GITHUB_RUN_NUMBER:-1}"
 [[ "$build_number" =~ ^[1-9][0-9]*$ ]]
 revision="$(git rev-parse HEAD)"
@@ -74,7 +78,8 @@ trap 'rm -rf "$tmp"' EXIT
 ditto -x -k "$archive" "$tmp"
 extracted="$tmp/Guitar Toolkit.app"
 codesign --verify --strict --deep "$extracted"
-[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$extracted/Contents/Info.plist")" == "${tag#v}" ]]
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$extracted/Contents/Info.plist")" == "$short_version" ]]
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :GuitarToolkitReleaseTag' "$extracted/Contents/Info.plist")" == "$tag" ]]
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :GuitarToolkitGitCommit' "$extracted/Contents/Info.plist")" == "$revision" ]]
 [[ "$(lipo -archs "$extracted/Contents/MacOS/GuitarTuner")" == "$arch" ]]
 printf 'Packaged %s\n' "$archive"
