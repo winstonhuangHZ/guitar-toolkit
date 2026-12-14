@@ -4,6 +4,7 @@ import GuitarTunerKit
 let runner = CheckRunner()
 
 runNoteMathChecks(runner)
+runGuitarSetupChecks(runner)
 runScaleChecks(runner)
 runBendSessionChecks(runner)
 runTuningPresetChecks(runner)
