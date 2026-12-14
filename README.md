@@ -6,10 +6,13 @@
 
 <p align="center"><strong>Tune up. Learn the fretboard. Practise what you play.</strong></p>
 
-<p align="center">A native tuner and practice workbench for macOS and iOS, built with Swift and SwiftUI.<br>
-Microphone analysis runs on your device. No account required.</p>
+<p align="center">A free, open-source guitar tuner and practice toolkit for macOS and iOS, built natively with Swift and SwiftUI.<br>
+No ads. No subscriptions. No account required. Audio processing stays on your device.</p>
 
 <p align="center">
+  <a href="https://github.com/winstonhuangHZ/guitar-toolkit/releases"><img src="https://img.shields.io/github/v/release/winstonhuangHZ/guitar-toolkit?include_prereleases&amp;sort=semver&amp;label=release&amp;color=216e4e" height="20" alt="Latest release version"></a>
+  <a href="#macos"><img src="https://img.shields.io/badge/macOS-14%2B-57606a" height="20" alt="macOS 14 or newer"></a>
+  <a href="#iphone-and-ipad"><img src="https://img.shields.io/badge/iOS-17%2B-57606a" height="20" alt="iOS 17 or newer"></a>
   <a href="LICENSE"><img src="assets/badges/mit.svg" width="78" height="20" alt="Licence: MIT"></a>
   <a href="#quick-start"><img src="assets/badges/swift.svg" width="64" height="20" alt="Swift 6 required"></a>
   <a href="docs/SUPPORT.md#bitcoin"><img src="assets/badges/bitcoin-support.svg" width="108" height="20" alt="Support via on-chain Bitcoin / 比特币链上支持"></a>
@@ -47,11 +50,13 @@ Microphone analysis runs on your device. No account required.</p>
 
 ## Quick start
 
-**macOS downloads:** Check [GitHub Releases](https://github.com/winstonhuangHZ/guitar-toolkit/releases) for builds for Apple Silicon (`arm64`) and Intel (`x86_64`). Compare `shasum -a 256 <downloaded-zip>` with the accompanying `SHA256SUMS.txt`. Beta builds are ad-hoc signed and not notarised. If macOS blocks the download or a build is not yet available, build from source rather than using the older bundle in `dist/`.
+**macOS:** Download the beta from [GitHub Releases](https://github.com/winstonhuangHZ/guitar-toolkit/releases). Pick **Apple Silicon** for an M-series Mac or **Intel** for an Intel Mac. Unzip it, move Guitar Toolkit to Applications, and allow microphone access when prompted. If macOS blocks the beta, you can build it from source below.
+
+**iPhone and iPad:** Build from source with Xcode. There’s no iOS download on GitHub Releases.
 
 ### macOS
 
-Requires **macOS 14+** and a **Swift 6** toolchain. The build script makes a local app bundle so the microphone permission prompt belongs to Guitar Toolkit rather than your terminal.
+To build from source, you’ll need **macOS 14+** and **Swift 6**.
 
 ```bash
 git clone https://github.com/winstonhuangHZ/guitar-toolkit.git
@@ -60,7 +65,7 @@ cd guitar-toolkit
 open "build/Guitar Toolkit.app"
 ```
 
-Allow microphone access, select your tuning, and pluck one string at a time. Use the **menu bar** or **Mini Tuner** for quick checks. For development without packaging, use `swift run GuitarTunerMac`.
+Select your tuning and pluck one string at a time. Use the **menu bar** or **Mini Tuner** for quick checks.
 
 ### iPhone and iPad
 
@@ -73,7 +78,7 @@ xcodegen generate
 open GuitarTuner.xcodeproj
 ```
 
-Select the **GuitarTuner** scheme. For a physical device, set your development team in **Signing & Capabilities**, then build and run. Use real hardware to check microphone capture, input changes and latency.
+Select the **GuitarTuner** scheme. To install on your device, connect it to your Mac, choose your Apple account’s team under **Signing & Capabilities**, then build and run.
 
 <details>
 <summary>Manual Xcode setup without XcodeGen</summary>
@@ -102,17 +107,15 @@ Microphone input is analysed in memory using AVAudioEngine and an on-device Swif
 
 ## Tuner accuracy and chord recognition
 
-**Sub-cent pitch estimation accuracy under controlled signal conditions.** In the v0.9.0 benchmark, every fresh raw estimate on settled, clean generated plucks was within **0.05 cents** of the known frequency (2,184 frames). This is a digital replay result, not a microphone accuracy claim.
+**Sub-cent pitch estimation under controlled conditions.** In v0.9.0, all 2,184 fresh raw estimates on settled, clean generated plucks were within **0.05 cents** of the known pitch.
 
-With **real acoustic guitar recordings**, replayed offline:
-
-| Test | v0.9.0 result |
+| Offline test | Result |
 | --- | --- |
-| GuitarSet: sustained single notes | **87.7%** of eligible frames within half a semitone; **46.3%** within 5 cents of the annotated pitch contour |
-| GADA: 8 isolated strums | Correct chord root and quality on **69.6%** of frames; correct on a majority of frames in **6 of 8** clips |
-| GuitarSet: continuous accompaniment | **15.7%** exact chord matches overall; **30.5%** when the complete annotated major or minor triad was sounding |
+| **Single notes** · GuitarSet acoustic recordings | Readings within 5 cents rose from **46.3% to 47.4%** of eligible frames from v0.9.0 to v0.10.0. |
+| **Chord recognition** · GuitarSet acoustic accompaniment | Exact chord matches rose from **15.7% to 40.7%** of eligible frames from v0.9.0 to v0.10.0. |
+| **Octave tracking** · Recorded acoustic notes and a separate decay test | The algorithm selected for v0.10.1 reduced near-octave errors from **126 to 81** on a subset of GuitarSet recordings. The final fix reduced wrong readings held during decay from **44 to 0** in a separate controlled test. |
 
-These tests use different material and scoring rules. Chord recognition is more useful on isolated strums than in continuous playing. See the [technical benchmark](docs/TUNER_BENCHMARK.md) for the September comparison, coverage and outliers.
+These are offline results, not live microphone measurements. See the [technical benchmark](docs/TUNER_BENCHMARK.md) for charts, test conditions and the September comparison.
 
 ## Development
 
@@ -131,7 +134,7 @@ swift run GuitarTunerChecks
 python3 Scripts/check-localizations.py
 ```
 
-Use the executable checks rather than assuming the project has a `swift test` target. The [native verification checklist](docs/GAME_VERIFICATION.md) covers app interaction, audio and accessibility checks that source inspection alone can’t establish. The [Guitar-TECHS report](reports/guitar-techs/RESULTS-zh.md) covers offline guitar-audio evaluation, not live microphone reliability.
+To run the desktop app without packaging it, use `swift run GuitarTunerMac`. The [native verification checklist](docs/GAME_VERIFICATION.md) covers app interaction, audio and accessibility checks that source inspection alone can’t establish. The [Guitar-TECHS report](reports/guitar-techs/RESULTS-zh.md) covers offline guitar-audio evaluation, not live microphone reliability.
 
 If tuning gets stuck at **No signal**, first open the packaged app and check its microphone permission and input device in macOS settings. Try a single, clean pluck with the other strings muted. Quiet signals, sympathetic resonance and input processing can still affect live readings. When reporting a problem, include your OS, app commit, input device or interface, instrument, tuning and reproducible steps. An audio clip is optional; only share one you’re comfortable making public.
 
