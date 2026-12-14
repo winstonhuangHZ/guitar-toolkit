@@ -7,6 +7,7 @@ on:
       - .github/workflows/release.yml
       - Scripts/package-macos-release.sh
       - Release/beta-version.txt
+      - 'Release/v0.*-rc.*.md'
     tags: ['v0.*']
   workflow_dispatch:
 
