@@ -30,3 +30,16 @@ kill -0 "$pid"
 xcrun simctl io "$udid" screenshot build/simulator-launch.png
 test -s build/simulator-launch.png
 xcrun simctl terminate "$udid" "$identifier"
+
+# Exercise the actual Practice navigation, worksheet and storage on this simulator.
+# Leave manual launch smoke runs unchanged unless the UI pass is requested.
+if [[ "${RUN_SETUP_UI:-0}" == 1 ]]; then
+  results="$(mktemp -d "$PWD/build/setup-ui.XXXXXX")/Setup.xcresult"
+  status=0
+  xcodebuild -project Platforms/iOS/GuitarTuner.xcodeproj -scheme GuitarTuner \
+    -configuration Debug -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
+    -parallel-testing-enabled NO -only-testing:GuitarSetupUITests -resultBundlePath "$results" test || status=$?
+  xcrun xcresulttool export attachments --path "$results" --output-path "$(dirname "$results")/screens"
+  find "$(dirname "$results")/screens" -type f | grep -Ei '\.(png|jpg|jpeg|heic)$'
+  exit "$status"
+fi
