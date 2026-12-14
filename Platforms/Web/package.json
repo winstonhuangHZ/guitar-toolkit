@@ -1,0 +1,10 @@
+{
+  "name": "guitar-toolkit-web",
+  "version": "0.10.2-rc.2-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1"
+  }
+}

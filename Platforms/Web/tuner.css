@@ -1,0 +1,69 @@
+/* Match the native dial proportions. Control changes never move the dial. */
+.tn { font-variant-numeric: tabular-nums; container-type: inline-size; }
+.tn :is(.tn-header,.tn-actions,.tn-label,.tn-capo,.tn-listen,.tn-tone,.tn-status,[data-tuner=details]) {display:flex; align-items:center; gap:8px;}
+.tn :is(.tn-header,.tn-label,.tn-capo) {justify-content:space-between;}
+.tn-header {margin-bottom:18px;}
+.tn-sub {font-size:.79rem; margin-top:2px;}
+.tn-status {font-size:.75rem; padding:5px 11px; color:var(--muted); border:1px solid var(--line); border-radius:32px; white-space:nowrap;}
+.tn-status::before {content:""; width:7px; height:7px; border:1px solid currentColor; border-radius:50%;}
+.tn-status[data-state=live]::before {background:currentColor;}
+.tn-main {display:grid; grid-template-columns:minmax(0,1.48fr) minmax(278px,1fr); gap:20px; align-items:start;}
+.tn-left, .tn-right {display:grid; grid-template-columns:minmax(0,1fr); gap:14px;}
+.tn-dial {isolation:isolate; position:relative; container-type:inline-size; width:100%; max-width:470px; margin:auto; aspect-ratio:360/287;}
+.tn-gauge {width:100%; display:block; color:var(--muted); font-size:12px; font-weight:550;}
+.tn [data-tuner=needle] {transform-origin:180px 173px; transition:transform .08s ease-out; color:var(--text);}
+.tn-readout {position:absolute; inset:31% 0 auto; text-align:center; line-height:1.2;}
+.tn [data-tuner=note] {font-weight:700; font-size:17.4cqi; letter-spacing:-.05em; line-height:1.05; color:var(--accent);}
+.tn [data-tuner=direction] {font-weight:550; font-size:4.5cqi; color:var(--muted); margin-top:1.4cqi;}
+.tn [data-tuner=dev] {font-size:7.6cqi; font-weight:650; line-height:1.35; letter-spacing:-.025em;}
+.tn [data-tuner=frequency] {font-size:3.8cqi; color:var(--muted); font-weight:500;}
+.tn-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+.tn :is(.tn-tone,.tn-listen) {justify-content:center; width:100%; min-height:44px;}
+.tn .tn-listen {font-size:1rem; font-weight:650;}
+.tn [data-tuner=error] {padding:12px; border:1px solid var(--line); border-radius:var(--control-radius); background:var(--subtle); font-size:.9rem;}
+.tn-label {font-size:.8rem; color:var(--muted);}
+.tn [data-tuner=target-name] {text-align:right;}
+.tn-targets {container:targets / inline-size;}
+.tn [data-tuner=strings] {display:grid; margin:12px 0; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:6px;}
+@container targets (max-width: 483px) {
+  .tn [data-tuner=strings]:has(> :nth-child(7):last-child) {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .tn [data-tuner=strings]:has(> :nth-child(7):last-child) > :first-child {grid-column:1 / -1;}
+  .tn [data-tuner=strings]:has(> :nth-child(7):last-child) > :first-child small {display:inline; margin-left:6px;}
+}
+.tn [data-tuner=strings] button {padding:9px 3px; font-size:1rem; font-weight:650; border-radius:11px;}
+.tn [data-tuner=strings] small {display:block; font-size:.73rem; font-weight:500; opacity:.8; margin-top:2px;}
+.tn [data-tuner=strings] [aria-pressed=true] {background:var(--accent); color:var(--on-accent);}
+.tn [data-tuner=strings] .tn-close {box-shadow:inset 0 0 0 2px var(--accent); background:var(--track);}
+.tn [data-tuner=strings] .tn-close[aria-pressed=true] {color:var(--text);}
+.tn .tn-settings {display:grid; grid-template-columns:minmax(0,1fr); gap:21px; padding:18px;}
+.tn [data-tuner=preset] {width:100%; font-size:1rem; min-height:44px; margin-top:6px; text-overflow:ellipsis;}
+.tn [data-tuner=favourite] {font-size:1.4rem; min-height:36px; min-width:36px; padding:0; color:var(--text); background:none; border:0;}
+.tn .tn-summary, .tn .tn-guidance {font-size:.82rem;}
+.tn .tn-summary {margin-top:8px;}
+.tn-capo select {min-height:40px;}
+.tn-range input {width:100%; display:block; margin:8px 0 0; height:27px; border-radius:6px;}
+.tn-range output {color:var(--text); font-weight:550;}
+.tn-detail meter, .tn-detail canvas {width:100%; display:block;}
+.tn-detail canvas {margin:13px 0 6px; background:var(--subtle); border-bottom:1px solid var(--line);}
+.tn [data-tuner=custom] {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 6px; margin-top:12px;}
+.tn [data-tuner=custom] span {display:block; font-size:.75rem; color:var(--muted); margin-bottom:5px;}
+.tn [data-tuner=custom] select {width:100%; font-size:.93rem; padding-inline:5px;}
+@container (max-width: 712px) {
+  .tn-main {grid-template-columns:minmax(0,1fr); gap:14px;}
+  .tn-dial {max-width:378px;}
+  .tn-header {margin-bottom:4px;}
+  .tn-left {gap:10px;}
+}
+@container (max-width: 490px) {
+  .tn [data-tuner=details] span {display:none;}
+  .tn .tn-status {padding:4px 8px; font-size:.72rem;}
+  .tn .tn-sub {font-size:.73rem;}
+
+  .tn [data-tuner=strings] small {font-size:.69rem;}
+  .tn select {font-size:1rem;}
+}
+@container (max-width: 310px) {
+  .tn .tn-sub {max-width:125px;}
+  .tn .tn-actions {gap:4px;}
+}
+@media (prefers-reduced-motion:reduce) { .tn [data-tuner=needle] {transition:none;} }

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; media-src 'self' blob:">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Tune your guitar, explore chord shapes and practise in your browser. Guitar Toolkit processes audio on your device.">
+  <meta name="theme-color" content="#131313">
+  <title>Guitar Toolkit</title>
+  <link rel="icon" href="./assets/guitar-toolkit.png">
+  <link rel="apple-touch-icon" href="./assets/guitar-toolkit.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./tuner.css">
+  <link rel="stylesheet" href="./chords.css">
+  <link rel="stylesheet" href="./setup.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the current tool</a>
+  <header class="shell-header">
+    <img width="32" height="32" src="./assets/guitar-toolkit.png" alt="">
+    <span>Guitar Toolkit</span>
+    <button type="button" class="shell-icon" aria-label="Settings" aria-haspopup="dialog" aria-keyshortcuts="Alt+," data-settings>
+      <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+    </button>
+  </header>
+  <aside class="shell-sidebar" aria-label="Guitar Toolkit">
+    <div class="shell-brand">
+      <img width="36" height="36" src="./assets/guitar-toolkit.png" alt="">
+      <span>Guitar Toolkit</span>
+    </div>
+    <div class="shell-group">Workspace</div>
+    <nav class="shell-nav" aria-label="Workspace">
+      <a href="#tuner" aria-keyshortcuts="Alt+1">
+        <svg aria-hidden="true"><use href="#icon-tuner"></use></svg>
+        <span>Tuner</span>
+      </a>
+      <a href="#chords" aria-keyshortcuts="Alt+2">
+        <svg aria-hidden="true"><use href="#icon-chords"></use></svg>
+        <span>Chords</span>
+      </a>
+      <a href="#practice" aria-keyshortcuts="Alt+3">
+        <svg aria-hidden="true"><use href="#icon-practice"></use></svg>
+        <span>Practice</span>
+      </a>
+      <a href="#setup" aria-keyshortcuts="Alt+4">
+        <svg aria-hidden="true"><use href="#icon-setup"></use></svg>
+        <span><span class="shell-wide">Guitar </span>Setup</span>
+      </a>
+    </nav>
+    <div class="shell-footer">
+      <button type="button" data-settings aria-haspopup="dialog" aria-keyshortcuts="Alt+,">
+        <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </aside>
+  <main id="workspace" tabindex="-1">
+    <noscript>Guitar Toolkit needs JavaScript for live tuning and practice. Enable JavaScript and reload this page.</noscript>
+  </main>
+  <dialog class="shell-dialog" aria-labelledby="shell-settings-title">
+    <form method="dialog" class="shell-dialog-title">
+      <h2 id="shell-settings-title">Settings</h2>
+      <button class="shell-icon" type="submit" aria-label="Close settings" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </form>
+    <fieldset>
+      <legend class="eyebrow">Appearance</legend>
+      <div class="shell-themes">
+        <label><input type="radio" name="theme" value="system">System</label>
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark">Dark</label>
+      </div>
+    </fieldset>
+    <section class="shell-shortcuts">
+      <h3 class="eyebrow">Keyboard shortcuts</h3>
+      <dl>
+        <div><dt>Switch tools</dt><dd><kbd>Alt / ⌥</kbd> + <kbd>1–4</kbd></dd></div>
+        <div><dt>Open settings</dt><dd><kbd>Alt / ⌥</kbd> + <kbd>,</kbd></dd></div>
+        <div><dt>Close settings</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+    </section>
+    <section class="shell-about">
+      <h3 class="eyebrow">Audio &amp; privacy</h3>
+      <p>Audio is analysed in your browser and never uploaded. Use headphones when playing reference tones to keep them out of the microphone.</p>
+      <a href="https://github.com/winstonhuangHZ/guitar-toolkit" target="_blank" rel="noopener noreferrer">Guitar Toolkit on GitHub <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>
+      <p class="shell-version">v0.10.2-rc.2-web</p>
+    </section>
+  </dialog>
+  <svg class="shell-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-tuner" viewBox="0 0 24 24">
+      <path d="m14 3-6 6a4.95 4.95 0 0 0 7 7l6-6M9 15l-6 6M3 19l2 2"/>
+    </symbol>
+    <symbol id="icon-chords" viewBox="0 0 24 24">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/>
+    </symbol>
+    <symbol id="icon-practice" viewBox="0 0 24 24">
+      <path d="M3 5h8M3 9h8M3 13h5M16 17V4l5-1v3l-5 1"/>
+      <ellipse cx="13" cy="17.8" rx="3" ry="2.6"/>
+    </symbol>
+    <symbol id="icon-setup" viewBox="0 0 24 24">
+      <path d="M22 5a5.5 5.5 0 0 1-7 6.5l-8.85 8.86a2.38 2.38 0 0 1-3.36-3.36l8.85-8.86A5.5 5.5 0 0 1 18 1.9l-3.4 3.4 3.4 3.4Z"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <path d="m9.8 3 .5-1h3.4l.5 2a8 8 0 0 1 2.1.9l1.9-.9 2.3 2.3-.9 2a8 8 0 0 1 .9 2.1l2 .5v3l-2 .6a8 8 0 0 1-.9 2.1l.9 1.9-2.3 2.3-2-.9a8 8 0 0 1-2.1.8l-.5 1.8h-3.2l-.6-2a8 8 0 0 1-2.1-.9l-2 .9-2.3-2.3.9-1.9a8 8 0 0 1-.8-2.1l-2-.5v-3.2l2-.6a8 8 0 0 1 .9-2.1l-.9-1.9L5.8 4l1.9.9a8 8 0 0 1 2.1-.9Z"/>
+      <circle cx="12" cy="12.1" r="3.5"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+</body>
+</html>
