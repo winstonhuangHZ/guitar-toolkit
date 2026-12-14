@@ -1,3 +1,4 @@
+import { mountFinder } from "./chord-finder.js";
 import { startMicrophone, detectPitch, midiHz, cents } from './audio.js';
 import { rows, qualities } from './chords-data.js';
 
@@ -83,7 +84,7 @@ export function shapeTracker(notes, a4=440){
   };
 }
 
-export function mount(container) {
+function mountLibrary(container) {
   let chosen = library.find(c=>c.name==='C'), index=0, fingers=true, ctx, disposed=false;
   const root=document.createElement('div');
   root.className='cc';
@@ -217,5 +218,32 @@ export function mount(container) {
     }
   });
   choices();render();
-  return ()=>{disposed=true;stopCheck();ctx?.close().catch(()=>{}); root.remove()};
+  function suspend(){stopCheck();ctx?.close().catch(()=>{});ctx=null}
+  return {suspend, dispose(){disposed=true;suspend();root.remove()}};
+}
+
+export function mount(container) {
+  const shell=document.createElement('div');
+  shell.className='cc';
+  shell.innerHTML=`<div class="cc-modes" role="group" aria-label="Chord tools">
+    <button aria-pressed="true">Library</button><button aria-pressed="false">Find Chord</button>
+    </div><div class="cc-library"></div><div class="cc-finder" hidden></div>`;
+  container.replaceChildren(shell);
+  const [bar, catalogue, finder]=shell.children;
+  const libraryView=mountLibrary(catalogue);
+  let closeFinder;
+  for(const button of bar.children) button.onclick=()=>{
+    if(button.getAttribute('aria-pressed')==='true')return;
+    const finding=button===bar.lastElementChild;
+    if(finding) {
+      libraryView.suspend();
+      closeFinder=mountFinder(finder,names);
+    } else {
+      closeFinder?.();closeFinder=null;
+    }
+    catalogue.hidden=finding;
+    finder.hidden=!finding;
+    for(const b of bar.children)b.setAttribute('aria-pressed',String(b===button));
+  };
+  return ()=>{closeFinder?.();libraryView.dispose();shell.remove()};
 }

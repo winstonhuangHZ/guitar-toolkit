@@ -1,2 +1,3 @@
 v0.10.2-rc.2-web
-source 43e34ecadd4ab1c7abfb36b92377609a983e8606
+source 4a950af0ceb966b020f475c4207355c4ee6f930d
+features Find Chord
