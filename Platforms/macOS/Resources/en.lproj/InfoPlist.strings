@@ -1,2 +1,0 @@
-"CFBundleDisplayName" = "Guitar Toolkit";
-"NSMicrophoneUsageDescription" = "Guitar Toolkit uses the microphone to measure the pitch of your instrument. Audio is processed on this device and is never recorded or uploaded.";
