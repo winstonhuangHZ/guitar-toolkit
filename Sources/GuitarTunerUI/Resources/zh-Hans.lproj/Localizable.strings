@@ -592,7 +592,6 @@
 "Before: %@" = "初始值：%@";
 "Bridge type" = "琴桥类型";
 "Capo calculator" = "变调夹计算器";
-"Capo the first fret. Hold the bass string at the last fret and use a feeler gauge between the top of fret 8 and the underside of the string. Don’t lift the string." = "用变调夹夹住第 1 品，在最后一品按住最粗的弦。用塞尺测量第 8 品品丝顶部与弦底之间的间隙，不要顶起琴弦。";
 "Capo, feeler gauges, string action ruler and tuner" = "变调夹、塞尺、弦距尺和调音器";
 "Change: %@" = "变化：%@";
 "Check the gap and unit. Enter 0 to 5 mm or equivalent." = "请检查间隙和单位，输入 0 至 5 毫米范围内的等值读数。";
@@ -667,7 +666,6 @@
 "Tune to pitch, then grab your capo and feeler gauges to measure neck relief." = "先把琴弦调准，再用变调夹和塞尺测量琴颈弧度。";
 "Record a valid neck-relief reading before adjusting the string height or saving a baseline." = "先在“琴颈弧度”中填入有效读数，再调整弦高或保存基准。";
 "Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it." = "调整前先确认琴颈是否反弓。仅凭间隙为零，不能判断是否反弓。";
-"Remove the capo, retune, then measure both outside strings at fret 12." = "取下变调夹，重新调音，再测量最粗和最细两根弦在第 12 品的弦高。";
 "Enter the bass-side and treble-side heights before changing the bridge." = "改变琴桥高度前，先填入低音侧和高音侧的弦高。";
 "Save these measurements as your baseline. Keep it so you can compare after an adjustment." = "将当前读数保存为基准，以便调整后对比。";
 "Retune the open strings, then check the fretted 12th-fret notes for intonation." = "重新调准空弦，再按住第 12 品检查八度音准。";
@@ -677,3 +675,8 @@
 "Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle." = "复测偏差超出 ±2 音分的弦。若偏差仍在，记下读数交给维修师，不要自行改动固定弦鞍。";
 "Retune and play across the neck. If it feels and sounds right, keep your notes and stop there." = "重新调音，再沿指板试弹。如果手感和声音都合适，记下结果即可，不必继续调整。";
 "Return to neck relief or string height to fill in any missing or invalid readings." = "回到“琴颈弧度”或“弦高”，补齐缺失或无效的读数。";
+"Tune first. Capo fret 1 and hold string 6 at the last fret (fret 22 only if it is the last). Slide a feeler gauge between the metal top of fret 8 and the underside of the string without lifting it." = "先调准空弦。将变调夹夹在第 1 品，按住第 6 弦的最后一品（只有第 22 品是最后一品时才按第 22 品）。用塞尺测量第 8 品金属品丝顶部到琴弦下缘的间隙，不要顶起琴弦。";
+"Unusually large gap. Check the units and measure again at pitch. If it is still this large, check your model’s relief spec. If the maker calls for less relief, follow its instructions to reduce it at the truss rod before changing saddle height or intonation. Retune and remeasure. Stop if the rod resists or you are unsure." = "间隙异常偏大。确认单位，并在调准音高后重新测量。如果间隙仍然很大，请查阅对应琴款的琴颈弧度规格。如果厂家要求更小的间隙，请先按厂家的方法用琴颈调节杆减小弧度，再调整琴桥弦高或八度音准。重新调音并测量。如果调节杆有明显阻力，或不确定如何操作，请停止。";
+"Compare the gap with your model’s spec using the same fret positions. If relief is right, remove the capo, retune and measure both outside strings at fret 12." = "按相同的品位测量方法，将间隙与对应琴款的规格比较。如果弧度合适，取下变调夹，重新调音，然后测量第 12 品处两根外侧琴弦的弦高。";
+"For comparison, Fender’s Stratocaster guide lists 0.20–0.30 mm with this method. Use your guitar’s spec, not this example." = "作为参考，Fender 的 Stratocaster 指南用这种方法测得的建议值为 0.20–0.30 mm。请以自己琴款的规格为准。";
+"Review · %@" = "复查 · %@";

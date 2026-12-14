@@ -22,13 +22,18 @@ public struct GuitarSetup: Codable, Equatable, Sendable {
     }
 
     public enum NextAction: Equatable, Sendable {
-        case tuneAndMeasure, measureRelief, verifyZeroRelief, measureAction, measureBothHeights
+        case tuneAndMeasure, measureRelief, verifyZeroRelief, recheckLargeRelief, measureAction, measureBothHeights
         case saveBaseline, retuneAndCheckOctaves, completeOctaveReadings, recheckSharedSaddles
         case confirmSaddleDirection, reviewFixedBridge, recheckPlayingFeel, finishMeasurements
     }
 
     /// Recommend a next observation or existing tool action, not an adjustment amount.
     public func nextAction(for stage: Stage, bridge: Bridge) -> NextAction {
+        // A large-gap remeasurement flag, not a spec or recommendation to target 1 mm.
+        // Use the recorded physical length, not the number displayed in the current unit.
+        if stage != .prepare, let gap = measurement(.relief), gap >= 1 {
+            return .recheckLargeRelief
+        }
         switch stage {
         case .prepare:
             return .tuneAndMeasure
@@ -36,6 +41,7 @@ public struct GuitarSetup: Codable, Equatable, Sendable {
             guard let gap = measurement(.relief) else { return .measureRelief }
             return gap == 0 ? .verifyZeroRelief : .measureAction
         case .action:
+            if measurement(.relief) == 0 { return .verifyZeroRelief }
             guard measurement(.bass) != nil, measurement(.treble) != nil else { return .measureBothHeights }
             guard measurement(.relief) != nil else { return .measureRelief }
             return baseline.isEmpty ? .saveBaseline : .retuneAndCheckOctaves

@@ -54,6 +54,19 @@ func runGuitarSetupChecks(_ check: CheckRunner) {
     check.equal(worksheet.nextAction(for: .recheck, bridge: .shared), .finishMeasurements, "guide: finishMeasurements")
     worksheet.readings[.relief] = .init("0")
     check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .verifyZeroRelief, "guide: verifyZeroRelief")
+    check.equal(worksheet.nextAction(for: .action, bridge: .shared), .verifyZeroRelief, "zero gap remains flagged at string height")
+    for entry in [GuitarSetup.Entry("2"), .init("2,00"), .init("5", unit: .sixtyFourths), .init("1")] {
+        worksheet.readings[.relief] = entry
+        for bridge in GuitarSetup.Bridge.allCases {
+            for stage in [GuitarSetup.Stage.relief, .action, .intonation, .recheck] {
+                check.equal(worksheet.nextAction(for: stage, bridge: bridge), .recheckLargeRelief, "large gap takes priority at \(stage) for \(bridge)")
+            }
+        }
+    }
+    worksheet.readings[.relief] = .init("0.99")
+    check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .measureAction, "below the remeasurement flag still compare with model spec")
+    worksheet.readings[.relief] = .init("5.01")
+    check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .measureRelief, "invalid input does not give a diagnosis")
     worksheet.readings[.relief] = .init("0.25")
     check.equal(worksheet.nextAction(for: .relief, bridge: .shared), .measureAction, "guide: measureAction")
     worksheet.readings[.bass] = .init("2.4")

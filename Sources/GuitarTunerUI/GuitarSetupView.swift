@@ -119,7 +119,15 @@ private struct SetupSheet: View {
                     if let previous = GuitarSetup.Stage(rawValue: stage.rawValue - 1) {
                         Button(ToolkitStrings.text("Previous")) { stage = previous }
                     }
-                    if let next = GuitarSetup.Stage(rawValue: stage.rawValue + 1) {
+                    if sheet.nextAction(for: stage, bridge: bridge) == .recheckLargeRelief {
+                        if stage != .relief {
+                            Button(ToolkitStrings.format("Review · %@", ToolkitStrings.text(GuitarSetup.Stage.relief.title))) {
+                                stage = .relief
+                            }
+                            .buttonStyle(ToolkitButtonStyle(prominent: true))
+                            .accessibilityIdentifier("setup.review-relief")
+                        }
+                    } else if let next = GuitarSetup.Stage(rawValue: stage.rawValue + 1) {
                         Button(ToolkitStrings.format("Next · %@", ToolkitStrings.text(next.title))) { stage = next }
                             .buttonStyle(ToolkitButtonStyle(prominent: true))
                             .accessibilityIdentifier("setup.next")
@@ -172,7 +180,7 @@ private struct SetupSheet: View {
 
     @ViewBuilder
     private var relief: some View {
-        Text(ToolkitStrings.text("Capo the first fret. Hold the bass string at the last fret and use a feeler gauge between the top of fret 8 and the underside of the string. Don’t lift the string."))
+        Text(ToolkitStrings.text("Tune first. Capo fret 1 and hold string 6 at the last fret (fret 22 only if it is the last). Slide a feeler gauge between the metal top of fret 8 and the underside of the string without lifting it."))
         unitPicker
         measurement(.relief, label: "Gap at fret 8", identifier: "setup.gap")
         Text(ToolkitStrings.text("No gap? A straight neck and back-bow can look alike here. Don’t use the truss rod to set string height. Check your model’s instructions before making changes."))
@@ -294,11 +302,13 @@ private struct SetupSheet: View {
     }
 
     private var nextActionHint: some View {
-        let message: String = switch sheet.nextAction(for: stage, bridge: bridge) {
+        let nextAction = sheet.nextAction(for: stage, bridge: bridge)
+        let message: String = switch nextAction {
         case .tuneAndMeasure: "Tune to pitch, then grab your capo and feeler gauges to measure neck relief."
         case .measureRelief: "Record a valid neck-relief reading before adjusting the string height or saving a baseline."
         case .verifyZeroRelief: "Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it."
-        case .measureAction: "Remove the capo, retune, then measure both outside strings at fret 12."
+        case .recheckLargeRelief: "Unusually large gap. Check the units and measure again at pitch. If it is still this large, check your model’s relief spec. If the maker calls for less relief, follow its instructions to reduce it at the truss rod before changing saddle height or intonation. Retune and remeasure. Stop if the rod resists or you are unsure."
+        case .measureAction: "Compare the gap with your model’s spec using the same fret positions. If relief is right, remove the capo, retune and measure both outside strings at fret 12."
         case .measureBothHeights: "Enter the bass-side and treble-side heights before changing the bridge."
         case .saveBaseline: "Save these measurements as your baseline. Keep it so you can compare after an adjustment."
         case .retuneAndCheckOctaves: "Retune the open strings, then check the fretted 12th-fret notes for intonation."
@@ -313,6 +323,10 @@ private struct SetupSheet: View {
             Label(ToolkitStrings.text("Recommended next"), systemImage: "arrow.right.circle")
                 .font(.headline)
             Text(ToolkitStrings.text(message)).font(.callout)
+            if nextAction == .recheckLargeRelief {
+                Text(ToolkitStrings.text("For comparison, Fender’s Stratocaster guide lists 0.20–0.30 mm with this method. Use your guitar’s spec, not this example."))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("setup.next-action")

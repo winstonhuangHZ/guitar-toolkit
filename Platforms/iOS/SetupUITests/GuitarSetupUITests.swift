@@ -46,5 +46,23 @@ final class GuitarSetupUITests: XCTestCase {
         XCTAssertTrue(bass.waitForExistence(timeout: 5), "String height should reopen automatically")
         XCTAssertEqual(bass.value as? String, reading)
         capture("03-restored")
+
+        // Exercise the actual recommendation surface with Winston’s 2 mm example.
+        app.buttons["setup.relief"].tap()
+        let gap = app.textFields["setup.gap"]
+        XCTAssertTrue(gap.waitForExistence(timeout: 5))
+        if !gap.isHittable { app.swipeUp() }
+        let oldGap = gap.value as? String ?? ""
+        gap.tap()
+        if !oldGap.isEmpty && oldGap != "—" {
+            gap.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: oldGap.count))
+        }
+        gap.typeText("2")
+        XCTAssertEqual(gap.value as? String, "2")
+        let warning = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Unusually large gap")).firstMatch
+        if !warning.exists { app.swipeUp() }
+        XCTAssertTrue(warning.waitForExistence(timeout: 5), "A 2 mm gap must show remeasurement and truss-rod guidance")
+        capture("04-large-relief-warning")
     }
 }

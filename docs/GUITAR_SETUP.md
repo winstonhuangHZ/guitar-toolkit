@@ -14,7 +14,15 @@ For adjustable individual saddles, a consistently sharp octave suggests more spe
 
 The current worksheet and step are saved on this device per instrument profile, open-string pitches, A4 and bridge type. The guitar name is a label, not a separate profile. Use separate instrument profiles for guitars that share a setup. Clearing a worksheet removes its readings, baseline and notes, not other profiles or tunings. Invalid entries remain editable but cannot replace a valid baseline.
 
+### Example: a 2 mm gap at fret 8
+
+Tune to your playing pitch. Capo fret 1, hold string 6 at the last fret (22 if your guitar has 22), and check the distance between the metal fret crown and the string underside with a feeler gauge. A 2 mm reading here is not the same as 2 mm of open-string action. Recheck the units (2 mm versus 0.20 mm) and repeat without lifting the string.
+
+If confirmed, compare with a model-specific spec measured the same way. Fender’s Stratocaster guide, for instance, lists 0.20–0.30 mm depending on neck radius. If the maker calls for less relief, follow its instructions to reduce relief with the truss rod, then retune and remeasure. Don’t compensate at the bridge first. If you don’t know the rod type, lack the correct tool, or meet resistance, take it to a technician. The worksheet’s 1 mm repeat-check flag is a conservative measurement check, not a target or a pass/fail factory spec.
+
 ## References and community work
+
+- [Fender: Stratocaster setup](https://support.fender.com/hc/en-gb/articles/42584764005019-How-do-I-set-up-my-Stratocaster-guitar-properly): matching relief measurement and reference range.
 
 - [Fender: Telecaster setup](https://support.fender.com/hc/en-us/articles/42584668122011-How-do-I-set-up-my-Telecaster-guitar-properly) and [Haze Guitars: Tele intonation](https://hazeguitars.com/blog/setting-intonation-on-a-tele): measurement points and shared saddles.
 - [StewMac: Tune-o-matic](https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-bridge-and-tailpiece-installation-and-repair/tune-o-matic-installation-and-set-up-tips/) and [Taylor: acoustic intonation](https://blog.taylorguitars.com/buyers-resources/guitarology-understanding-acoustic-guitar-intonation): hardware limits.

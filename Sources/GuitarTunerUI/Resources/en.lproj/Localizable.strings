@@ -592,7 +592,6 @@
 "Before: %@" = "Before: %@";
 "Bridge type" = "Bridge type";
 "Capo calculator" = "Capo calculator";
-"Capo the first fret. Hold the bass string at the last fret and use a feeler gauge between the top of fret 8 and the underside of the string. Don’t lift the string." = "Capo the first fret. Hold the bass string at the last fret and use a feeler gauge between the top of fret 8 and the underside of the string. Don’t lift the string.";
 "Capo, feeler gauges, string action ruler and tuner" = "Capo, feeler gauges, string action ruler and tuner";
 "Change: %@" = "Change: %@";
 "Check the gap and unit. Enter 0 to 5 mm or equivalent." = "Check the gap and unit. Enter 0 to 5 mm or equivalent.";
@@ -667,7 +666,6 @@
 "Tune to pitch, then grab your capo and feeler gauges to measure neck relief." = "Tune to pitch, then grab your capo and feeler gauges to measure neck relief.";
 "Record a valid neck-relief reading before adjusting the string height or saving a baseline." = "Record a valid neck-relief reading before adjusting the string height or saving a baseline.";
 "Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it." = "Recheck for back-bow before making any adjustment. A zero gap alone is not enough to diagnose it.";
-"Remove the capo, retune, then measure both outside strings at fret 12." = "Remove the capo, retune, then measure both outside strings at fret 12.";
 "Enter the bass-side and treble-side heights before changing the bridge." = "Enter the bass-side and treble-side heights before changing the bridge.";
 "Save these measurements as your baseline. Keep it so you can compare after an adjustment." = "Save these measurements as your baseline. Keep it so you can compare after an adjustment.";
 "Retune the open strings, then check the fretted 12th-fret notes for intonation." = "Retune the open strings, then check the fretted 12th-fret notes for intonation.";
@@ -677,3 +675,8 @@
 "Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle." = "Repeat readings outside ±2¢. If the offset persists, note it for a guitar technician instead of altering the fixed saddle.";
 "Retune and play across the neck. If it feels and sounds right, keep your notes and stop there." = "Retune and play across the neck. If it feels and sounds right, keep your notes and stop there.";
 "Return to neck relief or string height to fill in any missing or invalid readings." = "Return to neck relief or string height to fill in any missing or invalid readings.";
+"Tune first. Capo fret 1 and hold string 6 at the last fret (fret 22 only if it is the last). Slide a feeler gauge between the metal top of fret 8 and the underside of the string without lifting it." = "Tune first. Capo fret 1 and hold string 6 at the last fret (fret 22 only if it is the last). Slide a feeler gauge between the metal top of fret 8 and the underside of the string without lifting it.";
+"Unusually large gap. Check the units and measure again at pitch. If it is still this large, check your model’s relief spec. If the maker calls for less relief, follow its instructions to reduce it at the truss rod before changing saddle height or intonation. Retune and remeasure. Stop if the rod resists or you are unsure." = "Unusually large gap. Check the units and measure again at pitch. If it is still this large, check your model’s relief spec. If the maker calls for less relief, follow its instructions to reduce it at the truss rod before changing saddle height or intonation. Retune and remeasure. Stop if the rod resists or you are unsure.";
+"Compare the gap with your model’s spec using the same fret positions. If relief is right, remove the capo, retune and measure both outside strings at fret 12." = "Compare the gap with your model’s spec using the same fret positions. If relief is right, remove the capo, retune and measure both outside strings at fret 12.";
+"For comparison, Fender’s Stratocaster guide lists 0.20–0.30 mm with this method. Use your guitar’s spec, not this example." = "For comparison, Fender’s Stratocaster guide lists 0.20–0.30 mm with this method. Use your guitar’s spec, not this example.";
+"Review · %@" = "Review · %@";
