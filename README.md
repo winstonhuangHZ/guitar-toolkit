@@ -97,6 +97,7 @@ Create a SwiftUI iOS app target, set its deployment target to iOS 17, and add th
 | **Metronome and progressions** | Tap in a tempo, subdivide beats, and practise grouped odd metres. Play through a built-in progression, transpose it, or build your own and import or export it as JSON. |
 | **Games and ear training** | Race the clock in Chord Time Attack, find notes in Fretboard Hunt, or compare tones in Pitch Challenge. Practise intervals, rhythm, scales, chord shapes and more in untimed exercises. |
 | **Bend Trainer and Practice Journal** | Play your starting note, let the trainer lock onto it, then bend towards a target interval without taking a hand off the guitar. Review and export practice summaries locally. |
+| **[Guitar Setup](docs/GUITAR_SETUP.md)** | Check neck relief and string height, compare measurements with a saved baseline and review intonation for your bridge. |
 | **Instrument tools** | Compare an open string with the fretted 12th-fret note, estimate string tension, calculate capo transpositions, or explore the circle of fifths. |
 
 The interface has system, light and dark appearance options, with English and Simplified Chinese localisation. [Some secondary text is still English.](docs/LOCALIZATION.md)

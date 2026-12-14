@@ -4,7 +4,7 @@ import SwiftUI
 
 struct MacWorkspaceView: View {
     enum Page: String, Hashable, Identifiable {
-        case tuner, metronome, fretboard, chords, findChord, progressions, bend, games, ear, journal, tools
+        case tuner, metronome, fretboard, chords, findChord, progressions, bend, games, ear, journal, tools, setup
         var id: String { rawValue }
         var title: String {
             switch self {
@@ -18,6 +18,7 @@ struct MacWorkspaceView: View {
             case .games: "Games"
             case .ear: "Ear Training"
             case .journal: "Practice Journal"
+            case .setup: "Guitar Setup"
             case .tools: "Instrument Tools"
             }
         }
@@ -33,6 +34,7 @@ struct MacWorkspaceView: View {
             case .games: "gamecontroller"
             case .ear: "ear"
             case .journal: "book.closed"
+            case .setup: "ruler"
             case .tools: "wrench.and.screwdriver"
             }
         }
@@ -64,6 +66,7 @@ struct MacWorkspaceView: View {
                 List(selection: $selection) {
                     Section(ToolkitStrings.text("Workspace")) {
                         row(.tuner)
+                        row(.setup).accessibilityIdentifier("setup.open")
                         row(.metronome)
                     }
                     Section(ToolkitStrings.text("Theory")) {
@@ -106,6 +109,7 @@ struct MacWorkspaceView: View {
                 case .games: GameHubView(controller: controller).id(Page.games)
                 case .ear: LearningView(controller: controller, modes: LearningMode.earTraining).id(Page.ear)
                 case .journal: PracticeJournalView()
+                case .setup: GuitarSetupView(controller: controller)
                 case .tools: InstrumentToolsView(controller: controller)
                 }
             }

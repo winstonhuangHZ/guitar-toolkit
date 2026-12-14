@@ -3,7 +3,21 @@ import SwiftUI
 
 struct InstrumentToolsView: View {
     let controller: TunerController
-    @State private var tool = 0
+    enum SetupTool: Int, Identifiable {
+        case intonation, tension
+        var id: Int { rawValue }
+    }
+    let setupTool: SetupTool?
+    let saveReading: ((Int, Double) -> Void)?
+    @State private var tool: Int
+
+    init(controller: TunerController, setupTool: SetupTool? = nil, saveReading: ((Int, Double) -> Void)? = nil) {
+        self.controller = controller
+        self.setupTool = setupTool
+        self.saveReading = saveReading
+        _tool = State(initialValue: setupTool?.rawValue ?? 0)
+    }
+
     @State private var stringID = 0
     @State private var stage = 0
     @State private var readings: [Double] = []
@@ -22,7 +36,11 @@ struct InstrumentToolsView: View {
 
     var body: some View {
         ToolkitPage(title: "Instrument Tools") {
-            ToolkitChoiceGroup(title: "Tool", selection: $tool, values: [0, 1, 2, 3]) { Text(["Intonation", "String Tension", "Capo Calculator", "Circle of Fifths"][$0]) }
+            if setupTool == nil {
+                ToolkitChoiceGroup(title: "Tool", selection: $tool, values: [0, 1, 2, 3]) {
+                    Text(ToolkitStrings.text(["Intonation", "String tension", "Capo calculator", "Circle of fifths"][$0]))
+                }
+            }
             ToolkitSection(title: LocalizedStringKey(["Intonation", "String tension", "Capo calculator", "Circle of fifths"][tool])) {
                 switch tool {
                 case 0: intonation
@@ -39,6 +57,8 @@ struct InstrumentToolsView: View {
         }
         .onDisappear { cancelMeasurement() }
         .onChange(of: controller.selection) { _, _ in resetIntonation() }
+        .onChange(of: controller.capoFret) { _, _ in resetIntonation() }
+        .onChange(of: controller.referencePitch) { _, _ in resetIntonation() }
         .onChange(of: tool) { _, _ in cancelMeasurement() }
         .onChange(of: stringID) { _, _ in resetIntonation() }
         .onChange(of: controller.reading.timestamp) { _, _ in collect() }
@@ -51,26 +71,31 @@ struct InstrumentToolsView: View {
     @ViewBuilder
     private var intonation: some View {
         if strings.isEmpty || controller.capoFret != 0 {
-            Text("Select a string tuning and remove the capo to check intonation.")
+            Text(ToolkitStrings.text("Select a string tuning and remove the capo to check intonation."))
         } else {
-            Picker("String", selection: $stringID) {
+            Picker(ToolkitStrings.text("String"), selection: $stringID) {
                 ForEach(strings) { Text($0.detailedName).tag($0.id) }
             }
             if stage == 0 {
-                Button("Measure open string") { measure(1) }
+                Button(ToolkitStrings.text("Measure open string")) { measure(1) }
             } else if stage == 2 {
-                Button("Measure fretted 12th fret") { measure(3) }
+                Button(ToolkitStrings.text("Measure fretted 12th fret")) { measure(3) }
             } else {
-                Text(stage == 1 ? "Play the open string" : "Fret the string at the 12th fret and play")
-                Text(controller.status.message ?? "Collecting stable readings…")
-                Button("Cancel") { cancelMeasurement() }
+                Text(ToolkitStrings.text(stage == 1 ? "Play the open string" : "Fret the string at the 12th fret and play"))
+                Text(ToolkitStrings.text(controller.status.message ?? "Collecting stable readings…"))
+                Button(ToolkitStrings.text("Cancel")) { cancelMeasurement() }
             }
-            Toggle("Adjustable saddle", isOn: $adjustable)
+            if setupTool == nil {
+                Toggle("Adjustable saddle", isOn: $adjustable)
+            }
             if let recent = trials.last {
-                Text("12th fret  \(recent, specifier: "%+.1f")¢").font(.system(.title, design: .rounded).weight(.semibold))
-                Text("Stable pitch samples · \(trials.count) trial(s)")
+                Text(ToolkitStrings.format("12th fret: %+.1f¢", recent)).font(.system(.title, design: .rounded).weight(.semibold))
+                Text(ToolkitStrings.format("Trials: %d", trials.count))
                 if let min = trials.min(), let max = trials.max(), trials.count > 1 {
-                    Text("Repeat spread \(max - min, specifier: "%.1f")¢")
+                    Text(ToolkitStrings.format("Repeat spread: %.1f¢", max - min))
+                }
+                if let saveReading, stage == 0, controller.preset.supportsSetupMeasurement, abs(recent) <= 100 {
+                    Button(ToolkitStrings.text("Use this reading")) { saveReading(6 - stringID, recent) }
                 }
                 if adjustable, abs(recent) > 2 {
                     Text(recent > 0 ? "Lengthen the string at the saddle and retune." : "Shorten the string at the saddle and retune.")
@@ -81,20 +106,23 @@ struct InstrumentToolsView: View {
 
     @ViewBuilder
     private var tension: some View {
-        Picker("String", selection: $stringID) {
+        Picker(ToolkitStrings.text("String"), selection: $stringID) {
             ForEach(strings) { Text($0.detailedName).tag($0.id) }
         }
-        Stepper("Retune by \(semitones) semitones", value: $semitones, in: -24...24)
+        if strings.isEmpty {
+            Text(ToolkitStrings.text("Select a tuning with named strings to calculate tension."))
+        }
+        Stepper(ToolkitStrings.format("Retune by %d semitones", semitones), value: $semitones, in: -24...24)
         Text(InstrumentCalculations.tensionRatio(semitones: Double(semitones)) - 1,
              format: .percent.sign(strategy: .always()).precision(.fractionLength(1)))
-        TextField("Scale length (cm)", value: $length, format: .number)
-        TextField("Mass per meter (g/m)", value: $mass, format: .number)
+        TextField(ToolkitStrings.text("Scale length (cm)"), value: $length, format: .number)
+        TextField(ToolkitStrings.text("Mass per metre (g/m)"), value: $mass, format: .number)
         if let string = controller.preset.string(id: stringID),
            let newtons = InstrumentCalculations.tensionNewtons(
             massPerMeter: mass / 1000, scaleMeters: length / 100,
             hertz: NoteMath.frequency(midiNumber: Double(string.midiNumber + semitones),
                                        referencePitch: controller.referencePitch)) {
-            LabeledContent("Retuned tension") { Text("\(newtons, specifier: "%.1f") N") }
+            LabeledContent(ToolkitStrings.text("Retuned tension")) { Text("\(newtons, specifier: "%.1f") N") }
         }
     }
 

@@ -41,3 +41,20 @@ targets:
         product: GuitarTunerUI
       - package: GuitarTuner
         product: GuitarTunerKit
+    scheme:
+      testTargets:
+        - GuitarSetupUITests
+
+  GuitarSetupUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SetupUITests
+    dependencies:
+      - target: GuitarTuner
+    settings:
+      base:
+        TEST_TARGET_NAME: GuitarTuner
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.guitartuner.setupuitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"

@@ -7,6 +7,7 @@ on:
       - .github/workflows/release.yml
       - Scripts/package-macos-release.sh
       - Release/beta-version.txt
+      - 'Release/v0.*-rc.*.md'
     tags: ['v0.*']
   workflow_dispatch:
 
@@ -19,6 +20,7 @@ concurrency:
 
 jobs:
   select-version:
+    if: github.event.deleted != true
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.select.outputs.version }}
@@ -38,6 +40,8 @@ jobs:
           version=${REF_NAME##*/}
           publish=false
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
+            # Validate the whole tag, not just its final path component.
+            version=$REF_NAME
             publish=true
           elif [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
             # The version file is an explicit release request. Ordinary main pushes
@@ -51,11 +55,14 @@ jobs:
               exit 0
             fi
             version=$(cat Release/beta-version.txt)
-            publish=true
-          elif [[ ! "$version" =~ ^v0\.[0-9]+\.[0-9]+$ ]]; then
+            # An RC may be packaged for testing, but only a tag push publishes it.
+            if [[ "$version" =~ ^v0\.[0-9]+\.[0-9]+$ ]]; then
+              publish=true
+            fi
+          elif [[ ! "$version" =~ ^v0\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]]; then
             version=v0.0.0
           fi
-          [[ "$version" =~ ^v0\.[0-9]+\.[0-9]+$ ]]
+          [[ "$version" =~ ^v0\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]]
           printf 'version=%s\npublish=%s\n' "$version" "$publish" >> "$GITHUB_OUTPUT"
 
   package:
@@ -123,7 +130,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^v0\.[0-9]+\.[0-9]+$ ]]
+          [[ "$TAG" =~ ^v0\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]]
+          if [[ "$TAG" == *-rc.* ]]; then
+            [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == "refs/tags/$TAG" ]]
+          fi
           status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .status)
           [[ "$status" == ahead || "$status" == identical ]] || { echo "Release commit is not on main" >&2; exit 1; }
           arm="Guitar-Toolkit-$TAG-macos-arm64.zip"
@@ -149,8 +159,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          channel=Beta
+          if [[ "$TAG" == *-rc.* ]]; then
+            channel="Release Candidate"
+          fi
           cat > release-notes.md <<'NOTES'
-          Guitar Toolkit is a native tuner and practice workbench. This is a beta with macOS 14 as the declared minimum. Automated Mac builds were tested on macOS 15.
+          Guitar Toolkit is a native tuner and practice workbench. This prerelease requires macOS 14 or later. Automated Mac builds were tested on macOS 15.
           It includes chromatic and string tuning, a tuning library, chord and fretboard tools, a metronome, and practice games.
 
           - Apple Silicon: choose the `macos-arm64.zip` download.
@@ -169,4 +183,4 @@ jobs:
             "Guitar-Toolkit-$TAG-macos-arm64.zip" \
             "Guitar-Toolkit-$TAG-macos-x86_64.zip" SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
-            --title "Guitar Toolkit $TAG Beta" --notes-file release-notes.md
+            --title "Guitar Toolkit $TAG $channel" --notes-file release-notes.md

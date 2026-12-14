@@ -18,6 +18,8 @@ struct PracticeToolsView: View {
                     link("Bend Trainer", symbol: "chart.line.uptrend.xyaxis") { BendTrainerView(controller: controller) }
                 }
                 ToolkitSection(title: "Tools and history") {
+                    link("Guitar Setup", symbol: "ruler") { GuitarSetupView(controller: controller) }
+                        .accessibilityIdentifier("setup.open")
                     link("Instrument Tools", symbol: "wrench.and.screwdriver") { InstrumentToolsView(controller: controller) }
                     link("Practice Journal", symbol: "book.closed") { PracticeJournalView() }
                 }
